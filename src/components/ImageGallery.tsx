@@ -11,76 +11,76 @@ interface GalleryImage {
 
 const GALLERY_IMAGES: GalleryImage[] = [
   {
-    src: "/images/assado_763x447_webp.webp",
-    alt: "אסאדו בקר בבישול ארוך",
-    title: "אסאדו בקר נימוח בבישול ארוך",
+    src: "/images/real/gallery-grilled-chicken-kebab.webp",
+    alt: "פרגיות וקבב צלויים על קרש הגשה עם עשבי תיבול - צילום מאירוע של טעם מהודר",
+    title: "עוף וקבב צלויים",
     category: "mains"
   },
   {
-    src: "/images/roastbeef_763x447_webp.webp",
-    alt: "צלי בקר רך ברוטב פטריות",
-    title: "צלי בקר עסיסי ברוטב פטריות",
+    src: "/images/real/gallery-stuffed-vegetables-tray.webp",
+    alt: "ממולאים ביתיים חמים בתבנית הגשה - צילום מאירוע של טעם מהודר",
+    title: "ממולאים ביתיים בתבנית חמה",
     category: "mains"
   },
   {
-    src: "/images/salmon_763x447_webp.webp",
-    alt: "דג סלמון אפוי בתנור",
-    title: "פילה סלמון מובחר בעשבי תיבול",
+    src: "/images/real/gallery-sliced-grilled-meat.webp",
+    alt: "בשר צלוי פרוס עם בצל ירוק על קרש עץ - צילום מאירוע של טעם מהודר",
+    title: "בשר צלוי פרוס בהגשה חגיגית",
     category: "mains"
   },
   {
-    src: "/images/kebab_763x447_webp.webp",
-    alt: "קבב בשרי על האש",
-    title: "קבב ביתי ים תיכוני על הגריל",
+    src: "/images/real/gallery-crispy-starter-tahini.webp",
+    alt: "מנת ביניים פריכה עם טחינה ושומשום במגש הגשה - צילום מאירוע של טעם מהודר",
+    title: "מנת ביניים פריכה עם טחינה",
     category: "mains"
   },
   {
-    src: "/images/shitzel_763x447_webp.webp",
-    alt: "שניצל ביתי פריך",
-    title: "שניצל זהוב ופריך עם שומשום",
-    category: "mains"
-  },
-  {
-    src: "/images/salads_763x447.webp",
-    alt: "מגוון סלטים טריים של טעם מהודר",
-    title: "סלטים ביתיים טריים יום-יום",
+    src: "/images/real/gallery-falafel-hummus-platter.webp",
+    alt: "מגש חומוס עם כדורי פלאפל, גרגירי חומוס ופטרוזיליה - צילום מאירוע של טעם מהודר",
+    title: "מגש חומוס ופלאפל",
     category: "salads"
   },
   {
-    src: "/images/plate4_final_4-scaled.webp",
-    alt: "מגשי אירוח בשריים מוכנים",
-    title: "מגשי אוכל מוכן חגיגיים",
-    category: "trays"
+    src: "/images/real/gallery-salads-olives-table.webp",
+    alt: "סלט זיתים, טבולה וסלטים ביתיים על שולחן אירוע - צילום מאירוע של טעם מהודר",
+    title: "סלטים ביתיים על השולחן",
+    category: "salads"
   },
   {
-    src: "/images/plate3_final_3-scaled.webp",
-    alt: "מגש סעודה מעוצב של טעם מהודר",
-    title: "אירוח משפחתי נדיב ושופע",
-    category: "trays"
+    src: "/images/real/gallery-roasted-vegetables-pots.webp",
+    alt: "ירקות קלויים בסירי הגשה מנירוסטה - צילום מאירוע של טעם מהודר",
+    title: "ירקות קלויים בסירי הגשה",
+    category: "salads"
   },
   {
-    src: "/images/shabat_hatan-scaled.webp",
-    alt: "עריכת שולחן לשבת חתן",
-    title: "סידור שולחן חגיגי לשבת חתן",
-    category: "events"
+    src: "/images/real/gallery-mushroom-vegetable-salad.webp",
+    alt: "סלט פטריות וירקות מוקפצים בקערת הגשה - צילום מאירוע של טעם מהודר",
+    title: "סלט פטריות וירקות",
+    category: "salads"
   },
   {
-    src: "/images/brit_at_home-scaled.webp",
-    alt: "אירוע ברית מילה בבית",
-    title: "הפקת ברית מילה חמה בבית",
-    category: "events"
+    src: "/images/real/gallery-table-rolls-salads.webp",
+    alt: "שולחן ערוך עם לחמניות, סלטים ומטבלים - צילום מאירוע של טעם מהודר",
+    title: "לחמניות, סלטים ומטבלים",
+    category: "tables"
   },
   {
-    src: "/images/home-hina-scaled.webp",
-    alt: "סידור שולחן לחינה מרוקאית",
-    title: "אירוע חינה צבעוני ושמח",
-    category: "events"
+    src: "/images/real/gallery-table-hummus-starters.webp",
+    alt: "שולחן אירוע עם חומוס, סיגרים, צ'יפס וסלטים - צילום מאירוע של טעם מהודר",
+    title: "חומוס, סיגרים וסלטים",
+    category: "tables"
   },
   {
-    src: "/images/bar_mitzvah.webp",
-    alt: "אירוע בר מצווה כשר למהדרין",
-    title: "סעודת מצווה חגיגית לבר מצווה",
-    category: "events"
+    src: "/images/real/gallery-table-brit-blue.webp",
+    alt: "שולחן ערוך לברית עם בלונים תכלת, ירקות קלויים וסלטים - צילום מאירוע של טעם מהודר",
+    title: "שולחן ערוך לברית",
+    category: "tables"
+  },
+  {
+    src: "/images/real/gallery-event-table-pink.webp",
+    alt: "שולחן אירוע עגול עם מפיות ורודות, פרחים וסלטים - צילום מאירוע של טעם מהודר",
+    title: "שולחן חגיגי לאירוע משפחתי",
+    category: "tables"
   }
 ];
 
@@ -93,10 +93,9 @@ export default function ImageGallery() {
 
   const tabs = [
     { id: "all", label: "הכל" },
-    { id: "mains", label: "עיקריות" },
-    { id: "salads", label: "סלטים" },
-    { id: "trays", label: "מגשי אירוח" },
-    { id: "events", label: "אירועים בשטח" }
+    { id: "mains", label: "עיקריות וביניים" },
+    { id: "salads", label: "סלטים ומטבלים" },
+    { id: "tables", label: "על השולחן אצלכם" }
   ];
 
   return (

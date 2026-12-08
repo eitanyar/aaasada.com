@@ -54,7 +54,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         "@type": "CateringService",
         "@id": `https://aaasada.com/city/${city.slug}#catering`,
         "name": `קייטרינג טעם מהודר ${city.name}`,
-        "image": "https://aaasada.com/images/assado_763x447_webp.webp",
+        "image": "https://aaasada.com/images/real/hero-home-real-event-table.webp",
         "description": `אוכל מוכן בשרי כשר למהדרין בהשגחת בד\"ץ הרב מחפוד ב${city.name} לשבת חתן, בריתות ואזכרות.`,
         "telephone": "052-609-0930",
         "url": `https://aaasada.com/city/${city.slug}`,
@@ -88,7 +88,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         "@id": `https://aaasada.com/city/${city.slug}#product`,
         "name": `קייטרינג בשרי כשר למהדרין ב${city.name} - תפריט מנה ב-58 ש\"ח`,
         "description": `תפריט קייטרינג בשרי עשיר ושופע ב-58 ש\"ח למנה ב${city.name}. כשרות מהודרת של בד\"ץ הרב מחפוד.`,
-        "image": "https://aaasada.com/images/assado_763x447_webp.webp",
+        "image": "https://aaasada.com/images/real/hero-home-real-event-table.webp",
         "brand": {
           "@type": "Brand",
           "name": "טעם מהודר"

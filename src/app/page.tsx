@@ -34,7 +34,7 @@ export default function Home() {
         "@type": "CateringService",
         "@id": "https://aaasada.com/#catering",
         "name": "קייטרינג טעם מהודר",
-        "image": "https://aaasada.com/images/assado_763x447_webp.webp",
+        "image": "https://aaasada.com/images/real/hero-home-real-event-table.webp",
         "description": "שירותי קייטרינג ביתי ואוכל מוכן לאירועים קטנים, שבתות חתן, אזכרות ובריתות. תפריט בשרי עשיר ושופע ב-58 ש\"ח בלבד למנה בכשרות המהודרת של בד\"ץ הרב מחפוד.",
         "telephone": "052-609-0930",
         "url": "https://aaasada.com/",
@@ -44,7 +44,7 @@ export default function Home() {
           "name": "קייטרינג טעם מהודר",
           "telephone": "052-609-0930",
           "priceRange": "$$",
-          "image": "https://aaasada.com/images/assado_763x447_webp.webp",
+          "image": "https://aaasada.com/images/real/hero-home-real-event-table.webp",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "בני ברק",
@@ -210,7 +210,10 @@ export default function Home() {
           <div style={{ textAlign: "center", marginBottom: "var(--spacing-md)" }}>
             <h2>מהמטבח שלנו לאירוע שלכם - גלריית מנות</h2>
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>
-              צפו במבחר הבשרים הנימוחים, העופות בתנור, הסלטים הטריים המבושלים יום-יום ומגשי האירוח החמים שלנו.
+              ככה זה נראה על השולחן אצל הלקוחות שלנו: בשרים צלויים, ממולאים ביתיים, סלטים טריים ומטבלים שמגיעים מוכנים לאירוע.
+            </p>
+            <p style={{ maxWidth: "600px", margin: "8px auto 0", fontSize: "0.9rem", fontWeight: 600, color: "var(--secondary-green)" }}>
+              📷 כל התמונות צולמו באירועים אמיתיים של לקוחות טעם מהודר
             </p>
           </div>
           <ImageGallery />

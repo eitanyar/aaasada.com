@@ -35,15 +35,15 @@ const getCategoryImageUrl = (categoryId: string): string => {
     case "sides":
       return "/images/above_763x447-1.webp";
     case "mains":
-      return "/images/asado_763x447_webp.webp";
+      return "/images/real/menu-banner-mains-real.webp";
     case "intermediates":
-      return "/images/salmon_763x447_webp.webp";
+      return "/images/real/menu-banner-intermediates-real.webp";
     case "premiumIntermediates":
-      return "/images/kebab_763x447_webp.webp";
+      return "/images/real/menu-banner-premium-real.webp";
     case "desserts":
       return "/images/dessert_763x447_webp.webp";
     default:
-      return "/images/asado_763x447_webp.webp";
+      return "/images/real/menu-banner-mains-real.webp";
   }
 };
 

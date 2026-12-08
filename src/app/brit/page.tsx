@@ -30,7 +30,7 @@ export default function BritGeneralPage() {
         "@type": "CateringService",
         "@id": "https://aaasada.com/brit#catering",
         "name": "קייטרינג לברית מילה - טעם מהודר",
-        "image": "https://aaasada.com/images/brit_1-scaled.webp",
+        "image": "https://aaasada.com/images/real/brit-real-grilled-chicken-kebab.webp",
         "description": "קייטרינג לברית מילה. אוכל מוכן בשרי חם, עשיר וכשר למהדרין בהשגחת בד\"ץ הרב מחפוד ב-58 ש\"ח בלבד למנה.",
         "telephone": "052-609-0930",
         "url": "https://aaasada.com/brit",
@@ -169,8 +169,8 @@ export default function BritGeneralPage() {
             
             <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
               <img
-                src="/images/brit_at_home-scaled.webp"
-                alt="קייטרינג לברית מילה"
+                src="/images/real/brit-real-grilled-chicken-kebab.webp"
+                alt="פרגיות וקבב צלויים על קרש הגשה - צילום מאירוע של קייטרינג טעם מהודר"
                 loading="lazy"
                 decoding="async"
                 style={{

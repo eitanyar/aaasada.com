@@ -30,7 +30,7 @@ export default function HinaGeneralPage() {
         "@type": "CateringService",
         "@id": "https://aaasada.com/hina#catering",
         "name": "קייטרינג לחינה - טעם מהודר",
-        "image": "https://aaasada.com/images/home-hina-scaled.webp",
+        "image": "https://aaasada.com/images/real/hina-real-table-dishes.webp",
         "description": "קייטרינג לחינה מסורתית. אוכל מוכן בשרי חם, עשיר וכשר למהדרין בהשגחת בד\"ץ הרב מחפוד ב-58 ש\"ח בלבד למנה.",
         "telephone": "052-609-0930",
         "url": "https://aaasada.com/hina",
@@ -185,8 +185,8 @@ export default function HinaGeneralPage() {
             
             <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
               <img
-                src="/images/home-hina-scaled.webp"
-                alt="קייטרינג לחינה"
+                src="/images/real/hina-real-table-dishes.webp"
+                alt="שולחן אירוע עם חומוס, סיגרים, מטבלים וסלטים - צילום מאירוע של קייטרינג טעם מהודר"
                 loading="lazy"
                 decoding="async"
                 style={{

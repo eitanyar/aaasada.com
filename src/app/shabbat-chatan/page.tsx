@@ -32,7 +32,7 @@ export default function ShabbatChatanGeneralPage() {
         "@type": "CateringService",
         "@id": "https://aaasada.com/shabbat-chatan#catering",
         "name": "קייטרינג לשבת חתן - טעם מהודר",
-        "image": "https://aaasada.com/images/shabat_hatan.webp",
+        "image": "https://aaasada.com/images/real/shabbat-chatan-real-salads-table.webp",
         "description": "קייטרינג לשבת חתן ועליות לתורה. אוכל מוכן בשרי מקורר לשמירה על הטריות, עשיר וכשר למהדרין בהשגחת בד\"ץ הרב מחפוד ב-58 ש\"ח בלבד למנה.",
         "telephone": "052-609-0930",
         "url": "https://aaasada.com/shabbat-chatan",
@@ -409,8 +409,8 @@ export default function ShabbatChatanGeneralPage() {
             
             <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
               <img
-                src="/images/shabat_hatan-scaled.webp"
-                alt="קייטרינג לשבת חתן"
+                src="/images/real/shabbat-chatan-real-salads-table.webp"
+                alt="שולחן סעודה עם זיתים, טבולה וסלטים ביתיים - צילום מאירוע של קייטרינג טעם מהודר"
                 loading="lazy"
                 decoding="async"
                 style={{
