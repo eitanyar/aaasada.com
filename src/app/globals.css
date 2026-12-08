@@ -1312,7 +1312,7 @@ body.accessibility-high-contrast img {
    Hero Section Layout (ATF Optimized)
    ========================================================================== */
 .hero-section {
-  background-image: url("/images/real/hero-home-real-event-table.webp");
+  background-image: url("/images/home-hero.webp");
   background-position: center 50%;
   background-size: cover;
   color: var(--text-light);
@@ -1346,7 +1346,7 @@ body.accessibility-high-contrast img {
 
 /* Event-specific backgrounds for unified hero class */
 .hero-section.shabbat-hero {
-  background-image: url("/images/real/hero-shabbat-chatan-real-table.webp") !important;
+  background-image: url("/images/shabbat-chatan-hero.webp") !important;
   background-position: center 50%;
   background-size: cover;
 }
@@ -1355,7 +1355,7 @@ body.accessibility-high-contrast img {
 }
 
 .hero-section.brit-hero {
-  background-image: url("/images/real/hero-brit-real-table.webp") !important;
+  background-image: url("/images/brit-hero.webp") !important;
   background-position: center 50%;
   background-size: cover;
 }
@@ -1365,7 +1365,7 @@ body.accessibility-high-contrast img {
 
 .hero-section.barmitzvah-hero,
 .hero-section.bar-mitzvah-hero {
-  background-image: url("/images/real/hero-bar-mitzvah-real-table.webp") !important;
+  background-image: url("/images/bar-mitzvah-hero.webp") !important;
   background-position: center 50%;
   background-size: cover;
 }
@@ -1375,7 +1375,7 @@ body.accessibility-high-contrast img {
 }
 
 .hero-section.hina-hero {
-  background-image: url("/images/real/hero-hina-real-table.webp") !important;
+  background-image: url("/images/hina-hero.webp") !important;
   background-position: center 50%;
   background-size: cover;
 }
@@ -1384,7 +1384,7 @@ body.accessibility-high-contrast img {
 }
 
 .hero-section.azkarot-hero {
-  background-image: url("/images/real/hero-azkarot-real-table.webp") !important;
+  background-image: url("/images/azkarot-hero.webp") !important;
   background-position: center 50%;
   background-size: cover;
 }
