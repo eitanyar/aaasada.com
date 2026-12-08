@@ -111,11 +111,16 @@ export default function RootLayout({
         <div className="marquise-header">
           <div className="container" style={{ display: "flex", justifyContent: "center" }}>
             <div className="header-badge">
-              {/* Branding Text */}
-              <div className="header-logo-text">
-                <a href="/" className="header-logo-main">טעם מהודר</a>
-                <span className="header-logo-sub">קייטרינג בשרי כשר למהדרין</span>
-                <span className="header-tagline">הדרך הקלה לאירוע מוצלח</span>
+              {/* Brand mark + Branding Text */}
+              <div className="header-brand">
+                <a href="/" aria-hidden="true" tabIndex={-1} className="header-logo-mark">
+                  <img src="/images/logo-mark.svg" alt="" width={72} height={62} />
+                </a>
+                <div className="header-logo-text">
+                  <a href="/" className="header-logo-main">טעם מהודר</a>
+                  <span className="header-logo-sub">קייטרינג בשרי כשר למהדרין</span>
+                  <span className="header-tagline">הדרך הקלה לאירוע מוצלח</span>
+                </div>
               </div>
 
               {/* Rabbi Mahfoud Kosher Seal */}

@@ -427,6 +427,17 @@ a:hover {
   position: relative;
 }
 
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-logo-mark {
+  display: flex;
+  flex-shrink: 0;
+}
+
 .header-logo-text {
   display: flex;
   flex-direction: column;
@@ -517,6 +528,11 @@ a:hover {
 
 .mobile-favicon {
   transition: all 0.3s ease;
+}
+
+.mobile-logo-mark {
+  flex-shrink: 0;
+  display: block;
 }
 
 .mobile-logo-text-container {

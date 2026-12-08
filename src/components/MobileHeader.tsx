@@ -28,23 +28,31 @@ export default function MobileHeader() {
       <div className="mobile-header-main">
         {/* Right side: Logo/Seal branding */}
         <a href="/" className="mobile-logo-group" onClick={() => setIsMenuOpen(false)}>
+          <img
+            src="/images/logo-mark.svg"
+            alt=""
+            className="mobile-logo-mark"
+            width={40}
+            height={34}
+          />
+          <div className="mobile-logo-text-container">
+            <span className="mobile-logo-text">טעם מהודר</span>
+            <span className="mobile-logo-sub">קייטרינג בשרי למהדרין</span>
+          </div>
           <img 
             src="/images/machpod-kosher.webp" 
             alt="כשרות מחפוד" 
             className="mobile-favicon"
-            width={34} 
-            height={34} 
+            width={28} 
+            height={28} 
             style={{ 
+              marginRight: "8px",
               borderRadius: "50%", 
               border: "1.5px solid var(--primary-gold)", 
               backgroundColor: "#fff",
               boxShadow: "0 1px 3px rgba(0,0,0,0.1)"
             }}
           />
-          <div className="mobile-logo-text-container">
-            <span className="mobile-logo-text">טעם מהודר</span>
-            <span className="mobile-logo-sub">קייטרינג בשרי למהדרין</span>
-          </div>
         </a>
         
         {/* Left side: Action Buttons and Hamburger */}
