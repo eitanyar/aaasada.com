@@ -30,7 +30,7 @@ export default function LocalIntro({ cityName, defaultIntro }: LocalIntroProps) 
     
     const hasHina = hash.includes("hina") || hash.includes("henna") || eventParam.includes("hina") || eventParam.includes("henna") || eventParam.includes("חינה");
     if (hasHina) {
-      return `מתכננים חגיגת חינה מסורתית ב${cityName}? תיהנו משפע קולינרי בשרי עשיר, מטעמים אותנטיים מכל הלב ומחיר משתלם של ₪58 למנה בלבד, בכשרות מהודרת של בד"ץ הרב שלמה מחפוד.`;
+      return `מתכננים חגיגת חינה מסורתית ב${cityName}? תיהנו משפע קולינרי בשרי עשיר, מטעמים אותנטיים מכל הלב ומחיר של ₪58 למנה מכבדת, עשירה בטעמים, בכשרות מהודרת של בד"ץ הרב שלמה מחפוד.`;
     }
     
     const hasBarMitzvah = hash.includes("bar-mitzvah") || hash.includes("mitzvah") || eventParam.includes("bar-mitzvah") || eventParam.includes("mitzvah") || eventParam.includes("בר-מצווה") || eventParam.includes("בר מצווה") || eventParam.includes("מצווה");

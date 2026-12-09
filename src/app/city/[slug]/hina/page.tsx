@@ -126,7 +126,7 @@ export default async function HinaCityPage({ params }: { params: Promise<{ slug:
       <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)", borderBottom: "1px solid var(--border-color)" }}>
         <div className="container">
           <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
-            <h2>אירוח חינה מושלם ב{city.name} עם "טעם מהודר"</h2>
+            <h2>אירוח חינה ב{city.name} עם "טעם מהודר"</h2>
             <p>שילוב מנצח של בשרים עסיסיים, סלטים מבושלים וקינוחים מתוקים</p>
           </div>
 
@@ -148,7 +148,7 @@ export default async function HinaCityPage({ params }: { params: Promise<{ slug:
             <div className="card" style={{ backgroundColor: "#ffffff" }}>
               <h3 style={{ color: "var(--secondary-green)", marginBottom: "8px" }}>מגשי קינוחי פרווה מהודרים</h3>
               <p style={{ fontSize: "0.9rem", margin: 0 }}>
-                חינה אינה שלמה ללא שולחן מתוקים מרהיב. אצלנו תוכלו לשדרג ולהוסיף להזמנה **מגש קינוחים עשיר (60 יחידות)** המכיל לקט עשיר של קינוחי פרווה איכותיים, מעוצבים ואישיים שמשלימים את טקס החינה בתיאום מושלם.
+                חינה אינה שלמה ללא שולחן מתוקים מרהיב. אצלנו תוכלו לשדרג ולהוסיף להזמנה **מגש קינוחים עשיר (60 יחידות)** המכיל לקט עשיר של קינוחי פרווה איכותיים, מעוצבים ואישיים שמתאימים לטקס החינה.
               </p>
             </div>
           </div>
@@ -183,10 +183,10 @@ export default async function HinaCityPage({ params }: { params: Promise<{ slug:
             <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
               <h2>חוגגים חינה מרוקאית אותנטית ושופעת ב{city.name}</h2>
               <p style={{ fontSize: "1.1rem", lineHeight: "1.7", color: "var(--text-dark)", marginTop: "15px" }}>
-                חגיגת החינה היא אחד האירועים המשפחתיים השמחים, הצבעוניים והמרגשים ביותר במסורת היהודית. כדי להבטיח שהאורחים שלכם ב{city.name} ייהנו מחוויה קולינרית עשירה שתשלים את התלבושות, השירים והשמחה, אתם זקוקים לתפריט בשרי עשיר ושופע מכל הלב.
+                חגיגת החינה היא אחד האירועים המשפחתיים השמחים, הצבעוניים והמרגשים ביותר במסורת היהודית. כדי להבטיח שהאורחים שלכם ב{city.name} ייהנו מהאוכל כמו מהתלבושות, מהשירים ומהשמחה, צריך תפריט בשרי עשיר ושופע.
               </p>
               <p style={{ fontSize: "1.1rem", lineHeight: "1.7", color: "var(--text-dark)" }}>
-                אנחנו ב'טעם מהודר' מספקים לכם מגשים חמים של תבשילים בשריים משובחים, תוספות חמות וסלטים טריים בטעם ביתי נפלא. האוכל מגיע חם, ארוז בצורה מוגנת ומקצועית במארזים מבודדי חום, ומוכן ישירות להגשה עצמית פשוטה ומהירה בבית או באולם ב{city.name}.
+                אנחנו ב'טעם מהודר' מספקים לכם מגשים חמים של תבשילים בשריים משובחים, תוספות חמות וסלטים טריים בטעם ביתי נפלא. האוכל מגיע חם, ארוז בצורה מוגנת ומקצועית במארזים מבודדי חום, ומוכן ישירות להגשה עצמית בבית או באולם ב{city.name}.
               </p>
               <div style={{
                 backgroundColor: "var(--primary-gold-light)",
@@ -197,7 +197,7 @@ export default async function HinaCityPage({ params }: { params: Promise<{ slug:
                 marginTop: "15px",
                 color: "var(--primary-gold-hover)"
               }}>
-                כשרות מהודרת של בד"ץ הרב שלמה מחפוד שליט"א - מעניקה שקט נפשי מלא לאירוח של כל האורחים ובני המשפחה המגיעים לשמוח איתכם ב{city.name}.
+                כשרות מהודרת של בד"ץ הרב שלמה מחפוד שליט"א: אפשר לארח בלי חשש את כל האורחים ובני המשפחה שבאים לשמוח איתכם ב{city.name}.
               </div>
             </div>
 

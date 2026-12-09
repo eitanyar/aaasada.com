@@ -118,7 +118,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
             "name": `כמה עולה משלוח קייטרינג ל${city.name}?`,
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": `עלות המשלוח ל${city.name} (ולכל אזור ספציפי אחר) תיקבע ותימסר על ידי הנציג בעת שיחת תיאום ההזמנה, בהתאם למיקום המדויק וזמן המסירה הנדרש.`
+              "text": `עלות המשלוח ל${city.name} (ולכל אזור ספציפי אחר) תיקבע ותימסר על ידי הנציג בשיחת תיאום ההזמנה, בהתאם למיקום המדויק וזמן המסירה הנדרש.`
             }
           },
           {
@@ -193,7 +193,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         <div className="container">
           <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
             <h2>סוגי אירועים משפחתיים ב{city.name}</h2>
-            <p>אנחנו מספקים פתרון נוח ומהיר לאירוח עצמי בכל חלקי העיר</p>
+            <p>אנחנו שולחים מגשים מוכנים לאירוח עצמי לכל חלקי העיר</p>
           </div>
 
           <div className="grid grid-3">
@@ -278,7 +278,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
                   חינה מרוקאית מסורתית ב{city.name}
                 </h3>
                 <p style={{ fontSize: "0.9rem", margin: "0 0 10px 0", lineHeight: "1.5" }}>
-                  מתכננים חגיגת חינה מסורתית ב{city.name}? תיהנו משפע קולינרי בשרי עשיר, מטעמים אותנטיים מכל הלב ומחיר משתלם של ₪58 למנה בלבד, בכשרות מהודרת של הרב מחפוד.
+                  מתכננים חגיגת חינה מסורתית ב{city.name}? תיהנו משפע קולינרי בשרי עשיר, מטעמים אותנטיים מכל הלב ומחיר של ₪58 למנה מכבדת, עשירה בטעמים, בכשרות מהודרת של הרב מחפוד.
                 </p>
               </div>
               <div style={{ marginTop: "12px" }}>
@@ -359,7 +359,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
             <div style={{ textAlign: "center", marginBottom: "var(--spacing-md)" }}>
               <h2>אספקה ומשלוחים לשכונות ובתי כנסת ב{city.name}</h2>
               <p style={{ maxWidth: "800px", margin: "10px auto 0 auto", lineHeight: "1.6" }}>
-                אנחנו ב"טעם מהודר" מכירים לעומק כל רחוב, בית כנסת ומוקד קהילתי ב{city.name}. מערך הלוגיסטיקה והמשלוחים שלנו מותאם במיוחד לאספקה מהירה ומבוקרת ישירות לביתכם, למועדון הדיירים בשכונה, או ישירות לגבאי בבית הכנסת שבו נערך האירוע.
+                אנחנו ב"טעם מהודר" מביאים את האוכל ב{city.name} ישירות לביתכם, למועדון הדיירים בשכונה, או לגבאי בבית הכנסת שבו נערך האירוע.
               </p>
             </div>
 

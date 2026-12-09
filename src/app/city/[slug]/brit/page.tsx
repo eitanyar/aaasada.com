@@ -182,7 +182,7 @@ export default async function BritCityPage({ params }: { params: Promise<{ slug:
         <div className="container">
           <div className="grid grid-2" style={{ gap: "var(--spacing-lg)" }}>
             <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
-              <h2>חוגגים ברית מילה ב{city.name} בשקט נפשי ובשפע רב</h2>
+              <h2>חוגגים ברית מילה ב{city.name} בראש שקט ובשפע</h2>
               <p style={{ fontSize: "1.1rem", lineHeight: "1.7", color: "var(--text-dark)", marginTop: "15px" }}>
                 לידת בן או בת מביאה איתה שמחה עצומה, אך גם לוח זמנים צפוף והתרגשות רבה. ארגון סעודת ברית מילה או בריתה ב{city.name} תוך ימים ספורים דורש פתרון קולינרי מהיר, איכותי וכשר למהדרין שיאפשר לכם לארח את המשפחה והחברים ברווחה ובכבוד.
               </p>
@@ -198,7 +198,7 @@ export default async function BritCityPage({ params }: { params: Promise<{ slug:
                 marginTop: "15px",
                 color: "var(--primary-gold-hover)"
               }}>
-                השגחת בד"ץ יורה דעה של הרב שלמה מחפוד שליט"א (שחיטת חלק) - מעניקה שקט נפשי מלא לאירוח של כל אורח ועדה ב{city.name}.
+                השגחת בד"ץ יורה דעה של הרב שלמה מחפוד שליט"א (שחיטת חלק): אפשר לארח בלי חשש כל אורח וכל עדה ב{city.name}.
               </div>
             </div>
 
