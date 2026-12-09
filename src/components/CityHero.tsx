@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { readEventParam, useEventParam } from "../lib/useEventParam";
 import { StarIcon, PhoneIcon } from "./icons";
 import AzkarotReviews from "./AzkarotReviews";
 import VideoTestimonial from "./VideoTestimonial";
+import HeroCallButton from "./HeroCallButton";
 
 interface CityHeroProps {
   cityName: string;
@@ -13,7 +14,7 @@ interface CityHeroProps {
 }
 
 export default function CityHero({ cityName, regionTitle, defaultIntro }: CityHeroProps) {
-  const searchParams = useSearchParams();
+  const eventParam = useEventParam();
   const [hash, setHash] = useState("");
 
   useEffect(() => {
@@ -42,7 +43,7 @@ export default function CityHero({ cityName, regionTitle, defaultIntro }: CityHe
         }
       }
 
-      const eventParam = searchParams.get("event")?.toLowerCase();
+      const eventParam = readEventParam();
       if (eventParam) {
         const elementId = eventParam === "brit" || eventParam === "ברית" ? "#brit" : 
                             eventParam === "hina" || eventParam === "חינה" ? "#hina" : 
@@ -60,9 +61,8 @@ export default function CityHero({ cityName, regionTitle, defaultIntro }: CityHe
     setTimeout(initScroll, 400);
 
     return () => window.removeEventListener("hashchange", handleHashChange);
-  }, [searchParams]);
+  }, []);
 
-  const eventParam = searchParams.get("event")?.toLowerCase() || "";
 
   const getService = () => {
     const hasBrit = hash.includes("brit") || eventParam.includes("brit") || eventParam.includes("ברית");
@@ -251,26 +251,7 @@ export default function CityHero({ cityName, regionTitle, defaultIntro }: CityHe
             <a href="#menu-section" className="btn btn-primary" style={{ padding: "12px 30px", fontSize: "1.1rem" }}>
               <span>להרכבת תפריט ב-₪58</span>
             </a>
-            {service !== "azkarot" && (
-              <a href="#video-testimonials" className="btn btn-outline" style={{ 
-                color: "#ffffff", 
-                borderColor: "rgba(255,255,255,0.4)",
-                padding: "12px 30px",
-                fontSize: "1.1rem"
-              }}>
-                <span style={{ display: "flex", alignItems: "center", gap: "8px", justifyContent: "center" }}><span>צפו בהמלצות וידאו</span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
-              </a>
-            )}
-            {service === "azkarot" && (
-              <a href="#azkarot-reviews" className="btn btn-outline" style={{ 
-                color: "#ffffff", 
-                borderColor: "rgba(255,255,255,0.4)",
-                padding: "12px 30px",
-                fontSize: "1.1rem"
-              }}>
-                <span>צפו בהמלצות</span>
-              </a>
-            )}
+            <HeroCallButton />
           </div>
         </div>
       </section>

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { CATERING_MENU, MenuCategory, Dish } from "../data/catering-content";
+import { track } from "../lib/track";
 
 interface MenuBuilderProps {
   menuData?: MenuCategory[];
@@ -290,6 +291,7 @@ export default function MenuBuilder({
     e.preventDefault();
     if (!canSubmit) return;
     const url = `https://wa.me/972526090930?text=${generateWhatsAppMessage()}`;
+    track("generate_lead", { lead_source: "menu_builder", method: "whatsapp", value: totalPrice, currency: "ILS", guests });
     window.open(url, "_blank");
   };
 
@@ -373,6 +375,7 @@ ${selectionsText}
       const result = await response.json();
       if (response.ok && result.success) {
         setIsSubmitted(true);
+        track("generate_lead", { lead_source: "menu_builder", method: "form", value: totalPrice, currency: "ILS", guests });
       } else {
         setSubmitError(result.message || "שגיאה בשליחת הטופס. אנא נסו שוב או התקשרו ישירות.");
       }
@@ -720,7 +723,7 @@ ${selectionsText}
                   letterSpacing: "0.02em",
                   display: "inline-block",
                   width: "fit-content"
-                }}>🚚 ללא עלות משלוח</span>
+                }}>לא כולל דמי משלוח</span>
               </div>
               <strong>₪{totalPrice.toLocaleString()}</strong>
             </div>
@@ -754,6 +757,9 @@ ${selectionsText}
               textAlign: "center"
             }}>
               ⚠️ יש לבחור לפחות מנה עיקרית אחת להמשך תיאום ההזמנה.
+              <a href="#contact-section" className="builder-callback-link">
+                עוד לא בחרתם מנות? השאירו טלפון ונחזור אליכם
+              </a>
             </div>
           )}
 

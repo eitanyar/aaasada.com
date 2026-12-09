@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import MenuBuilder from "../components/MenuBuilder";
 import ImageGallery from "../components/ImageGallery";
 import ProfessionalSupervision from "../components/ProfessionalSupervision";
@@ -6,6 +6,8 @@ import LocalDeliveryCard from "../components/LocalDeliveryCard";
 import VideoTestimonial from "../components/VideoTestimonial";
 import { CITY_DATA, CATERING_REGIONS } from "../data/catering-content";
 import { PhoneIcon, WhatsAppIcon, StarIcon, CheckIcon, KosherStampIcon, LocationPinIcon } from "../components/icons";
+import HeroCallButton from "../components/HeroCallButton";
+import { BUSINESS_NODE } from "../data/business-schema";
 
 export default function Home() {
   // Group cities by region for local SEO linking (Focus/Tier 1 cities only)
@@ -28,29 +30,17 @@ export default function Home() {
         "name": "קייטרינג טעם מהודר",
         "alternateName": ["טעם מהודר", "Taam Mehudar Catering"],
         "inLanguage": "he-IL",
-        "publisher": { "@id": "https://aaasada.com/#catering" }
+        "publisher": { "@id": "https://aaasada.com/#business" }
       },
       {
-        "@type": "CateringService",
+        "@type": "Service",
+        "serviceType": "קייטרינג לאירועים",
         "@id": "https://aaasada.com/#catering",
         "name": "קייטרינג טעם מהודר",
         "image": "https://aaasada.com/images/real/hero-home-real-event-table.webp",
         "description": "שירותי קייטרינג ביתי ואוכל מוכן לאירועים קטנים, שבתות חתן, אזכרות ובריתות. תפריט בשרי עשיר ושופע ב-58 ש\"ח בלבד למנה בכשרות המהודרת של בד\"ץ הרב מחפוד.",
-        "telephone": "052-609-0930",
         "url": "https://aaasada.com/",
-        "priceRange": "$$",
-        "provider": {
-          "@type": "LocalBusiness",
-          "name": "קייטרינג טעם מהודר",
-          "telephone": "052-609-0930",
-          "priceRange": "$$",
-          "image": "https://aaasada.com/images/real/hero-home-real-event-table.webp",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "בני ברק",
-            "addressCountry": "IL"
-          }
-        },
+        "provider": BUSINESS_NODE,
         "areaServed": [
           { "@type": "AdministrativeArea", "name": "המרכז" },
           { "@type": "AdministrativeArea", "name": "השרון" },
@@ -58,15 +48,12 @@ export default function Home() {
           { "@type": "AdministrativeArea", "name": "הדרום" },
           { "@type": "AdministrativeArea", "name": "השומרון" }
         ],
-        "hasMenu": {
-          "@type": "FoodMenu",
+        "offers": {
           "name": "תפריט בשרי כשר למהדרין ב-58 ש\"ח",
-          "offers": {
             "@type": "Offer",
             "price": "58.00",
             "priceCurrency": "ILS"
           }
-        }
       },
       {
         "@type": "FAQPage",
@@ -149,14 +136,7 @@ export default function Home() {
             <a href="#menu-section" className="btn btn-primary">
               <span>להרכבת תפריט ב-₪58</span>
             </a>
-            <a href="#video-testimonials" className="btn btn-outline" style={{
-              color: "#ffffff",
-              borderColor: "rgba(255,255,255,0.4)",
-              padding: "12px 30px",
-              fontSize: "1.1rem"
-            }}>
-              <span style={{ display: "flex", alignItems: "center", gap: "8px", justifyContent: "center" }}><span>צפו בהמלצות וידאו</span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
-            </a>
+            <HeroCallButton />
           </div>
         </div>
       </section>
@@ -165,20 +145,8 @@ export default function Home() {
       {/* Key Details Section */}
       <section className="section" style={{ backgroundColor: "#ffffff" }}>
         <div className="container">
-          <Suspense fallback={
-            <div className="card" style={{
-              background: "#ffffff",
-              padding: "var(--spacing-md)",
-              borderRadius: "var(--border-radius-md)",
-              border: "1.5px solid var(--border-color)",
-              boxShadow: "var(--shadow-subtle)"
-            }}>
-              <h3>משלוח אוכל מוכן</h3>
-              <p>משלוח מבוקר לכל שכונות העיר. פרטי אספקה ומחיר יימסרו בתיאום טלפוני.</p>
-            </div>
-          }>
-            <LocalDeliveryCard />
-          </Suspense>
+                      <LocalDeliveryCard />
+          
         </div>
       </section>
 
@@ -470,7 +438,7 @@ export default function Home() {
       <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)" }}>
         <div className="container">
           <div style={{ textAlign: "center", marginBottom: "var(--spacing-md)" }}>
-            <h3 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", fontWeight: "600" }}>סניפים ואזורי שירות משלוחי אוכל חם</h3>
+            <h3 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", fontWeight: "600" }}>אזורי שירות ומשלוחים</h3>
             <p style={{ fontSize: "0.95rem" }}>משלוחי קייטרינג בשרי כשר למהדרין בהשגחת הרב מחפוד בכל ערי המרכז, השרון, השפלה, הדרום והשומרון.</p>
           </div>
 

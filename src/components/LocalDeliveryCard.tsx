@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useSearchParams, usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { PhoneIcon } from "./icons";
 import styles from "./DeliveryDetails.module.css";
 
@@ -19,12 +19,15 @@ export default function LocalDeliveryCard({
   priceText = "₪58 בלבד למנה בשרית עשירה",
   azkarotDual = false
 }: LocalDeliveryCardProps) {
-  const searchParams = useSearchParams();
+  // The ?event= param is read after mount (not via useSearchParams) so the
+  // card is part of the static HTML instead of a client-only render.
   const pathname = usePathname() || "";
   const [hash, setHash] = useState("");
+  const [eventParam, setEventParam] = useState("");
 
   useEffect(() => {
     setHash(window.location.hash.toLowerCase());
+    setEventParam((new URLSearchParams(window.location.search).get("event") || "").toLowerCase());
     const handleHashChange = () => {
       setHash(window.location.hash.toLowerCase());
     };
@@ -32,7 +35,6 @@ export default function LocalDeliveryCard({
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
 
-  const eventParam = searchParams.get("event")?.toLowerCase() || "";
   const isShabbatChatan =
     isShabbatChatanOverride ||
     hash.includes("shabbat-chatan") ||

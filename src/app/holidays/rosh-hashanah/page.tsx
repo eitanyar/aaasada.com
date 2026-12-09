@@ -52,7 +52,7 @@ export default function RoshHashanahPage() {
           }}>
             חגיגה של טעם, ריח וצבע לשולחן החג — מגשי אוכל מוכן חמים ונדיבים, מבושלים באהבה ומגיעים ישירות אליכם.
             <br />
-            <strong>שבוע אחרון למבצע — מ-10 מנות בלבד!</strong>
+            <strong>ההזמנות לראש השנה תשפ&quot;ז נסגרו. התפריט לחג הבא יתעדכן כאן לקראת החג.</strong>
             <br />
             <span style={{ fontSize: "1.1rem" }}>110 ₪ למנה</span>
           </p>
@@ -84,7 +84,7 @@ export default function RoshHashanahPage() {
             }}
           >
             <p style={{ margin: 0, fontSize: "1.02rem", lineHeight: "1.6" }}>
-              🗓️ <strong>מועד אחרון להזמנות:</strong> {ORDER_DEADLINE_DATE} ({ORDER_DEADLINE_HEBREW_DATE})
+              🗓️ <strong>מועד אחרון להזמנות (תשפ&quot;ז):</strong> {ORDER_DEADLINE_DATE} ({ORDER_DEADLINE_HEBREW_DATE})
             </p>
             <p style={{ margin: 0, fontSize: "1.02rem", lineHeight: "1.6" }}>
               🚚 <strong>מועדי אספקה:</strong> {DELIVERY_WINDOW_TEXT}

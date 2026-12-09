@@ -1,10 +1,12 @@
-import React, { Suspense } from "react";
+import React from "react";
 import MenuBuilder from "../../components/MenuBuilder";
 import ProfessionalSupervision from "../../components/ProfessionalSupervision";
 import LocalDeliveryCard from "../../components/LocalDeliveryCard";
 import { CITY_DATA, CATERING_REGIONS } from "../../data/catering-content";
 import { CheckIcon, PhoneIcon } from "../../components/icons";
 import AzkarotReviews from "../../components/AzkarotReviews";
+import HeroCallButton from "../../components/HeroCallButton";
+import { BUSINESS_NODE } from "../../data/business-schema";
 
 export const metadata = {
   title: "קייטרינג לאזכרה כשר למהדרין בד\"ץ הרב מחפוד | טעם מהודר",
@@ -28,19 +30,14 @@ export default function AzkarotGeneralPage() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "CateringService",
+        "@type": "Service",
+        "serviceType": "קייטרינג לאירועים",
         "@id": "https://aaasada.com/azkarot#catering",
         "name": "קייטרינג לאזכרה וסעודות אבלים - טעם מהודר",
         "image": "https://aaasada.com/images/real/azkarot-real-set-table.webp",
         "description": "קייטרינג לאזכרות, שבעה וסעודות אבלים. אוכל מוכן בשרי חם, עשיר וכשר למהדרין בהשגחת בד\"ץ הרב מחפוד ב-58 ש\"ח בלבד למנה.",
-        "telephone": "052-609-0930",
         "url": "https://aaasada.com/azkarot",
-        "priceRange": "$$",
-        "provider": {
-          "@type": "LocalBusiness",
-          "name": "קייטרינג טעם מהודר",
-          "telephone": "052-609-0930"
-        },
+        "provider": BUSINESS_NODE,
         "areaServed": [
           { "@type": "AdministrativeArea", "name": "המרכז" },
           { "@type": "AdministrativeArea", "name": "השרון" },
@@ -48,15 +45,12 @@ export default function AzkarotGeneralPage() {
           { "@type": "AdministrativeArea", "name": "הדרום" },
           { "@type": "AdministrativeArea", "name": "השומרון" }
         ],
-        "hasMenu": {
-          "@type": "FoodMenu",
+        "offers": {
           "name": "תפריט בשרי לאזכרה ב-58 ש\"ח",
-          "offers": {
             "@type": "Offer",
             "price": "58.00",
             "priceCurrency": "ILS"
           }
-        }
       },
       {
         "@type": "FAQPage",
@@ -157,14 +151,7 @@ export default function AzkarotGeneralPage() {
             <a href="#menu-section" className="btn btn-primary">
               <span>להרכבת תפריט לאזכרה</span>
             </a>
-            <a href="#azkarot-reviews" className="btn btn-outline" style={{
-              color: "#ffffff",
-              borderColor: "rgba(255,255,255,0.4)",
-              padding: "12px 30px",
-              fontSize: "1.1rem"
-            }}>
-              <span>צפו בהמלצות</span>
-            </a>
+            <HeroCallButton />
           </div>
         </div>
       </section>
@@ -175,20 +162,8 @@ export default function AzkarotGeneralPage() {
       {/* Key Details Section */}
       <section className="section" style={{ backgroundColor: "#ffffff" }}>
         <div className="container">
-          <Suspense fallback={
-            <div className="card" style={{
-              background: "#ffffff",
-              padding: "var(--spacing-md)",
-              borderRadius: "var(--border-radius-md)",
-              border: "1.5px solid var(--border-color)",
-              boxShadow: "var(--shadow-subtle)"
-            }}>
-              <h3>משלוח אוכל מוכן</h3>
-              <p>משלוח מבוקר לכל שכונות העיר. פרטי אספקה ומחיר יימסרו בתיאום טלפוני.</p>
-            </div>
-          }>
-            <LocalDeliveryCard />
-          </Suspense>
+                      <LocalDeliveryCard />
+          
         </div>
       </section>
 

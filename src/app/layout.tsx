@@ -5,6 +5,8 @@ import MobileHeader from "../components/MobileHeader";
 import "./globals.css";
 import AccessibilityWidget from "../components/AccessibilityWidget";
 import CookieBanner from "../components/CookieBanner";
+import QuickContact from "../components/QuickContact";
+import TrackClicks from "../components/TrackClicks";
 import { Assistant, Frank_Ruhl_Libre } from "next/font/google";
 
 const assistant = Assistant({
@@ -37,6 +39,15 @@ export const metadata: Metadata = {
   verification: {
     google: "mziWgM9cmVAs8D971TBgCbZnCCnEPMAyNG7vg98Fy7E",
   },
+  // Share card (WhatsApp, Facebook). Title and description fall back to each
+  // page's own <title> and meta description.
+  openGraph: {
+    type: "website",
+    locale: "he_IL",
+    siteName: "קייטרינג טעם מהודר",
+    images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: "שולחן אירוע ערוך עם מגשי אוכל של קייטרינג טעם מהודר" }],
+  },
+  twitter: { card: "summary_large_image", images: ["/images/og-default.jpg"] },
 };
 
 export default function RootLayout({
@@ -157,7 +168,7 @@ export default function RootLayout({
                 <li><a href="/hina">חינה</a></li>
                 <li><a href="/azkarot">אזכרות</a></li>
                 <li><a href="/#menu-section">התפריט שלנו</a></li>
-                <li><a href="/#contact-section">צור קשר</a></li>
+                <li><a href="#contact-section">צור קשר</a></li>
               </ul>
             </nav>
             <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
@@ -172,9 +183,12 @@ export default function RootLayout({
 
 
         {/* Main Content Area */}
-        <main style={{ minHeight: "80vh", paddingBottom: "80px" }}>
+        <main style={{ minHeight: "80vh" }}>
           {children}
         </main>
+
+        {/* Callback form: target of every "צור קשר" link */}
+        <QuickContact />
 
         {/* Footer */}
         <footer style={{ backgroundColor: "var(--bg-footer)", color: "var(--text-light)", padding: "var(--spacing-xl) 0 var(--spacing-lg) 0", borderTop: "4px solid var(--primary-gold)" }}>
@@ -221,19 +235,18 @@ export default function RootLayout({
                 {" • "}
                 <a href="/accessibility" style={{ color: "#aaa", textDecoration: "underline", margin: "0 6px" }}>הצהרת נגישות</a>
               </span>
-              <span>עיצוב ופיתוח: Next.js Static.</span>
             </div>
           </div>
         </footer>
 
         {/* Floating CTA Mobile Bar */}
-        <div className="floating-cta">
+        <div className="floating-cta" data-cta="mobile-bar">
           <a href="tel:052-609-0930" className="btn btn-secondary" style={{ flex: 1, gap: "6px" }}>
             <PhoneIcon size={16} />
             <span>חייגו כעת</span>
           </a>
           <a
-            href="https://wa.me/972526090930?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A8%D7%A6%D7%99%D7%AA%D7%99%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A7%D7%99%D7%99%D7%98%D7%A8%D7%99%D7%A0%D7%92%20%D7%91%D7%A9%D7%A8%D7%99%20%D7%9B%D7%A9%D7%A8%20%D7%9C%D7%9e%D7%94%D7%93%D7%A8%D7%99%D7%9F"
+            href="https://wa.me/972526090930?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A8%D7%A6%D7%99%D7%AA%D7%99%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A7%D7%99%D7%99%D7%98%D7%A8%D7%99%D7%A0%D7%92%20%D7%91%D7%A9%D7%A8%D7%99%20%D7%9B%D7%A9%D7%A8%20%D7%9C%D7%9E%D7%94%D7%93%D7%A8%D7%99%D7%9F"
             className="btn btn-whatsapp"
             style={{ flex: 1, gap: "6px" }}
           >
@@ -243,6 +256,7 @@ export default function RootLayout({
         </div>
 
         {/* Global Compliance & Accessibility Widgets */}
+        <TrackClicks />
         <AccessibilityWidget />
         <CookieBanner />
       </body>

@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import { notFound } from "next/navigation";
 import { CITY_DATA, CATERING_REGIONS, CityConfig } from "../../../data/catering-content";
 import MenuBuilder from "../../../components/MenuBuilder";
@@ -6,6 +6,7 @@ import CityHero from "../../../components/CityHero";
 import LocalDeliveryCard from "../../../components/LocalDeliveryCard";
 import LocalIntro from "../../../components/LocalIntro";
 import ImageGallery from "../../../components/ImageGallery";
+import { BUSINESS_NODE } from "../../../data/business-schema";
 
 // Define the static slugs to pre-render during build time (required for output: export)
 export async function generateStaticParams() {
@@ -51,37 +52,24 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "CateringService",
+        "@type": "Service",
+        "serviceType": "קייטרינג לאירועים",
         "@id": `https://aaasada.com/city/${city.slug}#catering`,
         "name": `קייטרינג טעם מהודר ${city.name}`,
         "image": "https://aaasada.com/images/real/hero-home-real-event-table.webp",
         "description": `אוכל מוכן בשרי כשר למהדרין בהשגחת בד\"ץ הרב מחפוד ב${city.name} לשבת חתן, בריתות ואזכרות.`,
-        "telephone": "052-609-0930",
         "url": `https://aaasada.com/city/${city.slug}`,
-        "priceRange": "$$",
-        "provider": {
-          "@type": "LocalBusiness",
-          "name": "קייטרינג טעם מהודר",
-          "telephone": "052-609-0930",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": city.name,
-            "addressCountry": "IL"
-          }
-        },
+        "provider": BUSINESS_NODE,
         "areaServed": {
           "@type": "AdministrativeArea",
           "name": city.name
         },
-        "hasMenu": {
-          "@type": "FoodMenu",
+        "offers": {
           "name": "תפריט בשרי כשר למהדרין ב-58 ש\"ח",
-          "offers": {
             "@type": "Offer",
             "price": "58.00",
             "priceCurrency": "ILS"
           }
-        }
       },
       {
         "@type": "Product",
@@ -148,48 +136,18 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       />
 
       {/* City Hero Section (Client Side Listeners Active) */}
-      <Suspense fallback={
-        <section className="section" style={{
-          background: "linear-gradient(135deg, var(--secondary-green) 0%, #202c11 100%)",
-          color: "var(--text-light)",
-          padding: "var(--spacing-xl) 0",
-          borderBottom: "4px solid var(--primary-gold)",
-          textAlign: "center"
-        }}>
-          <div className="container">
-            <h1 style={{ color: "#ffffff", fontSize: "clamp(1.8rem, 5vw, 3.2rem)", fontFamily: "var(--font-frank-ruhl)", fontWeight: 900 }}>
-              קייטרינג בשרי ומגשי אוכל מוכן לאירועים ב{city.name}
-            </h1>
-            <p style={{ color: "#e2e8f0", fontSize: "1.2rem", maxWidth: "800px", margin: "15px auto 0 auto", lineHeight: "1.7" }}>
-              {city.customIntro}
-            </p>
-          </div>
-        </section>
-      }>
-        <CityHero
+              <CityHero
           cityName={city.name}
           regionTitle={regionTitle}
           defaultIntro={city.customIntro}
         />
-      </Suspense>
+      
 
       {/* Key Details Section */}
       <section className="section" style={{ backgroundColor: "#ffffff" }}>
         <div className="container">
-          <Suspense fallback={
-            <div className="card" style={{
-              background: "#ffffff",
-              padding: "var(--spacing-md)",
-              borderRadius: "var(--border-radius-md)",
-              border: "1.5px solid var(--border-color)",
-              boxShadow: "var(--shadow-subtle)"
-            }}>
-              <h3>משלוח אוכל מוכן ל{city.name}</h3>
-              <p>משלוח מבוקר לכל שכונות העיר. פרטי אספקה ומחיר יימסרו בתיאום טלפוני.</p>
-            </div>
-          }>
-            <LocalDeliveryCard cityName={city.name} />
-          </Suspense>
+                      <LocalDeliveryCard cityName={city.name} />
+          
         </div>
       </section>
 
@@ -340,9 +298,8 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         <div className="container">
           <div style={{ maxWidth: "800px", margin: "0 auto" }}>
             <h2>פתרון קייטרינג בשרי מנצח ב{city.name}</h2>
-            <Suspense fallback={<p>{city.customIntro}</p>}>
-              <LocalIntro cityName={city.name} defaultIntro={city.customIntro} />
-            </Suspense>
+                          <LocalIntro cityName={city.name} defaultIntro={city.customIntro} />
+            
             {city.localTrustHook && (
               <div style={{
                 backgroundColor: "var(--primary-gold-light)",

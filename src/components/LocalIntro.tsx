@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEventParam } from "../lib/useEventParam";
 
 interface LocalIntroProps {
   cityName: string;
@@ -9,7 +9,7 @@ interface LocalIntroProps {
 }
 
 export default function LocalIntro({ cityName, defaultIntro }: LocalIntroProps) {
-  const searchParams = useSearchParams();
+  const eventParam = useEventParam();
   const [hash, setHash] = useState("");
 
   useEffect(() => {
@@ -21,7 +21,6 @@ export default function LocalIntro({ cityName, defaultIntro }: LocalIntroProps) 
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
 
-  const eventParam = searchParams.get("event")?.toLowerCase() || "";
 
   const getIntroText = () => {
     const hasBrit = hash.includes("brit") || eventParam.includes("brit") || eventParam.includes("ברית");

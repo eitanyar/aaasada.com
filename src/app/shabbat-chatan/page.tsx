@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import MenuBuilder from "../../components/MenuBuilder";
 import ProfessionalSupervision from "../../components/ProfessionalSupervision";
 import LocalDeliveryCard from "../../components/LocalDeliveryCard";
@@ -6,6 +6,8 @@ import VideoTestimonial from "../../components/VideoTestimonial";
 import ShabbatChatanReviews from "../../components/ShabbatChatanReviews";
 import { CITY_DATA, CATERING_REGIONS } from "../../data/catering-content";
 import { CheckIcon, PhoneIcon } from "../../components/icons";
+import HeroCallButton from "../../components/HeroCallButton";
+import { BUSINESS_NODE } from "../../data/business-schema";
 
 export const metadata = {
   title: "קייטרינג לשבת חתן כשר למהדרין בד\"ץ מחפוד | טעם מהודר",
@@ -29,19 +31,14 @@ export default function ShabbatChatanGeneralPage() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "CateringService",
+        "@type": "Service",
+        "serviceType": "קייטרינג לאירועים",
         "@id": "https://aaasada.com/shabbat-chatan#catering",
         "name": "קייטרינג לשבת חתן - טעם מהודר",
         "image": "https://aaasada.com/images/real/shabbat-chatan-real-salads-table.webp",
         "description": "קייטרינג לשבת חתן ועליות לתורה. אוכל מוכן בשרי מקורר לשמירה על הטריות, עשיר וכשר למהדרין בהשגחת בד\"ץ הרב מחפוד ב-58 ש\"ח בלבד למנה.",
-        "telephone": "052-609-0930",
         "url": "https://aaasada.com/shabbat-chatan",
-        "priceRange": "$$",
-        "provider": {
-          "@type": "LocalBusiness",
-          "name": "קייטרינג טעם מהודר",
-          "telephone": "052-609-0930"
-        },
+        "provider": BUSINESS_NODE,
         "areaServed": [
           { "@type": "AdministrativeArea", "name": "המרכז" },
           { "@type": "AdministrativeArea", "name": "השרון" },
@@ -49,15 +46,12 @@ export default function ShabbatChatanGeneralPage() {
           { "@type": "AdministrativeArea", "name": "הדרום" },
           { "@type": "AdministrativeArea", "name": "השומרון" }
         ],
-        "hasMenu": {
-          "@type": "FoodMenu",
+        "offers": {
           "name": "תפריט בשרי לשבת חתן ב-58 ש\"ח",
-          "offers": {
             "@type": "Offer",
             "price": "58.00",
             "priceCurrency": "ILS"
           }
-        }
       },
       {
         "@type": "FAQPage",
@@ -152,14 +146,7 @@ export default function ShabbatChatanGeneralPage() {
             <a href="#menu-section" className="btn btn-primary">
               <span>להרכבת תפריט שבת חתן</span>
             </a>
-            <a href="#video-testimonials" className="btn btn-outline" style={{
-              color: "#ffffff",
-              borderColor: "rgba(255,255,255,0.4)",
-              padding: "12px 30px",
-              fontSize: "1.1rem"
-            }}>
-              <span style={{ display: "flex", alignItems: "center", gap: "8px", justifyContent: "center" }}><span>צפו בהמלצות וידאו</span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
-            </a>
+            <HeroCallButton />
           </div>
         </div>
       </section>
@@ -173,20 +160,8 @@ export default function ShabbatChatanGeneralPage() {
       {/* Key Details Section */}
       <section className="section" style={{ backgroundColor: "#ffffff" }}>
         <div className="container" style={{ display: "flex", flexDirection: "column", gap: "30px" }}>
-          <Suspense fallback={
-            <div className="card" style={{
-              background: "#ffffff",
-              padding: "var(--spacing-md)",
-              borderRadius: "var(--border-radius-md)",
-              border: "1.5px solid var(--border-color)",
-              boxShadow: "var(--shadow-subtle)"
-            }}>
-              <h3>משלוח אוכל מוכן</h3>
-              <p>משלוח מבוקר לכל שכונות העיר. פרטי אספקה ומחיר יימסרו בתיאום טלפוני.</p>
-            </div>
-          }>
-            <LocalDeliveryCard isShabbatChatanOverride={true} priceText="₪58 למנה / ₪149 לחבילת 3 סעודות" />
-          </Suspense>
+                      <LocalDeliveryCard isShabbatChatanOverride={true} priceText="₪58 למנה / ₪149 לחבילת 3 סעודות" />
+          
 
           {/* 149 NIS Package Callout */}
           <div style={{
@@ -357,7 +332,7 @@ export default function ShabbatChatanGeneralPage() {
             <div className="card" style={{ padding: "var(--spacing-md)", backgroundColor: "var(--bg-warm-sand)", borderRadius: "var(--border-radius-md)", border: "2px solid var(--primary-gold)" }}>
               <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold", fontSize: "1.2rem" }}>🤵 קייטרינג שבת חתן עם שירות מלצרים</h3>
               <p style={{ fontSize: "0.95rem", lineHeight: "1.6" }}>
-                שירות מלצרים לשבת חתן הוא אפשרי לחלוטין — וכמובן בתנאי כשרות מחמירים. מכיוון שהמלצרים שוהים את כל השבת במקום האירוח, <strong>בעל השמחה אחראי לתיאום סידורי הלינה</strong> עבורם. כתוצאה מכך, צוות המלצרים נוכח ומגיש <strong>בכל 3 סעודות השבת</strong> — מה שמעלה את עלות השירות בהתאם.
+                שירות מלצרים לשבת חתן אפשרי באירועים של 80 אורחים ומעלה, בתנאי כשרות מחמירים. לאירועים קטנים יותר אנחנו ממליצים על משלוח מגשים להגשה עצמית: המנות נדיבות, קל להגיש אותן לאורחים, והעלות נמוכה בהרבה. מכיוון שהמלצרים שוהים את כל השבת במקום האירוח, <strong>בעל השמחה אחראי לתיאום סידורי הלינה</strong> עבורם. כתוצאה מכך, צוות המלצרים נוכח ומגיש <strong>בכל 3 סעודות השבת</strong> — מה שמעלה את עלות השירות בהתאם.
               </p>
               <p style={{ fontSize: "0.88rem", color: "var(--text-muted)", marginTop: "10px", marginBottom: 0, borderTop: "1px solid var(--border-color)", paddingTop: "10px" }}>
                 📞 <strong>לפרטים נוספים ותיאום</strong> — צרו קשר ישירות עמנו: <a href="tel:052-609-0930" style={{ color: "var(--secondary-green)", fontWeight: "bold" }}>052-609-0930</a>
@@ -462,7 +437,7 @@ export default function ShabbatChatanGeneralPage() {
             <details className="faq-item">
               <summary className="faq-summary">איפה אפשר למצוא את המחירים לקייטרינג שבת חתן?</summary>
               <div className="faq-content">
-                המחירים שלנו לשבת חתן משתלמים וברורים. החל מ-58 ש"ח למנה, בלי הפתעות בסוף. המחירים תמיד נשארים הוגנים וזולים. יש לנו טווח מחירים רחב שמתאים לכל תקציב. השבת כוללת שלוש סעודות, ואנחנו יכולים לספק קייטרינג לכל הסעודות או רק לחלק מהן. הכי פשוט זה להתקשר ל-052-6090930 או לשלוח הודעה בוואסטאפ ונעשה לכם חישוב מדויק.
+                המחירים שלנו לשבת חתן משתלמים וברורים. החל מ-58 ש"ח למנה, בלי הפתעות בסוף. המחירים תמיד נשארים הוגנים וזולים. יש לנו טווח מחירים רחב שמתאים לכל תקציב. השבת כוללת שלוש סעודות, ואנחנו יכולים לספק קייטרינג לכל הסעודות או רק לחלק מהן. הכי פשוט זה להתקשר ל-052-6090930 או לשלוח הודעה בוואטסאפ ונעשה לכם חישוב מדויק.
               </div>
             </details>
 
@@ -483,7 +458,7 @@ export default function ShabbatChatanGeneralPage() {
             <details className="faq-item">
               <summary className="faq-summary">מה מחיר ארוחה אחת לשבת חתן ולגבי שלושת הסעודות- במה שונה המבצע לכל הארוחות?</summary>
               <div className="faq-content">
-                כל ארוחה ומאפייניה על מנת שהשבת הזו תהיה מושלמת למלך שלנו. כך, בדקנו עם מאות מוזמנים לפני שיצרנו את התפריט לשבת השלמה. ארוחה ראשונה (קידוש) עולה 58 ש"ח. לכל שלושת הסעודות? 149 ש"ח בלבד. מדובר בארוחת קידוש עשירה במיוחד ועוד שתי ארוחות משלימות המתוכננות בדיוק לזמני השבת.
+                סעודה אחת, בדרך כלל הקידוש או סעודת שבת בצהריים, עולה 58 ש"ח למנה. חבילה של שלוש הסעודות עולה 149 ש"ח לסועד. היא כוללת סעודת ליל שבת עם שתי מנות ביניים, סעודת שבת בצהריים, וסעודה שלישית קלה יותר עם דג מושט מטוגן ופשטידה חמה.
               </div>
             </details>
           </div>

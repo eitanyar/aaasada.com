@@ -1589,3 +1589,157 @@ body.accessibility-high-contrast img {
     scroll-snap-align: unset;
   }
 }
+
+/* ==========================================================================
+   Hero call button, quick contact block, mobile bar clearance
+   ========================================================================== */
+.hero-call-btn,
+.hero-call-btn:hover {
+  color: #ffffff;
+}
+.hero-call-btn {
+  border-color: rgba(255, 255, 255, 0.55);
+  direction: rtl;
+}
+.hero-call-btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+}
+
+.quick-contact {
+  background-color: #ffffff;
+  border-top: 1px solid var(--border-color);
+  padding: var(--spacing-xl) 0;
+  scroll-margin-top: 70px;
+}
+.quick-contact-inner {
+  display: grid;
+  gap: var(--spacing-lg);
+  align-items: start;
+}
+.quick-contact-text p {
+  max-width: 46ch;
+}
+.quick-contact-direct {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.quick-contact-direct .btn {
+  padding: 12px 22px;
+  font-size: 1.05rem;
+}
+.quick-contact-form {
+  display: grid;
+  gap: 14px;
+  background-color: var(--bg-warm-sand);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-md);
+}
+.quick-contact-form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 1rem;
+}
+.quick-contact-form input[type="text"],
+.quick-contact-form input[type="tel"],
+.quick-contact-form input[type="number"],
+.quick-contact-form select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--text-dark);
+  background-color: #ffffff;
+  border: 1px solid #cfc5ab;
+  border-radius: var(--border-radius-sm);
+  text-align: right;
+}
+.quick-contact-form input:focus-visible,
+.quick-contact-form select:focus-visible {
+  outline: 2px solid var(--secondary-green);
+  outline-offset: 1px;
+  border-color: var(--secondary-green);
+}
+.quick-contact-form .quick-contact-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.quick-contact-consent input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--secondary-green);
+}
+.quick-contact-consent a {
+  color: var(--secondary-green);
+  text-decoration: underline;
+}
+.quick-contact-form .btn {
+  width: 100%;
+  min-height: 52px;
+}
+.quick-contact-form .btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.quick-contact-error {
+  margin: 0;
+  color: var(--accent-terracotta);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.quick-contact-done {
+  text-align: center;
+  font-size: 1.1rem;
+}
+.quick-contact-done p {
+  margin: 8px 0 0;
+}
+@media (min-width: 768px) {
+  .quick-contact-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .quick-contact-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .quick-contact-form .quick-contact-consent,
+  .quick-contact-form .quick-contact-error,
+  .quick-contact-form .btn {
+    grid-column: 1 / -1;
+  }
+}
+
+.builder-callback-link {
+  display: block;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  text-decoration: underline;
+}
+.builder-callback-link:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 767px) {
+  /* Keep the fixed call/WhatsApp bar from covering the end of the footer */
+  footer {
+    padding-bottom: 86px !important;
+  }
+  /* The cookie notice sits above the bar instead of on top of it */
+  .cookie-consent-banner {
+    bottom: calc(59px + env(safe-area-inset-bottom));
+    padding-bottom: 8px;
+  }
+}

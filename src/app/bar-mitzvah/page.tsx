@@ -4,6 +4,8 @@ import ProfessionalSupervision from "../../components/ProfessionalSupervision";
 import { CITY_DATA, CATERING_REGIONS } from "../../data/catering-content";
 import { PhoneIcon, StarIcon, CheckIcon } from "../../components/icons";
 import VideoTestimonial from "../../components/VideoTestimonial";
+import HeroCallButton from "../../components/HeroCallButton";
+import { BUSINESS_NODE } from "../../data/business-schema";
 
 export const metadata = {
   title: "קייטרינג לבר מצווה כשר למהדרין בד\"ץ מחפוד | טעם מהודר",
@@ -27,19 +29,14 @@ export default function BarMitzvahGeneralPage() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "CateringService",
+        "@type": "Service",
+        "serviceType": "קייטרינג לאירועים",
         "@id": "https://aaasada.com/bar-mitzvah#catering",
         "name": "קייטרינג לבר מצווה - טעם מהודר",
         "image": "https://aaasada.com/images/real/bar-mitzvah-real-hummus-falafel.webp",
         "description": "קייטרינג לבר מצווה ובת מצווה. אוכל מוכן בשרי חם, עשיר וכשר למהדרין בהשגחת בד\"ץ הרב מחפוד ב-58 ש\"ח בלבד למנה.",
-        "telephone": "052-609-0930",
         "url": "https://aaasada.com/bar-mitzvah",
-        "priceRange": "$$",
-        "provider": {
-          "@type": "LocalBusiness",
-          "name": "קייטרינג טעם מהודר",
-          "telephone": "052-609-0930"
-        },
+        "provider": BUSINESS_NODE,
         "areaServed": [
           { "@type": "AdministrativeArea", "name": "המרכז" },
           { "@type": "AdministrativeArea", "name": "השרון" },
@@ -47,15 +44,12 @@ export default function BarMitzvahGeneralPage() {
           { "@type": "AdministrativeArea", "name": "הדרום" },
           { "@type": "AdministrativeArea", "name": "השומרון" }
         ],
-        "hasMenu": {
-          "@type": "FoodMenu",
+        "offers": {
           "name": "תפריט בשרי לבר מצווה ב-58 ש\"ח",
-          "offers": {
             "@type": "Offer",
             "price": "58.00",
             "priceCurrency": "ILS"
           }
-        }
       },
       {
         "@type": "FAQPage",
@@ -151,14 +145,7 @@ export default function BarMitzvahGeneralPage() {
             <a href="#menu-section" className="btn btn-primary">
               <span>להרכבת תפריט לבר מצווה</span>
             </a>
-            <a href="#video-testimonials" className="btn btn-outline" style={{
-              color: "#ffffff",
-              borderColor: "rgba(255,255,255,0.4)",
-              padding: "12px 30px",
-              fontSize: "1.1rem"
-            }}>
-              <span style={{ display: "flex", alignItems: "center", gap: "8px", justifyContent: "center" }}><span>צפו בהמלצות וידאו</span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
-            </a>
+            <HeroCallButton />
           </div>
         </div>
       </section>
