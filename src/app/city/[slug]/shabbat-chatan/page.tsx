@@ -148,7 +148,7 @@ export default async function ShabbatChatanCityPage({ params }: { params: Promis
               display: "inline-block",
               marginBottom: "15px"
             }}>
-              🌟 מבצע בלעדי לשבת חתן ב{city.name}
+              מבצע בלעדי לשבת חתן ב{city.name}
             </span>
             <h3 style={{
               color: "var(--secondary-green)",
@@ -185,14 +185,14 @@ export default async function ShabbatChatanCityPage({ params }: { params: Promis
                 boxShadow: "0 4px 10px rgba(0,0,0,0.02)"
               }}>
                 <h4 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "6px", marginBottom: "12px", fontSize: "1.1rem", fontFamily: "sans-serif", fontWeight: "bold" }}>
-                  🕯️ סעודת ליל שבת (ערב שבת)
+                  סעודת ליל שבת (ערב שבת)
                 </h4>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.95rem" }}>
-                  <li>🥗 <strong>7 סלטים טריים</strong> לבחירה</li>
-                  <li>🍚 <strong>3 תוספות חמות</strong> לבחירה</li>
-                  <li>🍽️ <strong>2 מנות ביניים</strong> לבחירה</li>
-                  <li>🥩 <strong>3 מנות עיקריות</strong> לבחירה</li>
-                  <li>🥖 <strong>לחמנייה טרייה לכל סועד</strong></li>
+                  <li><strong>7 סלטים טריים</strong> לבחירה</li>
+                  <li><strong>3 תוספות חמות</strong> לבחירה</li>
+                  <li><strong>2 מנות ביניים</strong> לבחירה</li>
+                  <li><strong>3 מנות עיקריות</strong> לבחירה</li>
+                  <li><strong>לחמנייה טרייה לכל סועד</strong></li>
                 </ul>
               </div>
 
@@ -205,13 +205,13 @@ export default async function ShabbatChatanCityPage({ params }: { params: Promis
                 boxShadow: "0 4px 10px rgba(0,0,0,0.02)"
               }}>
                 <h4 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "6px", marginBottom: "12px", fontSize: "1.1rem", fontFamily: "sans-serif", fontWeight: "bold" }}>
-                  ☀️ סעודת יום שבת (שבת צהריים)
+                  סעודת יום שבת (שבת צהריים)
                 </h4>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.95rem" }}>
-                  <li>🥗 <strong>7 סלטים טריים</strong> לבחירה</li>
-                  <li>🍚 <strong>3 תוספות חמות</strong> לבחירה</li>
-                  <li>🥩 <strong>3 מנות עיקריות</strong> לבחירה</li>
-                  <li>🥖 <strong>לחמנייה טרייה לכל סועד</strong></li>
+                  <li><strong>7 סלטים טריים</strong> לבחירה</li>
+                  <li><strong>3 תוספות חמות</strong> לבחירה</li>
+                  <li><strong>3 מנות עיקריות</strong> לבחירה</li>
+                  <li><strong>לחמנייה טרייה לכל סועד</strong></li>
                 </ul>
               </div>
 
@@ -224,13 +224,13 @@ export default async function ShabbatChatanCityPage({ params }: { params: Promis
                 boxShadow: "0 4px 10px rgba(0,0,0,0.02)"
               }}>
                 <h4 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "6px", marginBottom: "12px", fontSize: "1.1rem", fontFamily: "sans-serif", fontWeight: "bold" }}>
-                  🌅 סעודה שלישית (שבת אחה"צ)
+                  סעודה שלישית (שבת אחה"צ)
                 </h4>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.95rem" }}>
-                  <li>🥗 <strong>4 סלטים טריים</strong> לבחירה</li>
-                  <li>🐟 <strong>דג מושט מטוגן פריך</strong></li>
-                  <li>🥧 <strong>פשטידה חמה (קוגל)</strong></li>
-                  <li>🥖 <strong>לחמנייה טרייה לכל סועד</strong></li>
+                  <li><strong>4 סלטים טריים</strong> לבחירה</li>
+                  <li><strong>דג מושט מטוגן פריך</strong></li>
+                  <li><strong>פשטידה חמה (קוגל)</strong></li>
+                  <li><strong>לחמנייה טרייה לכל סועד</strong></li>
                 </ul>
               </div>
             </div>
@@ -243,14 +243,14 @@ export default async function ShabbatChatanCityPage({ params }: { params: Promis
               alignItems: "center"
             }}>
               <div style={{ fontSize: "1.2rem", fontWeight: "700", color: "var(--secondary-green)" }}>
-                🥗 כל 3 הסעודות • 🥩 כשרות בד"ץ הרב מחפוד • 🚚 משלוח מקורר בשישי ל{city.name}
+                כל 3 הסעודות • כשרות בד"ץ הרב מחפוד • משלוח מקורר בשישי ל{city.name}
               </div>
               <a href="tel:052-609-0930" className="btn btn-secondary" style={{
                 padding: "12px 28px",
                 fontSize: "1.1rem",
                 boxShadow: "0 4px 12px rgba(0,0,0,0.1)"
               }}>
-                📞 לפרטים והזמנה טלפונית: 052-609-0930
+                לפרטים והזמנה טלפונית: 052-609-0930
               </a>
             </div>
           </div>
@@ -280,12 +280,12 @@ export default async function ShabbatChatanCityPage({ params }: { params: Promis
       <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)" }}>
         <div className="container" style={{ maxWidth: "700px", margin: "0 auto" }}>
           <div className="card" style={{ padding: "var(--spacing-md)", backgroundColor: "#ffffff", borderRadius: "var(--border-radius-md)", border: "2px solid var(--primary-gold)" }}>
-            <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold", fontSize: "1.2rem" }}>🤵 קייטרינג שבת חתן ב{city.name} עם שירות מלצרים</h3>
+            <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold", fontSize: "1.2rem" }}>קייטרינג שבת חתן ב{city.name} עם שירות מלצרים</h3>
             <p style={{ fontSize: "0.95rem", lineHeight: "1.6" }}>
               שירות מלצרים לשבת חתן הוא אפשרי לחלוטין — וכמובן בתנאי כשרות מחמירים. מכיוון שהמלצרים שוהים את כל השבת במקום האירוח, <strong>בעל השמחה אחראי לתיאום סידורי הלינה</strong> עבורם. כתוצאה מכך, צוות המלצרים נוכח ומגיש <strong>בכל 3 סעודות השבת</strong> — מה שמעלה את עלות השירות בהתאם.
             </p>
             <p style={{ fontSize: "0.88rem", color: "var(--text-muted)", marginTop: "10px", marginBottom: 0, borderTop: "1px solid var(--border-color)", paddingTop: "10px" }}>
-              📞 <strong>לפרטים נוספים ותיאום</strong> — צרו קשר ישירות עמנו: <a href="tel:052-609-0930" style={{ color: "var(--secondary-green)", fontWeight: "bold" }}>052-609-0930</a>
+              <strong>לפרטים נוספים ותיאום</strong> — צרו קשר ישירות עמנו: <a href="tel:052-609-0930" style={{ color: "var(--secondary-green)", fontWeight: "bold" }}>052-609-0930</a>
             </p>
           </div>
         </div>
@@ -339,7 +339,7 @@ export default async function ShabbatChatanCityPage({ params }: { params: Promis
               עלייה לתורה ושבת חתן ב{city.name} הן הזדמנות משמחת לחגוג עם המשפחה והחברים הקרובים. במקום לבלות שעות ארוכות במטבח או לשלם אלפי שקלים נוספים על צוות הפקה ומלצרים, 'טעם מהודר' מציעה לכם פתרון חכם להגשה עצמית קלה ונוחה בסגנון "עשה זאת בעצמך".
             </p>
             <p style={{ fontSize: "1.1rem", lineHeight: "1.7", color: "var(--text-dark)" }}>
-              אנו נספק לכם מגשים המגיעים מקוררים ומכילים נתחי בשר בבישול ארוך, עופות שחומים, אורז חגיגי, תפוחי אדמה אפויים וסלטים ביתיים טריים. כל האוכל מבושל טרי לקראת שבת ומגיע מקורר בשישי בצהריים כדי להבטיח טריות מקסימלית והתאמה מושלמת לחימום בטוח על פלטת השבת בבית או בבית הכנסת ב{city.name}.
+              אנחנו נספק לכם מגשים המגיעים מקוררים ומכילים נתחי בשר בבישול ארוך, עופות שחומים, אורז חגיגי, תפוחי אדמה אפויים וסלטים ביתיים טריים. כל האוכל מבושל טרי לקראת שבת ומגיע מקורר בשישי בצהריים כדי להבטיח טריות מקסימלית והתאמה מושלמת לחימום בטוח על פלטת השבת בבית או בבית הכנסת ב{city.name}.
             </p>
             <div style={{
               backgroundColor: "var(--primary-gold-light)",
@@ -350,7 +350,7 @@ export default async function ShabbatChatanCityPage({ params }: { params: Promis
               marginTop: "15px",
               color: "var(--primary-gold-hover)"
             }}>
-              👑 כשרות מהודרת בד"ץ הרב שלמה מחפוד (שחיטת חלק) - מעניקה שקט נפשי מלא לאירוח של כל אורח ועדה ב{city.name}.
+              כשרות מהודרת בד"ץ הרב שלמה מחפוד (שחיטת חלק) - מעניקה שקט נפשי מלא לאירוח של כל אורח ועדה ב{city.name}.
             </div>
             
             <div style={{ textAlign: "center", marginTop: "30px" }}>

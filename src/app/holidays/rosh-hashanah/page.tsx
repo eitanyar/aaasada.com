@@ -84,13 +84,13 @@ export default function RoshHashanahPage() {
             }}
           >
             <p style={{ margin: 0, fontSize: "1.02rem", lineHeight: "1.6" }}>
-              🗓️ <strong>מועד אחרון להזמנות (תשפ&quot;ז):</strong> {ORDER_DEADLINE_DATE} ({ORDER_DEADLINE_HEBREW_DATE})
+              <strong>מועד אחרון להזמנות (תשפ&quot;ז):</strong> {ORDER_DEADLINE_DATE} ({ORDER_DEADLINE_HEBREW_DATE})
             </p>
             <p style={{ margin: 0, fontSize: "1.02rem", lineHeight: "1.6" }}>
-              🚚 <strong>מועדי אספקה:</strong> {DELIVERY_WINDOW_TEXT}
+              <strong>מועדי אספקה:</strong> {DELIVERY_WINDOW_TEXT}
             </p>
             <p style={{ margin: 0, fontSize: "1.02rem", lineHeight: "1.6" }}>
-              💰 <strong>משלוחים:</strong> שירות משלוחים בתשלום נוסף
+              <strong>משלוחים:</strong> שירות משלוחים בתשלום נוסף
             </p>
             <p style={{ margin: 0, fontSize: "0.9rem", lineHeight: "1.6", color: "var(--secondary-green)" }}>
               הערה: ההזמנה מתבצעת בכפולות של 5 מנות בלבד.
@@ -108,6 +108,7 @@ export default function RoshHashanahPage() {
             alaCarteMinPortions={5}
             alaCartePortionStep={5}
             showMultipleNote={true}
+            showThumbs={true}
           />
 
           {/* Official printed menu flyer (with בד"ץ יורה דעה hechsher) */}

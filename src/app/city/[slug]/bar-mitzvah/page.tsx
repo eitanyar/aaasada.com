@@ -195,7 +195,7 @@ export default async function BarMitzvahCityPage({ params }: { params: Promise<{
                 marginTop: "15px",
                 color: "var(--primary-gold-hover)"
               }}>
-                🕍 רמת כשרות מהודרת של בד"ץ הרב שלמה מחפוד שליט"א - מאפשרת לכל האורחים שלכם ב{city.name} לאכול ולשמוח בלב שקט ובשמחה מלאה.
+                רמת כשרות מהודרת של בד"ץ הרב שלמה מחפוד שליט"א - מאפשרת לכל האורחים שלכם ב{city.name} לאכול ולשמוח בלב שקט ובשמחה מלאה.
               </div>
             </div>
 
@@ -212,29 +212,29 @@ export default async function BarMitzvahCityPage({ params }: { params: Promise<{
               </h3>
               <ul className={styles.details}>
                 <li>
-                  <span>📦 סוג המנות:</span>
+                  <span>סוג המנות:</span>
                   <strong>תבשילים בשריים חמים וסלטים טריים</strong>
                 </li>
                 <li>
-                  <span>🚚 עלות משלוח ל{city.name}:</span>
+                  <span>עלות משלוח ל{city.name}:</span>
                   <strong>ימסר על ידי הנציג בהתאם למיקום וזמן המסירה</strong>
                 </li>
                 <li>
-                  <span>👥 מינימום הזמנה:</span>
+                  <span>מינימום הזמנה:</span>
                   <strong>30 מנות (אורחים)</strong>
                 </li>
                 <li>
-                  <span>🔥 אספקה:</span>
+                  <span>אספקה:</span>
                   <strong>משלוח מגיע חם ומוכן במארזים מבודדי חום</strong>
                 </li>
                 <li>
-                  <span>🍽️ אפשרויות הגשה:</span>
+                  <span>אפשרויות הגשה:</span>
                   <strong>הגשה עצמית חסכונית או שירות מלצרים ל-100+ איש</strong>
                 </li>
               </ul>
               <div style={{ marginTop: "10px" }}>
                 <a href="tel:052-609-0930" className="btn btn-secondary" style={{ width: "100%" }}>
-                  📞 שיחה מהירה להזמנה: 052-609-0930
+                  שיחה מהירה להזמנה: 052-609-0930
                 </a>
               </div>
             </div>

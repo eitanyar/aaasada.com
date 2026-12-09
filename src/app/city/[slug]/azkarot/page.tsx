@@ -156,7 +156,7 @@ export default async function AzkarotCityPage({ params }: { params: Promise<{ sl
         <div className="container">
           <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
             <h2>שירות קשוב ומכובד בשעת הצורך ב{city.name}</h2>
-            <p>אנו דואגים לכל הפרטים הקטנים כדי לאפשר לכם להתמקד במעמד</p>
+            <p>אנחנו דואגים לכל הפרטים הקטנים כדי לאפשר לכם להתמקד במעמד</p>
           </div>
 
           <div className="grid grid-3">
@@ -174,7 +174,7 @@ export default async function AzkarotCityPage({ params }: { params: Promise<{ sl
                 אריזה מבודדת חום
               </h3>
               <p style={{ fontSize: "0.9rem", margin: 0 }}>
-                אנו שולחים את האוכל במארזי קלקר עבים במיוחד השומרים על טמפרטורה גבוהה של המגשים למשך שעות, כך שהאוכל יוגש חם גם אם יחול עיכוב קל בזמנים.
+                אנחנו שולחים את האוכל במארזי קלקר עבים במיוחד השומרים על טמפרטורה גבוהה של המגשים למשך שעות, כך שהאוכל יוגש חם גם אם יחול עיכוב קל בזמנים.
               </p>
             </div>
 
@@ -210,7 +210,7 @@ export default async function AzkarotCityPage({ params }: { params: Promise<{ sl
               marginTop: "15px",
               color: "#334155"
             }}>
-              📌 השגחת בד"ץ יורה דעה של הרב שלמה מחפוד שליט"א - מעניקה שקט נפשי מלא לאירוח של כל קרובי המשפחה והמבקרים המקפידים על רמת כשרות מהודרת.
+              השגחת בד"ץ יורה דעה של הרב שלמה מחפוד שליט"א - מעניקה שקט נפשי מלא לאירוח של כל קרובי המשפחה והמבקרים המקפידים על רמת כשרות מהודרת.
             </div>
 
             <div style={{ textAlign: "center", marginTop: "30px" }}>

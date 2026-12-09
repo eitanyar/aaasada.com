@@ -11,6 +11,8 @@ interface MenuBuilderProps {
   minGuests?: number;
   eventTypesPlaceholder?: string;
   showWhatsApp?: boolean;
+  /** Show dish thumbnails. Off by default; on only where the photos are real. */
+  showThumbs?: boolean;
   showEventTypeField?: boolean;
   combinedTimingField?: boolean;
   formIntroText?: string;
@@ -55,10 +57,11 @@ export default function MenuBuilder({
   minGuests = 30,
   eventTypesPlaceholder = "סוג האירוע (שבת חתן, ברית, חינה...)",
   showWhatsApp = false,
+  showThumbs = false,
   showEventTypeField = true,
   combinedTimingField = false,
-  formIntroText = "💡 לאחר בחירת המנות, מלאו את פרטיכם בטופס ובקשותיכם יישלחו אלינו מיידית. נציג טלפוני יחזור אליכם בהקדם לתיאום וסגירת ההזמנה, לרבות פרטי המשלוח.",
-  ctaText = "📞 שלח פרטים ונציג יחזור אליך",
+  formIntroText = "לאחר בחירת המנות, מלאו את פרטיכם בטופס ובקשותיכם יישלחו אלינו מיידית. נציג טלפוני יחזור אליכם בהקדם לתיאום וסגירת ההזמנה, כולל פרטי המשלוח.",
+  ctaText = "שלח פרטים ונציג יחזור אליך",
   trustText,
   contactPhoneDisplay = "052-6090930",
   contactPhoneHref = "tel:0526090930",
@@ -485,7 +488,7 @@ ${selectionsText}
           </div>
           {!isGuestCountValid && (
             <div style={{ color: "var(--accent-terracotta)", marginTop: "10px", fontWeight: "600", fontSize: "0.9rem" }}>
-              ⚠️ לתשומת לבכם: מינימום הזמנה לקייטרינג מוכן הוא {minGuests} אורחים.
+              לתשומת לבכם: מינימום הזמנה לקייטרינג מוכן הוא {minGuests} אורחים.
             </div>
           )}
         </div>
@@ -599,7 +602,7 @@ ${selectionsText}
                     padding: "10px 14px",
                     lineHeight: "1.5"
                   }}>
-                    ℹ️ {alaCartePricePerPortion} ₪ למנה · מינימום {alaCarteMinPortions} מנות · בכפולות של {alaCartePortionStep}. בחרו כמות נפרדת לכל מנה.
+                    {alaCartePricePerPortion} ₪ למנה · מינימום {alaCarteMinPortions} מנות · בכפולות של {alaCartePortionStep}. בחרו כמות נפרדת לכל מנה.
                   </div>
                 </div>
               )}
@@ -629,7 +632,7 @@ ${selectionsText}
                           disabled={isDisable}
                           onChange={() => {}} // handled by parent onClick
                         />
-                        {dish.image && (
+                        {showThumbs && dish.image && (
                           <img
                             src={dish.image}
                             alt=""
@@ -773,7 +776,6 @@ ${selectionsText}
               padding: "9px 12px",
               margin: "0"
             }}>
-              <span style={{ fontSize: "1rem", marginTop: "1px" }}>ℹ️</span>
               <p style={{ fontSize: "0.82rem", color: "#d4b97a", margin: 0, lineHeight: "1.55" }}>
                 <strong>עלות משלוח תיקבע בשיחת ההזמנה</strong> בהתאם לאזור ושעת ההגעה הנדרשת.
               </p>
@@ -791,7 +793,7 @@ ${selectionsText}
               marginBottom: "15px",
               textAlign: "center"
             }}>
-              ⚠️ יש לבחור לפחות מנה עיקרית אחת להמשך תיאום ההזמנה.
+              יש לבחור לפחות מנה עיקרית אחת להמשך תיאום ההזמנה.
               <a href="#contact-section" className="builder-callback-link">
                 עוד לא בחרתם מנות? השאירו טלפון ונחזור אליכם
               </a>
@@ -809,7 +811,7 @@ ${selectionsText}
               marginBottom: "15px",
               textAlign: "center"
             }}>
-              ⚠️ לכל מנת ביניים שנבחרה יש להזין לפחות {alaCarteMinPortions} מנות ובכפולות של {alaCartePortionStep}.
+              לכל מנת ביניים שנבחרה יש להזין לפחות {alaCarteMinPortions} מנות ובכפולות של {alaCartePortionStep}.
             </div>
           )}
 
@@ -823,7 +825,7 @@ ${selectionsText}
               textAlign: "center",
               animation: "fadeIn 0.3s ease-in-out"
             }}>
-              <div style={{ fontSize: "2rem", marginBottom: "8px" }}>✅</div>
+              <div style={{ fontSize: "2rem", marginBottom: "8px" }}>✓</div>
               <h4 style={{ margin: "0 0 10px 0", color: "var(--secondary-green)", fontWeight: "bold" }}>הבקשה נשלחה בהצלחה!</h4>
               <p style={{ fontSize: "0.9rem", margin: "0 0 12px 0", lineHeight: "1.5" }}>
                 תודה, <strong>{formData.name}</strong>. פרטי ההזמנה שלך נקלטו במערכת. נציג טלפוני מטעם &quot;טעם מהודר&quot; יחזור אליך בהקדם למספר <strong>{formData.phone}</strong> לצורך תיאום וסגירת האירוע.
@@ -869,7 +871,7 @@ ${selectionsText}
                       gap: "6px"
                     }}
                   >
-                    💬 וואטסאפ <span style={{ fontSize: "0.7rem", backgroundColor: checkoutMethod === "whatsapp" ? "rgba(255, 255, 255, 0.2)" : "rgba(37, 211, 102, 0.15)", padding: "2px 6px", borderRadius: "10px", fontWeight: "bold" }}>מהיר בקליק!</span>
+                    וואטסאפ <span style={{ fontSize: "0.7rem", backgroundColor: checkoutMethod === "whatsapp" ? "rgba(255, 255, 255, 0.2)" : "rgba(37, 211, 102, 0.15)", padding: "2px 6px", borderRadius: "10px", fontWeight: "bold" }}>מהיר בקליק!</span>
                   </button>
                   <button
                     type="button"
@@ -887,7 +889,7 @@ ${selectionsText}
                       transition: "all 0.2s ease"
                     }}
                   >
-                    📞 טלפון חוזר
+                    טלפון חוזר
                   </button>
                 </div>
               )}
@@ -912,7 +914,7 @@ ${selectionsText}
                     borderRight: "3px solid #25D366",
                     textAlign: "right"
                   }}>
-                    💡 <strong>איך זה עובד?</strong> כל המנות והבחירות שלכם יישלחו אלינו בקליק אחד לנייד מיד עם המעבר לאפליקציית וואטסאפ (ללא צורך בהקלדה ידנית של התפריט).
+                    <strong>איך זה עובד?</strong> כל המנות והבחירות שלכם יישלחו אלינו בקליק אחד לנייד מיד עם המעבר לאפליקציית וואטסאפ (ללא צורך בהקלדה ידנית של התפריט).
                   </p>
                   <button
                     onClick={handleWhatsAppSubmit}
@@ -926,7 +928,7 @@ ${selectionsText}
                       cursor: !canSubmit ? "not-allowed" : "pointer"
                     }}
                   >
-                    💬 שלחו תפריט בוואטסאפ לתיאום
+                    שלחו תפריט בוואטסאפ לתיאום
                   </button>
                 </div>
               )}
@@ -952,7 +954,7 @@ ${selectionsText}
                   borderRight: "3px solid var(--primary-gold)",
                   textAlign: "right"
                 }}>
-                  💡 <strong>איך זה עובד?</strong> {formIntroText}
+                  <strong>איך זה עובד?</strong> {formIntroText}
                 </p>
                 {/* Honeypot field - invisible to users, autocomplete off, tabIndex -1 */}
                 <div style={{ display: "none" }} aria-hidden="true">
@@ -1061,7 +1063,7 @@ ${selectionsText}
                     fontWeight: "bold",
                     textAlign: "center"
                   }}>
-                    ⚠️ {submitError}
+                    {submitError}
                   </div>
                 )}
                 <button
@@ -1079,7 +1081,7 @@ ${selectionsText}
                     cursor: (!canSubmit || !formData.name || !formData.phone || !privacyAccepted || isSubmitting) ? "not-allowed" : "pointer"
                   }}
                 >
-                  {isSubmitting ? "⌛ שולח פרטים..." : ctaText}
+                  {isSubmitting ? "שולח פרטים..." : ctaText}
                 </button>
 
                 {!showWhatsApp && (
@@ -1121,7 +1123,7 @@ ${selectionsText}
                   marginTop: "10px"
                 }}
               >
-                🖨️ הדפסה של התפריט / שמירה כ-PDF
+                הדפסה של התפריט / שמירה כ-PDF
               </button>
             </div>
           )}

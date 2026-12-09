@@ -10,6 +10,8 @@ import { CITY_DATA, CATERING_REGIONS } from "../data/catering-content";
 import { PhoneIcon, WhatsAppIcon, StarIcon, CheckIcon, KosherStampIcon, LocationPinIcon } from "../components/icons";
 import HeroCallButton from "../components/HeroCallButton";
 import { BUSINESS_NODE } from "../data/business-schema";
+import OrderSteps from "../components/OrderSteps";
+import PriceQuestions from "../components/PriceQuestions";
 
 export default function Home() {
   // Group cities by region for local SEO linking (Focus/Tier 1 cities only)
@@ -155,6 +157,8 @@ export default function Home() {
       {/* Video Testimonial Section */}
       <VideoTestimonial videoId="gYsjvm6XgSQ" />
 
+      <OrderSteps />
+
       {/* Menu Builder Section */}
       <section className="section" id="menu-section" style={{
         background: "var(--bg-warm-sand)",
@@ -183,7 +187,7 @@ export default function Home() {
               ככה זה נראה על השולחן אצל הלקוחות שלנו: בשרים צלויים, ממולאים ביתיים, סלטים טריים ומטבלים שמגיעים מוכנים לאירוע.
             </p>
             <p style={{ maxWidth: "600px", margin: "8px auto 0", fontSize: "0.9rem", fontWeight: 600, color: "var(--secondary-green)" }}>
-              📷 כל התמונות צולמו באירועים אמיתיים של לקוחות טעם מהודר
+              כל התמונות צולמו באירועים אמיתיים של לקוחות טעם מהודר
             </p>
           </div>
           <ImageGallery />
@@ -204,7 +208,7 @@ export default function Home() {
             <div className="card" style={{ display: "flex", gap: "15px", flexDirection: "column" }}>
               <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold" }}>קייטרינג לשבת חתן / עלייה לתורה</h3>
               <p style={{ fontSize: "0.95rem" }}>
-                שבת חתן בבית או בבית הכנסת דורשת אוכל בשרי חם, טעים וכשר שניתן לחמם בקלות על פלטות שבת מבלי לפגוע באיכות. אנו מכינים תבשילים עשירים, צלי בקר, עופות שחומים ותוספות חמות שמתאימים בול להנחה על פלטת שבת ומגיעים ארוזים במיוחד לשמירת הטריות לאורך השבת.
+                שבת חתן בבית או בבית הכנסת דורשת אוכל בשרי חם, טעים וכשר שאפשר לחמם בקלות על פלטות שבת מבלי לפגוע באיכות. אנחנו מכינים תבשילים עשירים, צלי בקר, עופות שחומים ותוספות חמות שמתאימים בול להנחה על פלטת שבת ומגיעים ארוזים במיוחד לשמירת הטריות לאורך השבת.
               </p>
               <a href="#menu-section" style={{ fontWeight: "bold", textDecoration: "underline" }}>הרכיבו תפריט לשבת חתן ←</a>
             </div>
@@ -212,7 +216,7 @@ export default function Home() {
             <div className="card" style={{ display: "flex", gap: "15px", flexDirection: "column" }}>
               <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold" }}>קייטרינג לאזכרות, שבעה וסעודת מצווה</h3>
               <p style={{ fontSize: "0.95rem" }}>
-                אנו מבינים את הצורך באוכל חם, מכובד ומנחם בשעות קשות אלו, ללא צורך בהתעסקות מורכבת במטבח. אנו מספקים משלוחי אוכל מבושל ביתי חם (בשרים, אורז, תפוחי אדמה וסלטים) ארוזים במגשים נוחים להנחה מיידית על שולחנות האירוח, כדי שתוכלו להתפנות לאורחים.
+                אנחנו מבינים את הצורך באוכל חם, מכובד ומנחם בשעות קשות אלו, ללא צורך בהתעסקות מורכבת במטבח. אנחנו מספקים משלוחי אוכל מבושל ביתי חם (בשרים, אורז, תפוחי אדמה וסלטים) ארוזים במגשים נוחים להנחה מיידית על שולחנות האירוח, כדי שתוכלו להתפנות לאורחים.
               </p>
               <a href="#menu-section" style={{ fontWeight: "bold", textDecoration: "underline" }}>הרכיבו תפריט לאזכרה ←</a>
             </div>
@@ -244,7 +248,7 @@ export default function Home() {
               <span style={{ color: "var(--secondary-green)", fontWeight: "bold", fontSize: "1.1rem", textTransform: "uppercase" }}>כשרות בד"ץ יורה דעה</span>
               <h2 style={{ display: "block", marginTop: "5px" }}>אירוח בראש שקט עם הכשרות המהודרת ביותר</h2>
               <p>
-                אנו יודעים כמה חשובה רמת הכשרות לאורחים שלכם. כל המנות בקייטרינג "טעם מהודר" מוכנות תחת השגחתה הקפדנית של בד"ץ יורה דעה, בנשיאות מרן הגאון <strong>הרב שלמה מחפוד שליט"א</strong>.
+                אנחנו יודעים כמה חשובה רמת הכשרות לאורחים שלכם. כל המנות בקייטרינג "טעם מהודר" מוכנות תחת השגחתה הקפדנית של בד"ץ יורה דעה, בנשיאות מרן הגאון <strong>הרב שלמה מחפוד שליט"א</strong>.
               </p>
               <p>
                 הבשרים והעופות כולם משחיטה מהודרת, ירקות עלים ללא תולעים, והפרשת תרומות ומעשרות כדין. רמת כשרות זו מאפשרת לכם לארח בביטחון מלא בני משפחה וחברים מכל הקהילות והזרמים.
@@ -268,7 +272,7 @@ export default function Home() {
               <KosherStampIcon style={{ margin: "0 auto var(--spacing-sm) auto" }} />
               <h3 style={{ fontFamily: "sans-serif", fontWeight: "700", color: "var(--secondary-green)", marginTop: "10px" }}>תעודת כשרות בתוקף</h3>
               <p style={{ fontSize: "0.95rem", color: "var(--text-dark)" }}>
-                כל המזון המוכן בקייטרינג מלווה בפיקוח צמוד ותעודת כשרות רשמית של בד"ץ הרב מחפוד. ניתן לקבל עותק מצולם של התעודה העדכנית בוואטסאפ בעת התיאום.
+                כל המזון המוכן בקייטרינג מלווה בפיקוח צמוד ותעודת כשרות רשמית של בד"ץ הרב מחפוד. אפשר לקבל עותק מצולם של התעודה העדכנית בוואטסאפ בזמן התיאום.
               </p>
               <a href="https://wa.me/972526090930?text=שלום, אשמח לקבל צילום של תעודת הכשרות העדכנית שלכם של הרב מחפוד" target="_blank" className="btn btn-secondary" style={{ marginTop: "10px", display: "inline-flex", alignItems: "center", gap: "8px" }}>
                 <WhatsAppIcon size={18} />
@@ -278,6 +282,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <PriceQuestions />
 
       {/* DIY Advantages Section (Value Propositions) */}
       <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)" }}>
@@ -299,7 +305,7 @@ export default function Home() {
               <div style={{ color: "var(--primary-gold)", marginBottom: "15px", fontSize: "2.5rem", fontWeight: "bold", lineHeight: "1" }}>₪</div>
               <h3 style={{ marginTop: "10px", fontWeight: "600" }}>חיסכון כספי עצום</h3>
               <p style={{ fontSize: "0.95rem" }}>
-                על ידי הימנעות מצוות מלצרים, סבלים ומשגיחים באתר, אנו חוסכים לכם עד 60% מעלות הקייטרינג הרגילה ומביאים לכם תפריט בשרי מלא ב-58 ש"ח בלבד.
+                על ידי הימנעות מצוות מלצרים, סבלים ומשגיחים באתר, אנחנו חוסכים לכם עד 60% מעלות הקייטרינג הרגילה ומביאים לכם תפריט בשרי מלא ב-58 ש"ח בלבד.
               </p>
             </div>
             <div className="card" style={{ textAlign: "center", padding: "var(--spacing-lg)", display: "flex", flexDirection: "column", alignItems: "center" }}>
@@ -418,7 +424,7 @@ export default function Home() {
                 כיצד ניתן לחמם את האוכל בשבת (שבת חתן)?
               </h4>
               <p style={{ fontSize: "0.95rem", margin: 0 }}>
-                המגשים שלנו מותאמים במיוחד להנחה על פלטת שבת. ניתן להניחם כשהם סגורים ישירות על הפלטה בערב שבת או בבוקר השבת (לפי כללי ההלכה המועדפים עליכם) והבשרים והתוספות יישארו חמים, רכים ועסיסיים.
+                המגשים שלנו מותאמים במיוחד להנחה על פלטת שבת. אפשר להניחם כשהם סגורים ישירות על הפלטה בערב שבת או בבוקר השבת (לפי כללי ההלכה המועדפים עליכם) והבשרים והתוספות יישארו חמים, רכים ועסיסיים.
               </p>
             </div>
 
@@ -433,10 +439,10 @@ export default function Home() {
 
             <div className="card">
               <h4 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", fontWeight: "600", marginBottom: "6px" }}>
-                האם ניתן להזמין ציוד נוסף לאירוע?
+                האם אפשר להזמין ציוד נוסף לאירוע?
               </h4>
               <p style={{ fontSize: "0.95rem", margin: 0 }}>
-                הקייטרינג שלנו מתמקד בעיקר במתן שירות עצמי זול של אוכל מוכן חם בהפקה עצמית קלה. במידת הצורך ולאירועים מתאימים, אנו יכולים לספק ולתווך ציוד נלווה להשכרה כגון שולחנות, כסאות, כלי הגשה חד פעמיים מהודרים, ואוהלי אירועים. ציינו זאת בעת הפנייה בוואטסאפ.
+                הקייטרינג שלנו מתמקד בעיקר במתן שירות עצמי זול של אוכל מוכן חם בהפקה עצמית קלה. במידת הצורך ולאירועים מתאימים, אנחנו יכולים לספק ולתווך ציוד נלווה להשכרה כגון שולחנות, כסאות, כלי הגשה חד פעמיים מהודרים, ואוהלי אירועים. ציינו זאת בזמן הפנייה בוואטסאפ.
               </p>
             </div>
           </div>

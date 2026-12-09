@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import GoogleRating from "./GoogleRating";
 
 export interface GoogleReview {
   name: string;
@@ -75,9 +76,7 @@ export default function GoogleReviewsGallery({
             {title}
           </h2>
           {showRating && (
-            <p style={{ color: "#718096", fontSize: "0.95rem" }}>
-              ⭐⭐⭐⭐⭐ &nbsp;4.9 | 184 המלצות
-            </p>
+            <GoogleRating />
           )}
         </div>
 

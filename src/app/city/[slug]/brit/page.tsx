@@ -184,7 +184,7 @@ export default async function BritCityPage({ params }: { params: Promise<{ slug:
                 לידת בן או בת מביאה איתה שמחה עצומה, אך גם לוח זמנים צפוף והתרגשות רבה. ארגון סעודת ברית מילה או בריתה ב{city.name} תוך ימים ספורים דורש פתרון קולינרי מהיר, איכותי וכשר למהדרין שיאפשר לכם לארח את המשפחה והחברים ברווחה ובכבוד.
               </p>
               <p style={{ fontSize: "1.1rem", lineHeight: "1.7", color: "var(--text-dark)" }}>
-                אנו ב'טעם מהודר' מציעים משלוחי אוכל בשרי חם ועשיר המוגש במגשי אלומיניום מסודרים ומוכן להגשה עצמית חגיגית. כל המנות מבושלות טריות ביום האירוע ומגיעות ארוזות במארזי קלקר שומרי חום, כך שהן נשארות חמות מאוד עד לרגע ההגשה בבית הכנסת, באולם השמחות או בבית ב{city.name}.
+                אנחנו ב'טעם מהודר' מציעים משלוחי אוכל בשרי חם ועשיר המוגש במגשי אלומיניום מסודרים ומוכן להגשה עצמית חגיגית. כל המנות מבושלות טריות ביום האירוע ומגיעות ארוזות במארזי קלקר שומרי חום, כך שהן נשארות חמות מאוד עד לרגע ההגשה בבית הכנסת, באולם השמחות או בבית ב{city.name}.
               </p>
               <div style={{
                 backgroundColor: "var(--primary-gold-light)",
@@ -195,7 +195,7 @@ export default async function BritCityPage({ params }: { params: Promise<{ slug:
                 marginTop: "15px",
                 color: "var(--primary-gold-hover)"
               }}>
-                👶 השגחת בד"ץ יורה דעה של הרב שלמה מחפוד שליט"א (שחיטת חלק) - מעניקה שקט נפשי מלא לאירוח של כל אורח ועדה ב{city.name}.
+                השגחת בד"ץ יורה דעה של הרב שלמה מחפוד שליט"א (שחיטת חלק) - מעניקה שקט נפשי מלא לאירוח של כל אורח ועדה ב{city.name}.
               </div>
             </div>
 
@@ -212,29 +212,29 @@ export default async function BritCityPage({ params }: { params: Promise<{ slug:
               </h3>
               <ul className={styles.details}>
                 <li>
-                  <span>📦 סוג המנות:</span>
+                  <span>סוג המנות:</span>
                   <strong>תבשילים בשריים חמים וסלטים טריים</strong>
                 </li>
                 <li>
-                  <span>🚚 עלות משלוח ל{city.name}:</span>
+                  <span>עלות משלוח ל{city.name}:</span>
                   <strong>ימסר על ידי הנציג בהתאם למיקום וזמן המסירה</strong>
                 </li>
                 <li>
-                  <span>👥 מינימום הזמנה:</span>
+                  <span>מינימום הזמנה:</span>
                   <strong>30 מנות (אורחים)</strong>
                 </li>
                 <li>
-                  <span>🔥 אספקה:</span>
+                  <span>אספקה:</span>
                   <strong>משלוח מגיע חם ומוכן במארזים מבודדי חום</strong>
                 </li>
                 <li>
-                  <span>🍽️ אפשרויות הגשה:</span>
+                  <span>אפשרויות הגשה:</span>
                   <strong>הגשה עצמית חסכונית או שירות מלצרים ל-100+ איש</strong>
                 </li>
               </ul>
               <div style={{ marginTop: "10px" }}>
                 <a href="tel:052-609-0930" className="btn btn-secondary" style={{ width: "100%" }}>
-                  📞 שיחה מהירה להזמנה: 052-609-0930
+                  שיחה מהירה להזמנה: 052-609-0930
                 </a>
               </div>
             </div>

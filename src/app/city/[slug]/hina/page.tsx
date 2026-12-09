@@ -133,7 +133,7 @@ export default async function HinaCityPage({ params }: { params: Promise<{ slug:
             <div className="card" style={{ backgroundColor: "#ffffff" }}>
               <h3 style={{ color: "var(--secondary-green)", marginBottom: "8px" }}>סלטים מבושלים אותנטיים</h3>
               <p style={{ fontSize: "0.9rem", margin: 0 }}>
-                תפריט 58 ש"ח מאפשר לכם לבחור **7 סלטים**. לחינה מסורתית אנו ממליצים במיוחד על הסלטים המבושלים שלנו: מטבוחה מרוקאית אסלית בבישול ארוך, גזר מרוקאי פיקנטי, סלק אדום בתיבול כמון, וזעלוק חצילים עשיר.
+                תפריט 58 ש"ח מאפשר לכם לבחור **7 סלטים**. לחינה מסורתית אנחנו ממליצים במיוחד על הסלטים המבושלים שלנו: מטבוחה מרוקאית אסלית בבישול ארוך, גזר מרוקאי פיקנטי, סלק אדום בתיבול כמון, וזעלוק חצילים עשיר.
               </p>
             </div>
 
@@ -183,7 +183,7 @@ export default async function HinaCityPage({ params }: { params: Promise<{ slug:
                 חגיגת החינה היא אחד האירועים המשפחתיים השמחים, הצבעוניים והמרגשים ביותר במסורת היהודית. כדי להבטיח שהאורחים שלכם ב{city.name} ייהנו מחוויה קולינרית עשירה שתשלים את התלבושות, השירים והשמחה, אתם זקוקים לתפריט בשרי עשיר ושופע מכל הלב.
               </p>
               <p style={{ fontSize: "1.1rem", lineHeight: "1.7", color: "var(--text-dark)" }}>
-                אנו ב'טעם מהודר' מספקים לכם מגשים חמים של תבשילים בשריים משובחים, תוספות חמות וסלטים טריים בטעם ביתי נפלא. האוכל מגיע חם, ארוז בצורה מוגנת ומקצועית במארזים מבודדי חום, ומוכן ישירות להגשה עצמית פשוטה ומהירה בבית או באולם ב{city.name}.
+                אנחנו ב'טעם מהודר' מספקים לכם מגשים חמים של תבשילים בשריים משובחים, תוספות חמות וסלטים טריים בטעם ביתי נפלא. האוכל מגיע חם, ארוז בצורה מוגנת ומקצועית במארזים מבודדי חום, ומוכן ישירות להגשה עצמית פשוטה ומהירה בבית או באולם ב{city.name}.
               </p>
               <div style={{
                 backgroundColor: "var(--primary-gold-light)",
@@ -194,7 +194,7 @@ export default async function HinaCityPage({ params }: { params: Promise<{ slug:
                 marginTop: "15px",
                 color: "var(--primary-gold-hover)"
               }}>
-                👑 כשרות מהודרת של בד"ץ הרב שלמה מחפוד שליט"א - מעניקה שקט נפשי מלא לאירוח של כל האורחים ובני המשפחה המגיעים לשמוח איתכם ב{city.name}.
+                כשרות מהודרת של בד"ץ הרב שלמה מחפוד שליט"א - מעניקה שקט נפשי מלא לאירוח של כל האורחים ובני המשפחה המגיעים לשמוח איתכם ב{city.name}.
               </div>
             </div>
 
@@ -211,29 +211,29 @@ export default async function HinaCityPage({ params }: { params: Promise<{ slug:
               </h3>
               <ul className={styles.details}>
                 <li>
-                  <span>📦 סוג המנות:</span>
+                  <span>סוג המנות:</span>
                   <strong>תבשילים בשריים חמים וסלטים טריים</strong>
                 </li>
                 <li>
-                  <span>🚚 עלות משלוח ל{city.name}:</span>
+                  <span>עלות משלוח ל{city.name}:</span>
                   <strong>ימסר על ידי הנציג בהתאם למיקום וזמן המסירה</strong>
                 </li>
                 <li>
-                  <span>👥 מינימום הזמנה:</span>
+                  <span>מינימום הזמנה:</span>
                   <strong>30 מנות (אורחים)</strong>
                 </li>
                 <li>
-                  <span>🔥 אספקה:</span>
+                  <span>אספקה:</span>
                   <strong>משלוח מגיע חם ומוכן במארזים מבודדי חום</strong>
                 </li>
                 <li>
-                  <span>🍯 קינוחים ומתוקים:</span>
-                  <strong>ניתן להוסיף מגשי קינוחי פרווה אישיים (60 יח')</strong>
+                  <span>קינוחים ומתוקים:</span>
+                  <strong>אפשר להוסיף מגשי קינוחי פרווה אישיים (60 יח')</strong>
                 </li>
               </ul>
               <div style={{ marginTop: "10px" }}>
                 <a href="tel:052-609-0930" className="btn btn-secondary" style={{ width: "100%" }}>
-                  📞 שיחה מהירה להזמנה: 052-609-0930
+                  שיחה מהירה להזמנה: 052-609-0930
                 </a>
               </div>
             </div>
@@ -245,12 +245,12 @@ export default async function HinaCityPage({ params }: { params: Promise<{ slug:
       <section className="section" style={{ backgroundColor: "#ffffff", borderTop: "1px solid var(--border-color)" }}>
         <div className="container" style={{ maxWidth: "700px", margin: "0 auto" }}>
           <span className="badge-kosher" style={{ backgroundColor: "var(--secondary-green-light)", color: "var(--secondary-green)", marginBottom: "15px", display: "inline-block" }}>שירות מלצרים ל{city.name}</span>
-          <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold", fontSize: "1.2rem", marginBottom: "12px" }}>🤵 קייטרינג לחינה ב{city.name} עם הגשת מלצרים</h3>
+          <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold", fontSize: "1.2rem", marginBottom: "12px" }}>קייטרינג לחינה ב{city.name} עם הגשת מלצרים</h3>
           <p style={{ fontSize: "0.95rem", lineHeight: "1.6", color: "var(--text-dark)" }}>
-            מחפשים ראש שקט מוחלט לחינה? מעבר לאספקת מגשי אוכל מוכן להגשה עצמית, אנו מציעים שירות מלצרים מקצועי לחינות ב{city.name} — הצוות שלנו יגיע לאתר האירוע, יערוך שולחנות הגשה מהודרים, יגיש את המאכלים החמים ויטפל בפינוי מלא בסוף הערב.
+            מחפשים ראש שקט מוחלט לחינה? מעבר לאספקת מגשי אוכל מוכן להגשה עצמית, אנחנו מציעים שירות מלצרים מקצועי לחינות ב{city.name} — הצוות שלנו יגיע לאתר האירוע, יערוך שולחנות הגשה מהודרים, יגיש את המאכלים החמים ויטפל בפינוי מלא בסוף הערב.
           </p>
           <p style={{ fontSize: "0.88rem", color: "var(--text-muted)", marginTop: "10px", borderTop: "1px solid var(--border-color)", paddingTop: "10px" }}>
-            📞 <strong>לפרטים ותיאום שירות מלצרים לחינה ב{city.name}</strong> — <a href="tel:052-609-0930" style={{ color: "var(--secondary-green)", fontWeight: "bold" }}>052-609-0930</a>
+            <strong>לפרטים ותיאום שירות מלצרים לחינה ב{city.name}</strong> — <a href="tel:052-609-0930" style={{ color: "var(--secondary-green)", fontWeight: "bold" }}>052-609-0930</a>
           </p>
         </div>
       </section>

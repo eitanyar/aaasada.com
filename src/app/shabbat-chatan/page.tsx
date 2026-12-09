@@ -8,6 +8,10 @@ import { CITY_DATA, CATERING_REGIONS } from "../../data/catering-content";
 import { CheckIcon, PhoneIcon } from "../../components/icons";
 import HeroCallButton from "../../components/HeroCallButton";
 import { BUSINESS_NODE } from "../../data/business-schema";
+import OrderSteps from "../../components/OrderSteps";
+import PriceQuestions from "../../components/PriceQuestions";
+import FaqItems from "../../components/FaqItems";
+import { schemaFaq } from "../../lib/faq";
 
 export const metadata = {
   title: "קייטרינג לשבת חתן כשר למהדרין בד\"ץ מחפוד | טעם מהודר",
@@ -62,7 +66,7 @@ export default function ShabbatChatanGeneralPage() {
             "name": "מה כולל קייטרינג לשבת חתן בבית הכנסת?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "קייטרינג לשבת חתן בבית הכנסת דורש התארגנות מיוחדת. באירועים של 80 אורחים ומעלה אנו מגיעים עם כל הציוד הדרוש, מתאמים עם הגבאים, ודואגים שהכל יעבור חלק ומכובד כמו שמתאים למקום הקדוש. האוכל מגיע מקורר בבטחה ומוכן לחימום קל בבית הכנסת. לאירועים קטנים יותר אנחנו שולחים מגשים מוכנים להגשה עצמית."
+              "text": "קייטרינג לשבת חתן בבית הכנסת דורש התארגנות מיוחדת. באירועים של 80 אורחים ומעלה אנחנו מגיעים עם כל הציוד הדרוש, מתאמים עם הגבאים, ודואגים שהכל יעבור חלק ומכובד כמו שמתאים למקום הקדוש. האוכל מגיע מקורר בבטחה ומוכן לחימום קל בבית הכנסת. לאירועים קטנים יותר אנחנו שולחים מגשים מוכנים להגשה עצמית."
             }
           },
           {
@@ -70,7 +74,7 @@ export default function ShabbatChatanGeneralPage() {
             "name": "איפה אפשר למצוא את המחירים לקייטרינג שבת חתן?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "המחירים לשבת חתן מתחילים מ-58 ש\"ח למנה לארוחת קידוש עשירה. אנו מציעים גם מבצע מיוחד לכל 3 סעודות השבת ב-149 ש\"ח בלבד לסועד."
+              "text": "המחירים לשבת חתן מתחילים מ-58 ש\"ח למנה לארוחת קידוש עשירה. אנחנו מציעים גם מבצע מיוחד לכל 3 סעודות השבת ב-149 ש\"ח בלבד לסועד."
             }
           },
           {
@@ -86,7 +90,7 @@ export default function ShabbatChatanGeneralPage() {
             "name": "האם קיים אצלכם קייטרינג לשבת חתן כולל ציוד?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "כן, אנו מציעים שירות קייטרינג לשבת חתן כולל ציוד מלא כגון שולחנות, כסאות, כלי הגשה יפים, מפות שבת, פלטות חימום ועוד, כדי שתוכלו להתמקד באירוח ללא דאגות לוגיסטיות."
+              "text": "כן, אנחנו מציעים שירות קייטרינג לשבת חתן כולל ציוד מלא כגון שולחנות, כסאות, כלי הגשה יפים, מפות שבת, פלטות חימום ועוד, כדי שתוכלו להתמקד באירוח ללא דאגות לוגיסטיות."
             }
           },
           {
@@ -94,7 +98,7 @@ export default function ShabbatChatanGeneralPage() {
             "name": "מה מיוחד בקייטרינג לשבת חתן בר מצווה?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "אנו מתאימים את התפריט כך שישלב מנות אהובות על מבוגרים וילדים כאחד, עם שפע סלטים, תוספות חמות ובשרים נדירים לעילוי שמחת בר המצווה."
+              "text": "אנחנו מתאימים את התפריט כך שישלב מנות אהובות על מבוגרים וילדים כאחד, עם שפע סלטים, תוספות חמות ובשרים נדירים לעילוי שמחת בר המצווה."
             }
           }
         ]
@@ -123,7 +127,7 @@ export default function ShabbatChatanGeneralPage() {
             alignItems: "center",
             gap: "8px"
           }}>
-            <span>⭐️ כשרות למהדרין - בד"ץ יורה דעה בנשיאות הגאון הרב שלמה מחפוד שליט"א</span>
+            <span>כשרות למהדרין - בד"ץ יורה דעה בנשיאות הגאון הרב שלמה מחפוד שליט"א</span>
           </div>
           
           <h1 style={{ color: "#ffffff", fontFamily: "var(--font-frank-ruhl)", marginBottom: "var(--spacing-sm)" }}>
@@ -139,7 +143,7 @@ export default function ShabbatChatanGeneralPage() {
             margin: "0 auto var(--spacing-lg) auto",
             lineHeight: "1.7"
           }}>
-            מתכננים שבת עלייה לתורה בבית או בבית הכנסת? אנו מספקים מגשי אוכל בשרי מקורר מוכן מראש, המתאימים בול להנחה על פלטת שבת ומאפשרים חימום קל תוך שמירה על עסיסיות הבשרים. פתרון הפקה עצמית קלה וחסכונית חוסך לכם אלפי שקלים.
+            מתכננים שבת עלייה לתורה בבית או בבית הכנסת? אנחנו מספקים מגשי אוכל בשרי מקורר מוכן מראש, המתאימים בול להנחה על פלטת שבת ומאפשרים חימום קל תוך שמירה על עסיסיות הבשרים. פתרון הפקה עצמית קלה וחסכונית חוסך לכם אלפי שקלים.
           </p>
 
           <div style={{ display: "flex", justifyContent: "center", gap: "10px", flexWrap: "wrap", marginTop: "15px" }}>
@@ -185,7 +189,7 @@ export default function ShabbatChatanGeneralPage() {
               display: "inline-block",
               marginBottom: "15px"
             }}>
-              🌟 מבצע בלעדי לשבת חתן
+              מבצע בלעדי לשבת חתן
             </span>
             <h3 style={{
               color: "var(--secondary-green)",
@@ -202,7 +206,7 @@ export default function ShabbatChatanGeneralPage() {
               maxWidth: "750px",
               margin: "0 auto 10px auto"
             }}>
-              פוטרים אתכם מכל דאגות הבישול לשבת. אנו מציעים את <strong>חבילת 3 סעודות השבת המלאה</strong> במתכונת עשירה ושופעת במיוחד:
+              פוטרים אתכם מכל דאגות הבישול לשבת. אנחנו מציעים את <strong>חבילת 3 סעודות השבת המלאה</strong> במתכונת עשירה ושופעת במיוחד:
             </p>
 
             <div style={{
@@ -222,14 +226,14 @@ export default function ShabbatChatanGeneralPage() {
                 boxShadow: "0 4px 10px rgba(0,0,0,0.02)"
               }}>
                 <h4 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "6px", marginBottom: "12px", fontSize: "1.1rem", fontFamily: "sans-serif", fontWeight: "bold" }}>
-                  🕯️ סעודת ליל שבת (ערב שבת)
+                  סעודת ליל שבת (ערב שבת)
                 </h4>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.95rem" }}>
-                  <li>🥗 <strong>7 סלטים טריים</strong> לבחירה</li>
-                  <li>🍚 <strong>3 תוספות חמות</strong> לבחירה</li>
-                  <li>🍽️ <strong>2 מנות ביניים</strong> לבחירה</li>
-                  <li>🥩 <strong>3 מנות עיקריות</strong> לבחירה</li>
-                  <li>🥖 <strong>לחמנייה טרייה לכל סועד</strong></li>
+                  <li><strong>7 סלטים טריים</strong> לבחירה</li>
+                  <li><strong>3 תוספות חמות</strong> לבחירה</li>
+                  <li><strong>2 מנות ביניים</strong> לבחירה</li>
+                  <li><strong>3 מנות עיקריות</strong> לבחירה</li>
+                  <li><strong>לחמנייה טרייה לכל סועד</strong></li>
                 </ul>
               </div>
 
@@ -242,13 +246,13 @@ export default function ShabbatChatanGeneralPage() {
                 boxShadow: "0 4px 10px rgba(0,0,0,0.02)"
               }}>
                 <h4 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "6px", marginBottom: "12px", fontSize: "1.1rem", fontFamily: "sans-serif", fontWeight: "bold" }}>
-                  ☀️ סעודת יום שבת (שבת צהריים)
+                  סעודת יום שבת (שבת צהריים)
                 </h4>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.95rem" }}>
-                  <li>🥗 <strong>7 סלטים טריים</strong> לבחירה</li>
-                  <li>🍚 <strong>3 תוספות חמות</strong> לבחירה</li>
-                  <li>🥩 <strong>3 מנות עיקריות</strong> לבחירה</li>
-                  <li>🥖 <strong>לחמנייה טרייה לכל סועד</strong></li>
+                  <li><strong>7 סלטים טריים</strong> לבחירה</li>
+                  <li><strong>3 תוספות חמות</strong> לבחירה</li>
+                  <li><strong>3 מנות עיקריות</strong> לבחירה</li>
+                  <li><strong>לחמנייה טרייה לכל סועד</strong></li>
                 </ul>
               </div>
 
@@ -261,13 +265,13 @@ export default function ShabbatChatanGeneralPage() {
                 boxShadow: "0 4px 10px rgba(0,0,0,0.02)"
               }}>
                 <h4 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "6px", marginBottom: "12px", fontSize: "1.1rem", fontFamily: "sans-serif", fontWeight: "bold" }}>
-                  🌅 סעודה שלישית (שבת אחה"צ)
+                  סעודה שלישית (שבת אחה"צ)
                 </h4>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.95rem" }}>
-                  <li>🥗 <strong>4 סלטים טריים</strong> לבחירה</li>
-                  <li>🐟 <strong>דג מושט מטוגן פריך</strong></li>
-                  <li>🥧 <strong>פשטידה חמה (קוגל)</strong></li>
-                  <li>🥖 <strong>לחמנייה טרייה לכל סועד</strong></li>
+                  <li><strong>4 סלטים טריים</strong> לבחירה</li>
+                  <li><strong>דג מושט מטוגן פריך</strong></li>
+                  <li><strong>פשטידה חמה (קוגל)</strong></li>
+                  <li><strong>לחמנייה טרייה לכל סועד</strong></li>
                 </ul>
               </div>
             </div>
@@ -280,19 +284,21 @@ export default function ShabbatChatanGeneralPage() {
               alignItems: "center"
             }}>
               <div style={{ fontSize: "1.2rem", fontWeight: "700", color: "var(--secondary-green)" }}>
-                🥗 כל 3 הסעודות • 🥩 כשרות בד"ץ הרב מחפוד • 🚚 משלוח מקורר בשישי
+                כל 3 הסעודות • כשרות בד"ץ הרב מחפוד • משלוח מקורר בשישי
               </div>
               <a href="tel:052-609-0930" className="btn btn-secondary" style={{
                 padding: "12px 28px",
                 fontSize: "1.1rem",
                 boxShadow: "0 4px 12px rgba(0,0,0,0.1)"
               }}>
-                📞 לפרטים והזמנה טלפונית: 052-609-0930
+                לפרטים והזמנה טלפונית: 052-609-0930
               </a>
             </div>
           </div>
         </div>
       </section>
+
+      <OrderSteps />
 
       {/* Menu Builder Section */}
       <section className="section" id="menu-section" style={{
@@ -323,42 +329,42 @@ export default function ShabbatChatanGeneralPage() {
 
           <div className="grid grid-3">
             <div className="card" style={{ padding: "var(--spacing-md)", backgroundColor: "var(--bg-warm-sand)", borderRadius: "var(--border-radius-md)", border: "1px solid var(--border-color)" }}>
-              <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold", fontSize: "1.2rem" }}>🕍 שבת חתן בבית הכנסת</h3>
+              <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold", fontSize: "1.2rem" }}>שבת חתן בבית הכנסת</h3>
               <p style={{ fontSize: "0.95rem", lineHeight: "1.5" }}>
-                העלייה לתורה בבית הכנסת היא רגע מרגש במיוחד, המצריך התארגנות מדויקת ואווירה מתאימה. אנו מציעים קייטרינג לשבת חתן המותאם במיוחד לסעודות באוֹלם בית הכנסת - כולל מנות אישיות מסודרות או הגשה עצמית בסגנון בופה עשיר וקהילתי.
+                העלייה לתורה בבית הכנסת היא רגע מרגש במיוחד, המצריך התארגנות מדויקת ואווירה מתאימה. אנחנו מציעים קייטרינג לשבת חתן המותאם במיוחד לסעודות באוֹלם בית הכנסת - כולל מנות אישיות מסודרות או הגשה עצמית בסגנון בופה עשיר וקהילתי.
               </p>
             </div>
 
             <div className="card" style={{ padding: "var(--spacing-md)", backgroundColor: "var(--bg-warm-sand)", borderRadius: "var(--border-radius-md)", border: "2px solid var(--primary-gold)" }}>
-              <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold", fontSize: "1.2rem" }}>🤵 קייטרינג שבת חתן עם שירות מלצרים</h3>
+              <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold", fontSize: "1.2rem" }}>קייטרינג שבת חתן עם שירות מלצרים</h3>
               <p style={{ fontSize: "0.95rem", lineHeight: "1.6" }}>
                 שירות מלצרים לשבת חתן אפשרי באירועים של 80 אורחים ומעלה, בתנאי כשרות מחמירים. לאירועים קטנים יותר אנחנו ממליצים על משלוח מגשים להגשה עצמית: המנות נדיבות, קל להגיש אותן לאורחים, והעלות נמוכה בהרבה. מכיוון שהמלצרים שוהים את כל השבת במקום האירוח, <strong>בעל השמחה אחראי לתיאום סידורי הלינה</strong> עבורם. כתוצאה מכך, צוות המלצרים נוכח ומגיש <strong>בכל 3 סעודות השבת</strong> — מה שמעלה את עלות השירות בהתאם.
               </p>
               <p style={{ fontSize: "0.88rem", color: "var(--text-muted)", marginTop: "10px", marginBottom: 0, borderTop: "1px solid var(--border-color)", paddingTop: "10px" }}>
-                📞 <strong>לפרטים נוספים ותיאום</strong> — צרו קשר ישירות עמנו: <a href="tel:052-609-0930" style={{ color: "var(--secondary-green)", fontWeight: "bold" }}>052-609-0930</a>
+                <strong>לפרטים נוספים ותיאום</strong> — צרו קשר ישירות עמנו: <a href="tel:052-609-0930" style={{ color: "var(--secondary-green)", fontWeight: "bold" }}>052-609-0930</a>
               </p>
             </div>
 
             <div className="card" style={{ padding: "var(--spacing-md)", backgroundColor: "var(--bg-warm-sand)", borderRadius: "var(--border-radius-md)", border: "1px solid var(--border-color)" }}>
-              <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold", fontSize: "1.2rem" }}>🍽️ פתרון אירוח כולל ציוד מלא</h3>
+              <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold", fontSize: "1.2rem" }}>פתרון אירוח כולל ציוד מלא</h3>
               <p style={{ fontSize: "0.95rem", lineHeight: "1.5" }}>
-                אין לכם מספיק שולחנות, כיסאות או כלי הגשה מתאימים? אנו מציעים מעטפת לוגיסטית מלאה - החל ממפות, כלי אוכל, ציוד שמירה על חום וטריות האוכל, ועד פינוי וניקיון מלא של אולם האירוע. חוסך לכם זמן, כסף וכאבי ראש מיותרים.
+                אין לכם מספיק שולחנות, כיסאות או כלי הגשה מתאימים? אנחנו מציעים מעטפת לוגיסטית מלאה - החל ממפות, כלי אוכל, ציוד שמירה על חום וטריות האוכל, ועד פינוי וניקיון מלא של אולם האירוע. חוסך לכם זמן, כסף וכאבי ראש מיותרים.
               </p>
             </div>
           </div>
 
           <div className="grid grid-2" style={{ marginTop: "30px" }}>
             <div className="card" style={{ padding: "var(--spacing-md)", backgroundColor: "var(--bg-warm-sand)", borderRadius: "var(--border-radius-md)", border: "1px solid var(--border-color)" }}>
-              <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold", fontSize: "1.2rem" }}>📖 שבת חתן בר מצווה</h3>
+              <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold", fontSize: "1.2rem" }}>שבת חתן בר מצווה</h3>
               <p style={{ fontSize: "0.95rem", lineHeight: "1.5" }}>
-                כאשר שבת החתן מציינת גם את בר המצווה, נדרשת התייחסות מיוחדת לתפריט, לעיצוב ולשירות. אנו מתמחים בהפקת שבתות בר מצווה באווירה משפחתית מרוממת, עם תפריט בשרי עשיר ומשובח שמתאים גם לנער החוגג וגם לאורחים המבוגרים.
+                כאשר שבת החתן מציינת גם את בר המצווה, נדרשת התייחסות מיוחדת לתפריט, לעיצוב ולשירות. אנחנו מתמחים בהפקת שבתות בר מצווה באווירה משפחתית מרוממת, עם תפריט בשרי עשיר ומשובח שמתאים גם לנער החוגג וגם לאורחים המבוגרים.
               </p>
             </div>
 
             <div className="card" style={{ padding: "var(--spacing-md)", backgroundColor: "var(--bg-warm-sand)", borderRadius: "var(--border-radius-md)", border: "1px solid var(--border-color)" }}>
-              <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold", fontSize: "1.2rem" }}>📜 כשרות למהדרין בד"ץ מחפוד</h3>
+              <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold", fontSize: "1.2rem" }}>כשרות למהדרין בד"ץ מחפוד</h3>
               <p style={{ fontSize: "0.95rem", lineHeight: "1.5" }}>
-                כל המנות שלנו מוגשות ברמת כשרות קפדנית של בד"ץ יורה דעה. אנו עובדים עם חומרי גלם איכותיים בלבד, ומתחייבים לסטנדרט מוקפד של הכנה הלכתית. אנו מלווים משפחות כבר שנים עם ניסיון עשיר, שירות מכל הלב ואוכל מעולה שכולם מדברים עליו.
+                כל המנות שלנו מוגשות ברמת כשרות קפדנית של בד"ץ יורה דעה. אנחנו עובדים עם חומרי גלם איכותיים בלבד, ומתחייבים לסטנדרט מוקפד של הכנה הלכתית. אנחנו מלווים משפחות כבר שנים עם ניסיון עשיר, שירות מכל הלב ואוכל מעולה שכולם מדברים עליו.
               </p>
             </div>
           </div>
@@ -372,7 +378,7 @@ export default function ShabbatChatanGeneralPage() {
             <div>
               <h2>קייטרינג לשבת חתן – שפע ללא פשרות</h2>
               <p>
-                שבת עלייה לתורה היא מהשבתות החגיגיות והמרגשות ביותר בחיי המשפחה היהודית. ב"טעם מהודר" אנו מתחייבים להבטחה אחת ברורה: שפע ללא פשרות. אנו מציעים תפריט עשיר, מכבד ומלא בכל טוב לארוחת קידוש או לסעודות השבת, במחיר המשתלם ביותר בשוק של 58 ₪ למנה בלבד.
+                שבת עלייה לתורה היא מהשבתות החגיגיות והמרגשות ביותר בחיי המשפחה היהודית. ב"טעם מהודר" אנחנו מתחייבים להבטחה אחת ברורה: שפע ללא פשרות. אנחנו מציעים תפריט עשיר, מכבד ומלא בכל טוב לארוחת קידוש או לסעודות השבת, במחיר המשתלם ביותר בשוק של 58 ₪ למנה בלבד.
               </p>
               <p>
                 התפריט כולל מבחר מפנק: 3 מנות עיקריות לבחירה מתוך מגוון עשיר של בשרים ועופות, 7 סוגי סלטים טריים בנדיבות רבה, ו-3 תוספות חמות עשירות בניחוח ביתי אמיתי. אצלנו השקיפות היא מתכון מנצח – אתם מקבלים תמורה מלאה לכסף שלכם בלי אותיות קטנות ובלי הפתעות במחיר.
@@ -418,6 +424,8 @@ export default function ShabbatChatanGeneralPage() {
         </div>
       </section>
 
+      <PriceQuestions />
+
       {/* FAQ Accordion Section (BTF) */}
       <section className="section" style={{ backgroundColor: "#ffffff", borderBottom: "1px solid var(--border-color)" }}>
         <div className="container">
@@ -430,7 +438,7 @@ export default function ShabbatChatanGeneralPage() {
             <details className="faq-item">
               <summary className="faq-summary">מה כולל קייטרינג לשבת חתן בבית הכנסת?</summary>
               <div className="faq-content">
-                קייטרינג לשבת חתן בבית הכנסת דורש התארגנות מיוחדת, ואנחנו יודעים בדיוק איך לעשות את זה בכבוד ובסדר. באירועים של 80 אורחים ומעלה אנו מגיעים עם כל הציוד הדרוש, מתאמים עם הגבאים, ודואגים שהכל יעבור חלק ומכובד כמו שמתאים למקום הקדוש. הכל נעשה בכבוד ובסדר שמתאים לבית הכנסת, ובסוף האירוע אנחנו מחזירים הכל למצב הראשוני ומשאירים את המקום נקי ומסודר. לאירועים קטנים יותר אנחנו שולחים מגשים מוכנים להגשה עצמית.
+                קייטרינג לשבת חתן בבית הכנסת דורש התארגנות מיוחדת, ואנחנו יודעים בדיוק איך לעשות את זה בכבוד ובסדר. באירועים של 80 אורחים ומעלה אנחנו מגיעים עם כל הציוד הדרוש, מתאמים עם הגבאים, ודואגים שהכל יעבור חלק ומכובד כמו שמתאים למקום הקדוש. הכל נעשה בכבוד ובסדר שמתאים לבית הכנסת, ובסוף האירוע אנחנו מחזירים הכל למצב הראשוני ומשאירים את המקום נקי ומסודר. לאירועים קטנים יותר אנחנו שולחים מגשים מוכנים להגשה עצמית.
               </div>
             </details>
 
@@ -444,14 +452,14 @@ export default function ShabbatChatanGeneralPage() {
             <details className="faq-item">
               <summary className="faq-summary">מה מיוחד בקייטרינג לשבת חתן בר מצווה?</summary>
               <div className="faq-content">
-                אנחנו מבינים שזה אירוע מיוחד, אז הקייטרינג שלנו כולל תפריט עשיר שמתאים לכל הגילאים. אנו משלבים מנות בשריות פרימיום וסלטים אותנטיים המורכבים בתיאום אישי ומספקים פתרון של סעודות מלאות לכל השבת במבצע משתלם.
+                אנחנו מבינים שזה אירוע מיוחד, אז הקייטרינג שלנו כולל תפריט עשיר שמתאים לכל הגילאים. אנחנו משלבים מנות בשריות פרימיום וסלטים אותנטיים המורכבים בתיאום אישי ומספקים פתרון של סעודות מלאות לכל השבת במבצע משתלם.
               </div>
             </details>
 
             <details className="faq-item">
               <summary className="faq-summary">האם קיים אצלכם קייטרינג לשבת חתן כולל ציוד?</summary>
               <div className="faq-content">
-                קייטרינג לשבת חתן כולל ציוד זה הפתרון המושלם למי שרוצה שהכל יהיה מסודר ומוכן. זה כולל לא רק את האוכל הטעים, אלא גם את כל הציוד הדרוש: שולחנות וכסאות, כלי הגשה יפים, מפות לבנות לכבוד השבת, ואפילו אוהל אם השבת חתן בחצר. צריכים תוספות? כלי חימום, תאורה נוספת, או כל דבר אחר שיעשה את השבת מושלמת. אנו פותרים כל בעיה לוגיסטית שתעלה כדי שתוכלו להתמקד בשמחה.
+                קייטרינג לשבת חתן כולל ציוד זה הפתרון המושלם למי שרוצה שהכל יהיה מסודר ומוכן. זה כולל לא רק את האוכל הטעים, אלא גם את כל הציוד הדרוש: שולחנות וכסאות, כלי הגשה יפים, מפות לבנות לכבוד השבת, ואפילו אוהל אם השבת חתן בחצר. צריכים תוספות? כלי חימום, תאורה נוספת, או כל דבר אחר שיעשה את השבת מושלמת. אנחנו פותרים כל בעיה לוגיסטית שתעלה כדי שתוכלו להתמקד בשמחה.
               </div>
             </details>
 
@@ -461,6 +469,7 @@ export default function ShabbatChatanGeneralPage() {
                 סעודה אחת, בדרך כלל הקידוש או סעודת שבת בצהריים, עולה 58 ש"ח למנה. חבילה של שלוש הסעודות עולה 149 ש"ח לסועד. היא כוללת סעודת ליל שבת עם שתי מנות ביניים, סעודת שבת בצהריים, וסעודה שלישית קלה יותר עם דג מושט מטוגן ופשטידה חמה.
               </div>
             </details>
+            <FaqItems items={schemaFaq(schemaGraph, ["האם האוכל מגיע חם או מקורר?"])} />
           </div>
         </div>
       </section>
@@ -470,7 +479,7 @@ export default function ShabbatChatanGeneralPage() {
         <div className="container">
           <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
             <h2>שירותי קייטרינג שבת חתן לפי ערים וישובים</h2>
-            <p>אנו מספקים משלוחי אוכל מקורר לשבתות חתן בכל אזור המרכז, השרון, השפלה והדרום</p>
+            <p>אנחנו מספקים משלוחי אוכל מקורר לשבתות חתן בכל אזור המרכז, השרון, השפלה והדרום</p>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "25px" }}>

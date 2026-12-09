@@ -9,6 +9,10 @@ import ImageGallery from "../../../components/ImageGallery";
 import { BUSINESS_NODE, GOOGLE_RATING } from "../../../data/business-schema";
 import GoogleRating from "../../../components/GoogleRating";
 import CtaBand from "../../../components/CtaBand";
+import OrderSteps from "../../../components/OrderSteps";
+import PriceQuestions from "../../../components/PriceQuestions";
+import FaqItems from "../../../components/FaqItems";
+import { schemaFaq } from "../../../lib/faq";
 
 // Define the static slugs to pre-render during build time (required for output: export)
 export async function generateStaticParams() {
@@ -157,6 +161,8 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       </section>
 
 
+      <OrderSteps />
+
       {/* Reusable Menu Builder section locally for this city */}
       <section className="section" id="menu-section" style={{
         background: "var(--bg-warm-sand)",
@@ -181,7 +187,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         <div className="container">
           <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
             <h2>סוגי אירועים משפחתיים ב{city.name}</h2>
-            <p>אנו מספקים פתרון נוח ומהיר לאירוח עצמי בכל חלקי העיר</p>
+            <p>אנחנו מספקים פתרון נוח ומהיר לאירוח עצמי בכל חלקי העיר</p>
           </div>
 
           <div className="grid grid-3">
@@ -189,7 +195,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
             <div className="card" id="shabbat-chatan" style={{ border: "1.5px solid var(--primary-gold)", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
               <div>
                 <div className="badge-kosher" style={{ backgroundColor: "var(--primary-gold-light)", color: "var(--primary-gold-hover)", fontSize: "0.8rem", padding: "2px 8px", alignSelf: "flex-start", marginBottom: "8px", display: "inline-block" }}>
-                  🔥 מומלץ: חבילת 3 סעודות ב-₪149 לסועד
+                  מומלץ: חבילת 3 סעודות ב-₪149 לסועד
                 </div>
                 <h3 style={{ color: "var(--secondary-green)", fontWeight: "600", marginBottom: "8px", fontFamily: "sans-serif" }}>
                   שבת חתן ב{city.name}
@@ -215,7 +221,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
                   אזכרות וסעודות מצווה ב{city.name}
                 </h3>
                 <p style={{ fontSize: "0.9rem", margin: "0 0 10px 0", lineHeight: "1.5" }}>
-                  אנו נספק לכם מגשים חמים של בשר מבושל, אורז וסלטים טריים ישירות לבית האבל או לבית הכנסת ב{city.name}, ברמת כשרות מהודרת של הרב מחפוד שמכבדת כל אורח בשעה הקשה.
+                  אנחנו נספק לכם מגשים חמים של בשר מבושל, אורז וסלטים טריים ישירות לבית האבל או לבית הכנסת ב{city.name}, ברמת כשרות מהודרת של הרב מחפוד שמכבדת כל אורח בשעה הקשה.
                 </p>
               </div>
               <div style={{ marginTop: "12px" }}>
@@ -232,7 +238,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
                   בריתות ואירועים קטנים ב{city.name}
                 </h3>
                 <p style={{ fontSize: "0.9rem", margin: "0 0 10px 0", lineHeight: "1.5" }}>
-                  חוגגים ברית מילה או בריתה ב{city.name}? אנו מספקים מגשי אוכל בשרי חם, עשיר וכשר למהדרין ב-₪58 למנה בלבד להפקה עצמית קלה וחסכונית בבית או באולם.
+                  חוגגים ברית מילה או בריתה ב{city.name}? אנחנו מספקים מגשי אוכל בשרי חם, עשיר וכשר למהדרין ב-₪58 למנה בלבד להפקה עצמית קלה וחסכונית בבית או באולם.
                 </p>
               </div>
               <div style={{ marginTop: "12px" }}>
@@ -249,7 +255,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
                   בר מצווה ובת מצווה ב{city.name}
                 </h3>
                 <p style={{ fontSize: "0.9rem", margin: "0 0 10px 0", lineHeight: "1.5" }}>
-                  חוגגים בר מצווה ב{city.name} בבית או בבית הכנסת? אנו מספקים מגשי אוכל בשרי חם ושופע ב-₪58 למנה. רמת כשרות מהודרת של הרב מחפוד שמכבדת כל אורח.
+                  חוגגים בר מצווה ב{city.name} בבית או בבית הכנסת? אנחנו מספקים מגשי אוכל בשרי חם ושופע ב-₪58 למנה. רמת כשרות מהודרת של הרב מחפוד שמכבדת כל אורח.
                 </p>
               </div>
               <div style={{ marginTop: "12px" }}>
@@ -300,6 +306,8 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         </div>
       </section>
 
+      <PriceQuestions />
+
       {/* Localized Copy Content & Info (Trust & Long Description Section) */}
       <section className="section" style={{ backgroundColor: "#ffffff" }}>
         <div className="container">
@@ -317,9 +325,21 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
                 marginTop: "15px",
                 color: "var(--primary-gold-hover)"
               }}>
-                💡 {city.localTrustHook}
+                {city.localTrustHook}
               </div>
             )}
+          </div>
+        </div>
+      </section>
+
+      {/* Visible FAQ: the same questions and answers as the FAQ markup */}
+      <section className="section" style={{ backgroundColor: "#ffffff", borderTop: "1px solid var(--border-color)" }}>
+        <div className="container">
+          <div style={{ textAlign: "center" }}>
+            <h2>שאלות נפוצות על קייטרינג ב{city.name}</h2>
+          </div>
+          <div className="faq-accordion">
+            <FaqItems items={schemaFaq(schemaGraph)} />
           </div>
         </div>
       </section>
@@ -331,7 +351,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)", borderBottom: "1px solid var(--border-color)" }}>
           <div className="container">
             <div style={{ textAlign: "center", marginBottom: "var(--spacing-md)" }}>
-              <h2>🏠 אספקה ומשלוחים לשכונות ובתי כנסת ב{city.name}</h2>
+              <h2>אספקה ומשלוחים לשכונות ובתי כנסת ב{city.name}</h2>
               <p style={{ maxWidth: "800px", margin: "10px auto 0 auto", lineHeight: "1.6" }}>
                 אנחנו ב"טעם מהודר" מכירים לעומק כל רחוב, בית כנסת ומוקד קהילתי ב{city.name}. מערך הלוגיסטיקה והמשלוחים שלנו מותאם במיוחד לאספקה מהירה ומבוקרת ישירות לביתכם, למועדון הדיירים בשכונה, או ישירות לגבאי בבית הכנסת שבו נערך האירוע.
               </p>
@@ -341,7 +361,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
               {city.neighborhoods && (
                 <div className="card" style={{ backgroundColor: "#ffffff", padding: "20px", borderRadius: "var(--border-radius-md)", border: "1px solid var(--border-color)" }}>
                   <h3 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "8px", marginBottom: "12px", fontSize: "1.2rem", fontFamily: "sans-serif" }}>
-                    📍 שכונות ואזורי חלוקה ב{city.name}:
+                    שכונות ואזורי חלוקה ב{city.name}:
                   </h3>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                     {city.neighborhoods.map((n, i) => (
@@ -359,7 +379,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
               {city.synagogues && (
                 <div className="card" style={{ backgroundColor: "#ffffff", padding: "20px", borderRadius: "var(--border-radius-md)", border: "1px solid var(--border-color)" }}>
                   <h3 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "8px", marginBottom: "12px", fontSize: "1.2rem", fontFamily: "sans-serif" }}>
-                    🕌 בתי כנסת ומוקדי שמחות ב{city.name}:
+                    בתי כנסת ומוקדי שמחות ב{city.name}:
                   </h3>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                     {city.synagogues.map((s, i) => (
@@ -369,7 +389,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
                     ))}
                   </div>
                   <p style={{ fontSize: "0.85rem", color: "var(--text-muted)", marginTop: "15px", lineHeight: "1.4" }}>
-                    אנו מתואמים היטב עם מנהלי האירועים והגבאים במוקדים אלו ב{city.name} לאספקה חלקה ומכבדת של אוכל מוכן חם או מקורר ישירות למקום השמחה.
+                    אנחנו מתואמים היטב עם מנהלי האירועים והגבאים במוקדים אלו ב{city.name} לאספקה חלקה ומכבדת של אוכל מוכן חם או מקורר ישירות למקום השמחה.
                   </p>
                 </div>
               )}
@@ -383,7 +403,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         <section className="section" style={{ backgroundColor: "#ffffff", padding: "var(--spacing-md) 0", borderTop: "1px solid var(--border-color)" }}>
           <div className="container" style={{ textAlign: "center" }}>
             <h3 style={{ color: "var(--secondary-green)", marginBottom: "15px", fontSize: "1.2rem", fontWeight: "bold", fontFamily: "sans-serif" }}>
-              🏠 שירותי קייטרינג בערים סמוכות ל{city.name}:
+              שירותי קייטרינג בערים סמוכות ל{city.name}:
             </h3>
             <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "10px" }}>
               {city.neighborSlugs.map((neighborSlug) => {

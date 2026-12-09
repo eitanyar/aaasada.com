@@ -69,7 +69,7 @@ export default function LocalDeliveryCard({
       }}
     >
       <h3 style={{ fontFamily: "sans-serif", fontWeight: "700", color: "var(--secondary-green)", margin: 0, textAlign: "center", borderBottom: "2.5px solid var(--primary-gold)", paddingBottom: "10px" }}>
-        📋 פרטי הזמנה ואספקת קייטרינג
+        פרטי הזמנה ואספקת קייטרינג
       </h3>
 
       {azkarotDual && (
