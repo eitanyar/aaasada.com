@@ -395,7 +395,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
                     ))}
                   </div>
                   <p style={{ fontSize: "0.85rem", color: "var(--text-muted)", marginTop: "15px", lineHeight: "1.4" }}>
-                    אנחנו מתואמים היטב עם מנהלי האירועים והגבאים במוקדים אלו ב{city.name} לאספקה חלקה ומכבדת של אוכל מוכן חם או מקורר ישירות למקום השמחה.
+                    אלה כמה מבתי הכנסת ב{city.name}. אנחנו מביאים אוכל חם או מקורר לכל בית כנסת, אולם או בית בעיר, ומתאמים מראש את שעת ההגעה עם מי שמקבל את האוכל במקום.
                   </p>
                 </div>
               )}
