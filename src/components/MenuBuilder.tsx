@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { CATERING_MENU, MenuCategory, Dish } from "../data/catering-content";
 import { track } from "../lib/track";
 
@@ -78,6 +78,16 @@ export default function MenuBuilder({
     desserts: [],
   });
   const [alaCarteQuantities, setAlaCarteQuantities] = useState<Record<string, number>>({});
+  // Categories are collapsible; the first one starts open. Closed ones stay in the HTML.
+  const [openCats, setOpenCats] = useState<Record<string, boolean>>(() => ({ [menuData[0]?.id ?? ""]: true }));
+
+  const goToCategory = (fromId: string, toId: string | null) => {
+    setOpenCats((prev) => ({ ...prev, [fromId]: false, ...(toId ? { [toId]: true } : {}) }));
+    // Wait for the closed panel to collapse before measuring the target position
+    window.setTimeout(() => {
+      document.getElementById(toId ? `menu-cat-${toId}` : "order-summary")?.scrollIntoView({ block: "start" });
+    }, 60);
+  };
 
   // Checkout Form States - Defaulting to "form" for kosher phone support
   const [checkoutMethod, setCheckoutMethod] = useState<"whatsapp" | "form">("form");
@@ -249,6 +259,13 @@ export default function MenuBuilder({
   const totalPrice = basePrice + extraPrice + alaCarteTotal;
   const hasSelectedMains = (selections.mains || []).length > 0;
   const canSubmit = isGuestCountValid && hasSelectedMains && !hasInvalidAlaCarteQuantity;
+
+  // Tell the mobile bottom bar how far the order has got, so it can offer a
+  // shortcut to the summary once dishes are chosen.
+  const selectedCount = Object.values(selections).reduce((sum, ids) => sum + ids.length, 0);
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("menu-progress", { detail: { count: selectedCount, total: totalPrice } }));
+  }, [selectedCount, totalPrice]);
 
   // Build the WhatsApp message content
   const generateWhatsAppMessage = () => {
@@ -481,17 +498,22 @@ ${selectionsText}
           const reachedLimit = !isUnlimited && currentSelection.length >= LIMITS[category.id];
           const bannerImg = getCategoryImageUrl(category.id);
 
+          const catIndex = menuData.findIndex((c) => c.id === category.id);
+          const nextCategory = menuData[catIndex + 1];
+
           return (
-            <div 
-              key={category.id} 
-              className="card" 
-              style={{ 
-                padding: "0 0 var(--spacing-md) 0", 
-                overflow: "hidden" 
+            <details
+              key={category.id}
+              id={`menu-cat-${category.id}`}
+              className="menu-cat"
+              open={!!openCats[category.id]}
+              onToggle={(e) => {
+                const isOpen = e.currentTarget.open;
+                setOpenCats((prev) => (!!prev[category.id] === isOpen ? prev : { ...prev, [category.id]: isOpen }));
               }}
             >
-              {/* Category Header Slim Banner */}
-              <div 
+              {/* Category Header Slim Banner (click to open or close) */}
+              <summary
                 style={{
                   height: "80px",
                   position: "relative",
@@ -556,7 +578,13 @@ ${selectionsText}
                     נבחרו {currentSelection.length} מתוך {LIMITS[category.id]}
                   </span>
                 )}
-              </div>
+                {isUnlimited && !isAlaCarteCategory && currentSelection.length > 0 && (
+                  <span className="menu-cat-count">נבחרו {currentSelection.length}</span>
+                )}
+                <svg className="menu-cat-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </summary>
 
               {/* Add-on note (opt-in): each selected add-on has its own portion quantity. */}
               {category.id === alaCarteCategoryId && (
@@ -662,15 +690,22 @@ ${selectionsText}
                     );
                   })}
                 </div>
+                <button
+                  type="button"
+                  className="btn btn-secondary menu-cat-next"
+                  onClick={() => goToCategory(category.id, nextCategory ? nextCategory.id : null)}
+                >
+                  {nextCategory ? `המשך: ${nextCategory.name.split(" (")[0]}` : "לסיכום ההזמנה"}
+                </button>
               </div>
-            </div>
+            </details>
           );
         })}
       </div>
 
       {/* Summary Sidebar */}
       <div>
-        <div className="summary-sidebar">
+        <div className="summary-sidebar" id="order-summary">
           <h3 style={{ fontSize: "1.4rem", marginBottom: "15px", fontFamily: "sans-serif" }}>סיכום ההזמנה שלכם</h3>
           
           <div style={{ display: "flex", flexDirection: "column", gap: "12px", margin: "15px 0" }}>

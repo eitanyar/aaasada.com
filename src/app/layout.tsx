@@ -6,6 +6,7 @@ import "./globals.css";
 import AccessibilityWidget from "../components/AccessibilityWidget";
 import CookieBanner from "../components/CookieBanner";
 import QuickContact from "../components/QuickContact";
+import MobileBar from "../components/MobileBar";
 import TrackClicks from "../components/TrackClicks";
 import { Assistant, Frank_Ruhl_Libre } from "next/font/google";
 
@@ -240,20 +241,7 @@ export default function RootLayout({
         </footer>
 
         {/* Floating CTA Mobile Bar */}
-        <div className="floating-cta" data-cta="mobile-bar">
-          <a href="tel:052-609-0930" className="btn btn-secondary" style={{ flex: 1, gap: "6px" }}>
-            <PhoneIcon size={16} />
-            <span>חייגו כעת</span>
-          </a>
-          <a
-            href="https://wa.me/972526090930?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%A8%D7%A6%D7%99%D7%AA%D7%99%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A7%D7%99%D7%99%D7%98%D7%A8%D7%99%D7%A0%D7%92%20%D7%91%D7%A9%D7%A8%D7%99%20%D7%9B%D7%A9%D7%A8%20%D7%9C%D7%9E%D7%94%D7%93%D7%A8%D7%99%D7%9F"
-            className="btn btn-whatsapp"
-            style={{ flex: 1, gap: "6px" }}
-          >
-            <WhatsAppIcon size={16} />
-            <span>וואטסאפ</span>
-          </a>
-        </div>
+        <MobileBar />
 
         {/* Global Compliance & Accessibility Widgets */}
         <TrackClicks />
