@@ -143,10 +143,10 @@ export default async function BarMitzvahCityPage({ params }: { params: Promise<{
             </div>
 
             <div className="card" style={{ backgroundColor: "#ffffff", border: "1.5px solid var(--primary-gold)" }}>
-              <h3 style={{ color: "var(--secondary-green)" }}>2. שירות הגשה ומלצרים מלא (למעל 100 אורחים)</h3>
+              <h3 style={{ color: "var(--secondary-green)" }}>2. שירות הגשה ומלצרים מלא (מ-80 אורחים ומעלה)</h3>
               <p>אם ברצונכם להפיק אירוע בר מצווה ב{city.name} ללא מאמץ כלל עם צוות מקצועי:</p>
               <ul style={{ paddingRight: "20px", display: "flex", flexDirection: "column", gap: "8px", margin: "10px 0" }}>
-                <li><strong>תנאי סף</strong>: מינימום <strong>100 אורחים</strong> להזמנת שירות זה.</li>
+                <li><strong>תנאי סף</strong>: מינימום <strong>80 אורחים</strong> להזמנת שירות זה.</li>
                 <li><strong>שירות עריכה והגשה</strong>: צוות המלצרים יגיע למקום האירוע, יערוך את השולחנות במפות ובכלים, יחמם את האוכל, יגיש לאורחים ברווחה ויפנה את השולחנות בסיום.</li>
                 <li><strong>מה כולל השדרוג</strong>: שירות מלצרים מקצועי, מפות, כלים חד-פעמיים מהודרים רויאל, ופלטות חימום.</li>
                 <li><strong>מחיר</strong>: תוספת של 80 ₪ למנה (החל מ-138 ₪ סה"כ למנה כולל האוכל והמלצרים).</li>
