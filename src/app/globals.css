@@ -2223,3 +2223,46 @@ select:focus-visible {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   Menu category photo headers
+   Closed: a slim strip. Open: a tall real photo from a customer event with the
+   title on a soft gradient, and a slow one-time zoom. Position/scale only.
+   ========================================================================== */
+.menu-cat[open] > summary {
+  height: 200px !important;
+  align-items: flex-end !important;
+  padding-bottom: 14px !important;
+}
+.menu-cat[open] > summary > div {
+  background: linear-gradient(to top, rgba(20, 30, 12, 0.9) 0%, rgba(20, 30, 12, 0.45) 38%, rgba(20, 30, 12, 0) 70%) !important;
+}
+.menu-cat > summary > img {
+  transform-origin: center;
+}
+@keyframes banner-zoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .menu-cat[open] > summary > img {
+    animation: banner-zoom 9s ease-out both;
+  }
+}
+@media (max-width: 767px) {
+  .menu-cat[open] > summary {
+    height: auto !important;
+    min-height: 168px;
+  }
+}
+/* Review cards and gallery photos share the site palette */
+.azkarot-review-card {
+  border-color: var(--border-color);
+  border-top-color: var(--secondary-green);
+  border-radius: var(--border-radius-md);
+  box-shadow: none;
+}

@@ -7,12 +7,13 @@ import LocalDeliveryCard from "../../../components/LocalDeliveryCard";
 import LocalIntro from "../../../components/LocalIntro";
 import ImageGallery from "../../../components/ImageGallery";
 import { BUSINESS_NODE, GOOGLE_RATING } from "../../../data/business-schema";
-import GoogleRating from "../../../components/GoogleRating";
 import CtaBand from "../../../components/CtaBand";
 import OrderSteps from "../../../components/OrderSteps";
 import PriceQuestions from "../../../components/PriceQuestions";
 import FaqItems from "../../../components/FaqItems";
 import { schemaFaq } from "../../../lib/faq";
+import GoogleReviewsGallery from "../../../components/GoogleReviewsGallery";
+import { reviewsForCity } from "../../../data/reviews";
 
 // Define the static slugs to pre-render during build time (required for output: export)
 export async function generateStaticParams() {
@@ -149,13 +150,18 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         />
       
 
+      {/* Google reviews, rotated per city */}
+      <GoogleReviewsGallery
+        id="city-reviews"
+        title="לקוחות ממליצים על טעם מהודר"
+        reviews={reviewsForCity(city.name, CITY_DATA.findIndex((c) => c.slug === city.slug))}
+        showRating
+      />
+
       {/* Key Details Section */}
       <section className="section" style={{ backgroundColor: "#ffffff" }}>
         <div className="container">
-                      <div style={{ textAlign: "center", marginBottom: "var(--spacing-md)" }}>
-              <GoogleRating />
-            </div>
-            <LocalDeliveryCard cityName={city.name} />
+                      <LocalDeliveryCard cityName={city.name} />
           
         </div>
       </section>

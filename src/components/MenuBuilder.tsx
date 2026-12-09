@@ -34,11 +34,11 @@ interface MenuBuilderProps {
 const getCategoryImageUrl = (categoryId: string): string => {
   switch (categoryId) {
     case "salads":
-      return "/images/salads_763x447.webp";
+      return "/images/real/menu-banner-salads-real.webp";
     case "sides":
-      return "/images/above_763x447-1.webp";
+      return "/images/real/menu-banner-sides-real.webp";
     case "mains":
-      return "/images/real/menu-banner-mains-real.webp";
+      return "/images/real/menu-banner-mains-grill-real.webp";
     case "intermediates":
       return "/images/real/menu-banner-intermediates-real.webp";
     case "premiumIntermediates":
