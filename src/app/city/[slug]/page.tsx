@@ -6,7 +6,9 @@ import CityHero from "../../../components/CityHero";
 import LocalDeliveryCard from "../../../components/LocalDeliveryCard";
 import LocalIntro from "../../../components/LocalIntro";
 import ImageGallery from "../../../components/ImageGallery";
-import { BUSINESS_NODE } from "../../../data/business-schema";
+import { BUSINESS_NODE, GOOGLE_RATING } from "../../../data/business-schema";
+import GoogleRating from "../../../components/GoogleRating";
+import CtaBand from "../../../components/CtaBand";
 
 // Define the static slugs to pre-render during build time (required for output: export)
 export async function generateStaticParams() {
@@ -90,8 +92,8 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         },
         "aggregateRating": {
           "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "184"
+          "ratingValue": GOOGLE_RATING.value,
+          "reviewCount": GOOGLE_RATING.count
         }
       },
       {
@@ -146,7 +148,10 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       {/* Key Details Section */}
       <section className="section" style={{ backgroundColor: "#ffffff" }}>
         <div className="container">
-                      <LocalDeliveryCard cityName={city.name} />
+                      <div style={{ textAlign: "center", marginBottom: "var(--spacing-md)" }}>
+              <GoogleRating />
+            </div>
+            <LocalDeliveryCard cityName={city.name} />
           
         </div>
       </section>
@@ -280,6 +285,8 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         </div>
       </section>
 
+      <CtaBand place="city-after-events" text={`מתכננים אירוע של 30 איש ומעלה ב${city.name}? ספרו לנו כמה אורחים ומתי, ונחזור עם תפריט ומחיר משלוח.`} />
+
       {/* Image Gallery Section */}
       <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)", borderBottom: "1px solid var(--border-color)" }}>
         <div className="container">
@@ -316,6 +323,8 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           </div>
         </div>
       </section>
+
+      <CtaBand place="city-after-copy" text="יש שאלה על הכשרות, על הכמויות או על שעת האספקה? התקשרו, ונענה במקום." />
 
       {/* Localized Neighborhoods & Synagogues Section */}
       {(city.neighborhoods || city.synagogues) && (

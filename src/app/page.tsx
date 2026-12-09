@@ -4,6 +4,8 @@ import ImageGallery from "../components/ImageGallery";
 import ProfessionalSupervision from "../components/ProfessionalSupervision";
 import LocalDeliveryCard from "../components/LocalDeliveryCard";
 import VideoTestimonial from "../components/VideoTestimonial";
+import GoogleRating from "../components/GoogleRating";
+import CtaBand from "../components/CtaBand";
 import { CITY_DATA, CATERING_REGIONS } from "../data/catering-content";
 import { PhoneIcon, WhatsAppIcon, StarIcon, CheckIcon, KosherStampIcon, LocationPinIcon } from "../components/icons";
 import HeroCallButton from "../components/HeroCallButton";
@@ -188,6 +190,8 @@ export default function Home() {
         </div>
       </section>
 
+      <CtaBand place="home-after-gallery" text="רוצים לדעת מה מתאים לאירוע שלכם? ספרו לנו כמה אורחים ומתי, ונציע תפריט." />
+
       {/* Core Use Cases (Pillars) Section */}
       <section className="section" id="diy-catering" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)" }}>
         <div className="container">
@@ -324,6 +328,9 @@ export default function Home() {
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>
               השילוב המנצח של אוכל טעים בשפע רב, כשרות מהודרת של הרב מחפוד ומחיר ללא תחרות.
             </p>
+            <div style={{ marginTop: "12px" }}>
+              <GoogleRating />
+            </div>
           </div>
           
           <div className="testimonials-grid">
@@ -377,6 +384,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <CtaBand place="home-after-reviews" text="מתכננים אירוע של 30 איש ומעלה? התקשרו או כתבו לנו, ונחזור עם הצעה." />
 
       {/* FAQ Section */}
       <section className="section" style={{ backgroundColor: "#ffffff" }}>

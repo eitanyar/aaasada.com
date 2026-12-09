@@ -1017,16 +1017,16 @@ ${selectionsText}
                   </div>
                 ) : (
                   <div style={{ display: "flex", gap: "8px" }}>
-                    <input
-                      type="text"
-                      name="eventDate"
-                      value={formData.eventDate}
-                      onChange={handleInputChange}
-                      placeholder="תאריך האירוע"
-                      aria-label="תאריך האירוע"
-                      style={{ flex: 1 }}
-                      className="builder-form-input"
-                    />
+                    <label className="builder-date-field">
+                      <span>תאריך האירוע</span>
+                      <input
+                        type="date"
+                        name="eventDate"
+                        value={formData.eventDate}
+                        onChange={handleInputChange}
+                        className="builder-form-input"
+                      />
+                    </label>
                     <input
                       type="text"
                       name="eventTime"
@@ -1034,7 +1034,7 @@ ${selectionsText}
                       onChange={handleInputChange}
                       placeholder="זמן / שעה"
                       aria-label="זמן או שעת האירוע"
-                      style={{ flex: 1 }}
+                      style={{ flex: 1, alignSelf: "flex-end" }}
                       className="builder-form-input"
                     />
                   </div>

@@ -1864,3 +1864,115 @@ body.accessibility-high-contrast img {
     font-size: 0.8rem !important;
   }
 }
+
+/* ==========================================================================
+   Google rating badge, section call bands, date field, tap areas, link contrast
+   ========================================================================== */
+:root {
+  --gold-text: #8a5f10; /* gold dark enough for text on white and sand (5:1+) */
+}
+
+.google-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  min-height: 44px;
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+  color: var(--text-dark);
+  font-size: 1rem;
+  box-shadow: var(--shadow-subtle);
+}
+.google-rating:hover {
+  color: var(--text-dark);
+  border-color: var(--primary-gold);
+}
+.google-rating-stars {
+  color: var(--primary-gold);
+  letter-spacing: 1px;
+}
+
+.cta-band {
+  background-color: var(--secondary-green);
+  padding: 18px 0;
+}
+.cta-band-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+.cta-band p {
+  margin: 0;
+  flex: 1 1 320px;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.cta-band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.cta-band .btn {
+  padding: 10px 18px;
+  font-size: 1rem;
+  min-height: 44px;
+  box-shadow: none;
+}
+.cta-band .btn-secondary {
+  background-color: #ffffff;
+  color: var(--secondary-green);
+}
+.cta-band .btn-secondary:hover {
+  background-color: var(--primary-gold-light);
+  color: var(--secondary-green);
+}
+.cta-band-link,
+.cta-band-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  font-weight: 600;
+  padding: 10px 4px;
+}
+
+.builder-date-field {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  text-align: right;
+}
+.builder-date-field input {
+  color-scheme: dark;
+  min-height: 42px;
+}
+
+/* Larger tap areas for the small header controls without changing their look */
+.circle-btn,
+.hamburger-btn {
+  position: relative;
+}
+.circle-btn::after,
+.hamburger-btn::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+.hamburger-btn::after {
+  inset: -10px -8px;
+}
+
+/* Text links inside light cards: readable gold instead of the pale brand gold */
+.card a:not(.btn):not(.supervision-link) {
+  color: var(--gold-text);
+}
+.card a:not(.btn):not(.supervision-link):hover {
+  color: var(--secondary-green);
+}

@@ -17,3 +17,13 @@ export const BUSINESS_NODE = {
     "addressCountry": "IL"
   }
 };
+
+// Google Business Profile rating, as shown on the profile. Update both numbers
+// together whenever the profile changes; the visible badge and the structured
+// data read from here so they can never disagree.
+export const GOOGLE_RATING = {
+  value: "4.8",
+  count: "62",
+  profileUrl: "https://share.google/SjMNLUVt26uVYd74b",
+  checkedOn: "2026-12-09",
+};
