@@ -7,6 +7,7 @@ import { CheckIcon, PhoneIcon } from "../../components/icons";
 import AzkarotReviews from "../../components/AzkarotReviews";
 import HeroCallButton from "../../components/HeroCallButton";
 import { BUSINESS_NODE } from "../../data/business-schema";
+import CtaBand from "../../components/CtaBand";
 
 export const metadata = {
   title: "קייטרינג לאזכרה כשר למהדרין בד\"ץ הרב מחפוד | טעם מהודר",
@@ -185,6 +186,8 @@ export default function AzkarotGeneralPage() {
           <MenuBuilder />
         </div>
       </section>
+
+      <CtaBand place="pillar-after-menu" text="צריכים אוכל לאזכרה או לשבעה? התקשרו, ונתאם יחד כמות, תפריט ושעת אספקה." />
 
       {/* Comparison Section & Detailed Copy (BTF) */}
       <section className="section" style={{ backgroundColor: "#ffffff", borderBottom: "1px solid var(--border-color)" }}>

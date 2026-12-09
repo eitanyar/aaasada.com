@@ -12,6 +12,7 @@ import OrderSteps from "../../components/OrderSteps";
 import PriceQuestions from "../../components/PriceQuestions";
 import FaqItems from "../../components/FaqItems";
 import { schemaFaq } from "../../lib/faq";
+import CtaBand from "../../components/CtaBand";
 
 export const metadata = {
   title: "קייטרינג לשבת חתן כשר למהדרין בד\"ץ מחפוד | טעם מהודר",
@@ -318,6 +319,8 @@ export default function ShabbatChatanGeneralPage() {
           <MenuBuilder />
         </div>
       </section>
+
+      <CtaBand place="pillar-after-menu" text="מתכננים שבת חתן ל-30 איש ומעלה? ספרו לנו כמה אורחים ולאיזו שבת, ונחזור עם תפריט ומחיר משלוח." />
 
       {/* Types of Shabbat Chatan Catering Services (BTF) */}
       <section className="section" style={{ backgroundColor: "#ffffff", borderBottom: "1px solid var(--border-color)" }}>

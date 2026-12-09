@@ -8,6 +8,7 @@ import styles from "../../../../components/DeliveryDetails.module.css";
 import VideoTestimonial from "../../../../components/VideoTestimonial";
 import HeroCallButton from "../../../../components/HeroCallButton";
 import { BUSINESS_NODE } from "../../../../data/business-schema";
+import CtaBand from "../../../../components/CtaBand";
 
 // Define the static slugs to pre-render during build time (Focus Cities only)
 export async function generateStaticParams() {
@@ -172,6 +173,8 @@ export default async function HinaCityPage({ params }: { params: Promise<{ slug:
           <MenuBuilder />
         </div>
       </section>
+
+      <CtaBand place="city-event-after-menu" text={`מתכננים חינה ל-30 איש ומעלה ב${city.name}? ספרו לנו כמה אורחים ומתי, ונחזור עם תפריט ומחיר משלוח.`} />
 
       {/* Localized Hina Info (Long SEO Copy) */}
       <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)", borderBottom: "1px solid var(--border-color)" }}>

@@ -8,6 +8,7 @@ import ShabbatChatanReviews from "../../../../components/ShabbatChatanReviews";
 import { PhoneIcon } from "../../../../components/icons";
 import HeroCallButton from "../../../../components/HeroCallButton";
 import { BUSINESS_NODE } from "../../../../data/business-schema";
+import CtaBand from "../../../../components/CtaBand";
 
 // Define the static slugs to pre-render during build time (Focus Cities only)
 export async function generateStaticParams() {
@@ -275,6 +276,8 @@ export default async function ShabbatChatanCityPage({ params }: { params: Promis
           <MenuBuilder />
         </div>
       </section>
+
+      <CtaBand place="city-event-after-menu" text={`מתכננים שבת חתן ל-30 איש ומעלה ב${city.name}? ספרו לנו כמה אורחים ולאיזו שבת, ונחזור עם תפריט ומחיר משלוח.`} />
 
       {/* Waiter Service Callout — Shabbat Chatan only */}
       <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)" }}>

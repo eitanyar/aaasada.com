@@ -8,6 +8,7 @@ import HeroCallButton from "../../components/HeroCallButton";
 import { BUSINESS_NODE } from "../../data/business-schema";
 import OrderSteps from "../../components/OrderSteps";
 import PriceQuestions from "../../components/PriceQuestions";
+import CtaBand from "../../components/CtaBand";
 
 export const metadata = {
   title: "קייטרינג לברית כשר למהדרין בד\"ץ מחפוד | טעם מהודר",
@@ -211,6 +212,8 @@ export default function BritGeneralPage() {
           <MenuBuilder />
         </div>
       </section>
+
+      <CtaBand place="pillar-after-menu" text="מתכננים ברית ל-30 איש ומעלה? ספרו לנו כמה אורחים ומתי, ונחזור עם תפריט ומחיר משלוח." />
 
       {/* Detailed Services & Copy (BTF) */}
       <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderBottom: "1px solid var(--border-color)" }}>

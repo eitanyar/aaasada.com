@@ -7,6 +7,7 @@ import { PhoneIcon } from "../../../../components/icons";
 import AzkarotReviews from "../../../../components/AzkarotReviews";
 import HeroCallButton from "../../../../components/HeroCallButton";
 import { BUSINESS_NODE } from "../../../../data/business-schema";
+import CtaBand from "../../../../components/CtaBand";
 
 // Define the static slugs to pre-render during build time (Focus Cities only)
 export async function generateStaticParams() {
@@ -150,6 +151,8 @@ export default async function AzkarotCityPage({ params }: { params: Promise<{ sl
           <MenuBuilder />
         </div>
       </section>
+
+      <CtaBand place="city-event-after-menu" text={`צריכים אוכל לאזכרה או לשבעה ב${city.name}? התקשרו, ונתאם יחד כמות, תפריט ושעת אספקה.`} />
 
       {/* Respectfull guidelines */}
       <section className="section" style={{ backgroundColor: "#ffffff" }}>

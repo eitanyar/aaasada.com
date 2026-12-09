@@ -8,6 +8,7 @@ import HeroCallButton from "../../components/HeroCallButton";
 import { BUSINESS_NODE } from "../../data/business-schema";
 import OrderSteps from "../../components/OrderSteps";
 import PriceQuestions from "../../components/PriceQuestions";
+import CtaBand from "../../components/CtaBand";
 
 export const metadata = {
   title: "קייטרינג לבר מצווה כשר למהדרין בד\"ץ מחפוד | טעם מהודר",
@@ -225,6 +226,8 @@ export default function BarMitzvahGeneralPage() {
           <MenuBuilder />
         </div>
       </section>
+
+      <CtaBand place="pillar-after-menu" text="מתכננים בר מצווה ל-30 איש ומעלה? ספרו לנו כמה אורחים ומתי, ונחזור עם תפריט ומחיר משלוח." />
 
       {/* Detailed SEO Copywriting & Articles (Collapsible) */}
       <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)" }}>
