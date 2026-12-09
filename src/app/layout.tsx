@@ -1,28 +1,25 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import Script from "next/script";
 import { PhoneIcon, WhatsAppIcon, LocationPinIcon } from "../components/icons";
 import MobileHeader from "../components/MobileHeader";
+import "./fonts.css";
 import "./globals.css";
 import AccessibilityWidget from "../components/AccessibilityWidget";
 import CookieBanner from "../components/CookieBanner";
 import QuickContact from "../components/QuickContact";
 import MobileBar from "../components/MobileBar";
 import TrackClicks from "../components/TrackClicks";
-import { Assistant, Frank_Ruhl_Libre } from "next/font/google";
 
-const assistant = Assistant({
-  subsets: ["hebrew", "latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-assistant",
-  display: "swap",
-});
-
-const frankRuhl = Frank_Ruhl_Libre({
-  subsets: ["hebrew", "latin"],
-  weight: ["500", "700", "900"],
-  variable: "--font-frank-ruhl",
-  display: "swap",
-});
+// Fonts are served from public/fonts (rules in fonts.css), so the build does
+// not download anything from Google Fonts. The two files every page needs
+// first (Hebrew and Latin for each family) are preloaded in <head>.
+const PRELOADED_FONTS = [
+  "/fonts/assistant-hebrew-v1.woff2",
+  "/fonts/assistant-latin-v1.woff2",
+  "/fonts/frank-ruhl-libre-hebrew-v1.woff2",
+  "/fonts/frank-ruhl-libre-latin-v1.woff2",
+];
 
 export const viewport = {
   width: "device-width",
@@ -56,13 +53,17 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  for (const href of PRELOADED_FONTS) {
+    preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  }
+
   // Read analytics IDs from environment variables or use fallback placeholders
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID; // GTM-XXXXXXX
   const wcKey = process.env.NEXT_PUBLIC_WHATCONVERTS_KEY || "192348a82b"; // WhatConverts client key
 
   return (
-    <html lang="he-IL" dir="rtl" className={`${assistant.variable} ${frankRuhl.variable}`}>
+    <html lang="he-IL" dir="rtl">
       <head>
 
         {/* GA4 Script */}

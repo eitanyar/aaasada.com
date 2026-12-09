@@ -5,8 +5,8 @@
 
 
 :root {
-  --font-assistant: 'Assistant', sans-serif;
-  --font-frank-ruhl: 'Frank Ruhl Libre', serif;
+  --font-assistant: 'Assistant', 'Assistant Fallback', sans-serif;
+  --font-frank-ruhl: 'Frank Ruhl Libre', 'Frank Ruhl Libre Fallback', serif;
   
   /* Retro Moroccan Color Palette */
   --retro-green: #6b824a;       /* Muted Olive Green */
