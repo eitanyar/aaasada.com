@@ -1,0 +1,13 @@
+# Opens PRs for dependency updates. Nothing deploys automatically:
+# review the PR, then build, test and redeploy by hand.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    # Major versions still arrive as separate PRs, one per package.
