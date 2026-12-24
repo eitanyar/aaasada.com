@@ -4,7 +4,8 @@ import ProfessionalSupervision from "../../components/ProfessionalSupervision";
 import { CITY_DATA, CATERING_REGIONS } from "../../data/catering-content";
 import { PhoneIcon, StarIcon, CheckIcon } from "../../components/icons";
 import VideoTestimonial from "../../components/VideoTestimonial";
-import HeroCallButton from "../../components/HeroCallButton";
+import LocalDeliveryCard from "../../components/LocalDeliveryCard";
+import HeroActions from "../../components/HeroActions";
 import { BUSINESS_NODE } from "../../data/business-schema";
 import OrderSteps from "../../components/OrderSteps";
 import PriceQuestions from "../../components/PriceQuestions";
@@ -113,17 +114,7 @@ export default function BarMitzvahGeneralPage() {
       {/* Hero Section */}
       <section className="hero-section bar-mitzvah-hero">
         <div className="container">
-          <div className="badge-kosher" style={{
-            backgroundColor: "rgba(255, 255, 255, 0.1)",
-            color: "var(--primary-gold)",
-            border: "1.5px solid var(--primary-gold)",
-            marginBottom: "var(--spacing-md)",
-            fontSize: "1.1rem",
-            padding: "8px 20px",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "8px"
-          }}>
+          <div className="badge-kosher hero-badge">
             <StarIcon size={16} style={{ color: "var(--primary-gold)" }} />
             <span>כשרות למהדרין מן המהדרין - בד"ץ יורה דעה (הרב שלמה מחפוד)</span>
           </div>
@@ -134,22 +125,18 @@ export default function BarMitzvahGeneralPage() {
             <span style={{ color: "var(--primary-gold)" }}>מנה עשירה ומפנקת במיוחד ב-₪58 בלבד!</span>
           </h1>
           
-          <p style={{
-            color: "#e2e8f0",
-            fontSize: "1.25rem",
-            maxWidth: "800px",
-            margin: "0 auto var(--spacing-lg) auto",
-            lineHeight: "1.7"
-          }}>
+          <p className="hero-lead">
             חוגגים בר מצווה בבית או עלייה לתורה בבית הכנסת? אנחנו מספקים מגשי אוכל בשרי מבושל חם להפקה עצמית קלה וחסכונית. מנות נדיבות וטעימות המגיעות חמות ישירות לאורחים שלכם.
           </p>
 
-          <div style={{ display: "flex", justifyContent: "center", gap: "10px", flexWrap: "wrap", marginTop: "15px" }}>
-            <a href="#menu-section" className="btn btn-primary">
-              <span>להרכבת תפריט לבר מצווה</span>
-            </a>
-            <HeroCallButton />
-          </div>
+          <HeroActions href="#menu-section" label="להרכבת תפריט לבר מצווה" />
+        </div>
+      </section>
+
+      {/* Order facts */}
+      <section className="section facts-section">
+        <div className="container">
+          <LocalDeliveryCard />
         </div>
       </section>
 
@@ -191,7 +178,7 @@ export default function BarMitzvahGeneralPage() {
                 borderRadius: "var(--border-radius-lg)",
                 padding: "var(--spacing-lg)"
               }}>
-                <h3 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", margin: "0 0 15px 0" }}>השפע שלנו לבר מצווה:</h3>
+                <h3 style={{ color: "var(--secondary-green)", fontFamily: "var(--font-assistant)", margin: "0 0 15px 0" }}>השפע שלנו לבר מצווה:</h3>
                 <ul style={{ display: "flex", flexDirection: "column", gap: "10px", listStyle: "none", padding: 0 }}>
                   <li style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}><CheckIcon size={16} style={{ color: "var(--primary-gold)", marginTop: "4px" }} /> <span><strong>מבחר בשרים ב-58 ש"ח, כולל בקר:</strong> צלי בקר, רוסטביף וקבב כלולים במחיר הבסיסי. בהצעות זולות יותר מקבלים בדרך כלל רק עוף.</span></li>
                   <li style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}><CheckIcon size={16} style={{ color: "var(--primary-gold)", marginTop: "4px" }} /> <span><strong>7 סלטים + 3 תוספות חמות:</strong> בהצעות זולות יותר מקבלים בדרך כלל 4 סלטים ו-2 תוספות. אצלנו 7 סלטים ו-3 תוספות, במחיר קבוע ושקוף.</span></li>
@@ -215,11 +202,11 @@ export default function BarMitzvahGeneralPage() {
         borderBottom: "1px solid var(--border-color)"
       }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <span className="badge-kosher" style={{ marginBottom: "10px" }}>תפריט ₪58 למנה</span>
             <h2>הרכיבו את התפריט לבר מצווה שלכם</h2>
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>
-              בחרו <strong style={{ color: "var(--primary-gold)", fontSize: "1.25rem" }}>3</strong> עיקריות, <strong style={{ color: "var(--primary-gold)", fontSize: "1.25rem" }}>3</strong> תוספות ו-<strong style={{ color: "var(--primary-gold)", fontSize: "1.25rem" }}>7</strong> סלטים טריים. שלחו אלינו ישירות לוואטסאפ לתיאום מהיר.
+              בחרו <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> עיקריות, <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> תוספות ו-<strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>7</strong> סלטים טריים. שלחו אלינו ישירות לוואטסאפ לתיאום מהיר.
             </p>
           </div>
           
@@ -232,7 +219,7 @@ export default function BarMitzvahGeneralPage() {
       {/* Detailed SEO Copywriting & Articles (Collapsible) */}
       <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-md)" }}>
+          <div className="section-head">
             <h2>מדריכים ותוכן מקצועי לתכנון בר מצווה</h2>
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>לחצו על הכותרות מטה לקריאת מידע מורחב על תכנון קולינרי, כשרות מהודרת וטיפים שיחסכו לכם אלפי שקלים באירוע.</p>
           </div>
@@ -310,13 +297,13 @@ export default function BarMitzvahGeneralPage() {
       {/* Accordion FAQ Section */}
       <section className="section" style={{ backgroundColor: "#ffffff", borderTop: "1px solid var(--border-color)" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <h2>שאלות ותשובות נפוצות – קייטרינג לבר מצווה</h2>
           </div>
 
           <div style={{ maxWidth: "800px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "15px" }}>
             <div className="card">
-              <h4 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", fontWeight: "600", marginBottom: "6px" }}>
+              <h4 style={{ color: "var(--secondary-green)", fontFamily: "var(--font-assistant)", fontWeight: "600", marginBottom: "6px" }}>
                 מה המינימום להזמנת קייטרינג לבר מצווה?
               </h4>
               <p style={{ fontSize: "0.95rem", margin: 0 }}>
@@ -325,7 +312,7 @@ export default function BarMitzvahGeneralPage() {
             </div>
 
             <div className="card">
-              <h4 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", fontWeight: "600", marginBottom: "6px" }}>
+              <h4 style={{ color: "var(--secondary-green)", fontFamily: "var(--font-assistant)", fontWeight: "600", marginBottom: "6px" }}>
                 האם האוכל מגיע חם לאתר האירוע?
               </h4>
               <p style={{ fontSize: "0.95rem", margin: 0 }}>
@@ -334,7 +321,7 @@ export default function BarMitzvahGeneralPage() {
             </div>
 
             <div className="card">
-              <h4 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", fontWeight: "600", marginBottom: "6px" }}>
+              <h4 style={{ color: "var(--secondary-green)", fontFamily: "var(--font-assistant)", fontWeight: "600", marginBottom: "6px" }}>
                 איזו כשרות יש לקייטרינג לבר מצווה?
               </h4>
               <p style={{ fontSize: "0.95rem", margin: 0 }}>
@@ -343,7 +330,7 @@ export default function BarMitzvahGeneralPage() {
             </div>
 
             <div className="card">
-              <h4 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", fontWeight: "600", marginBottom: "6px" }}>
+              <h4 style={{ color: "var(--secondary-green)", fontFamily: "var(--font-assistant)", fontWeight: "600", marginBottom: "6px" }}>
                 האם אפשר להתאים את המנות לילדים או לרגישויות שונות?
               </h4>
               <p style={{ fontSize: "0.95rem", margin: 0 }}>
@@ -352,7 +339,7 @@ export default function BarMitzvahGeneralPage() {
             </div>
 
             <div className="card">
-              <h4 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", fontWeight: "600", marginBottom: "6px" }}>
+              <h4 style={{ color: "var(--secondary-green)", fontFamily: "var(--font-assistant)", fontWeight: "600", marginBottom: "6px" }}>
                 כיצד מנהלים את האוכל בשבת חתן בר מצווה?
               </h4>
               <p style={{ fontSize: "0.95rem", margin: 0 }}>
@@ -366,7 +353,7 @@ export default function BarMitzvahGeneralPage() {
       {/* Dynamic SEO Cities Directory Section */}
       <section className="section" style={{ backgroundColor: "#ffffff" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <h2>שירותי קייטרינג לבר מצווה לפי ערים וישובים</h2>
             <p>משלוחי אוכל חם לאירועי בר מצווה ובת מצווה בכל אזור המרכז, השרון, השפלה והדרום</p>
           </div>
@@ -383,7 +370,7 @@ export default function BarMitzvahGeneralPage() {
                 }}>
                   <h3 style={{
                     color: "var(--secondary-green)",
-                    fontFamily: "sans-serif",
+                    fontFamily: "var(--font-assistant)",
                     fontWeight: "bold",
                     marginBottom: "10px",
                     borderBottom: "2px solid var(--primary-gold)",

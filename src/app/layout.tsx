@@ -197,13 +197,13 @@ export default function RootLayout({
           <div className="container">
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "var(--spacing-lg)", marginBottom: "var(--spacing-lg)" }}>
               <div>
-                <h3 style={{ color: "var(--primary-gold)", marginBottom: "var(--spacing-sm)", fontFamily: "sans-serif", fontWeight: "600" }}>קייטרינג טעם מהודר</h3>
+                <h3 style={{ color: "var(--primary-gold)", marginBottom: "var(--spacing-sm)", fontFamily: "var(--font-assistant)", fontWeight: "600" }}>קייטרינג טעם מהודר</h3>
                 <p style={{ color: "#aaa", fontSize: "0.95rem" }}>
                   קייטרינג בשרי גלאט כשר למהדרין בהשגחת בד"צ יורה דעה של הרב שלמה מחפוד. מתמחים במגשי אוכל מוכן בשירות עצמי לשבת חתן, בריתות, אזכרות ואירועים קטנים. שפע וטעם ביתי חם, ב-58 ₪ למנה.
                 </p>
               </div>
               <div>
-                <h3 style={{ color: "var(--primary-gold)", marginBottom: "var(--spacing-sm)", fontFamily: "sans-serif", fontWeight: "600" }}>סוגי אירועים</h3>
+                <h3 style={{ color: "var(--primary-gold)", marginBottom: "var(--spacing-sm)", fontFamily: "var(--font-assistant)", fontWeight: "600" }}>סוגי אירועים</h3>
                 <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "6px" }}>
                   <li><a href="/shabbat-chatan" style={{ color: "#aaa" }}>קייטרינג לשבת חתן</a></li>
                   <li><a href="/brit" style={{ color: "#aaa" }}>קייטרינג לברית מילה</a></li>
@@ -214,7 +214,7 @@ export default function RootLayout({
                 </ul>
               </div>
               <div>
-                <h3 style={{ color: "var(--primary-gold)", marginBottom: "var(--spacing-sm)", fontFamily: "sans-serif", fontWeight: "600" }}>פרטי קשר</h3>
+                <h3 style={{ color: "var(--primary-gold)", marginBottom: "var(--spacing-sm)", fontFamily: "var(--font-assistant)", fontWeight: "600" }}>פרטי קשר</h3>
                 <p style={{ color: "#aaa", fontSize: "0.95rem", marginBottom: "8px", display: "flex", alignItems: "center", gap: "8px" }}>
                   <PhoneIcon size={16} style={{ color: "var(--primary-gold)" }} />
                   <span>טלפון להזמנות: <strong><a href="tel:052-609-0930" style={{ color: "#fff" }}>052-609-0930</a></strong></span>

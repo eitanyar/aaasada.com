@@ -67,7 +67,7 @@ export default function AzkarotMenuTiers() {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
-                <span style={{ fontWeight: 700, color: "var(--secondary-green)", fontFamily: "sans-serif" }}>
+                <span style={{ fontWeight: 700, color: "var(--secondary-green)", fontFamily: "var(--font-assistant)" }}>
                   {t.label}
                 </span>
                 {t.isPromo && (

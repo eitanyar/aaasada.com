@@ -56,25 +56,11 @@ export default function GoogleReviewsGallery({
     <section
       id={id}
       dir="rtl"
-      style={{
-        backgroundColor: "#f8f9fa",
-        borderTop: "1px solid #e2e8f0",
-        borderBottom: "1px solid #e2e8f0",
-        padding: "40px 0",
-      }}
+      className="section reviews-section"
     >
       <div className="container">
-        <div style={{ textAlign: "center", marginBottom: "28px" }}>
-          <h2
-            style={{
-              fontSize: "clamp(1.3rem, 3vw, 1.7rem)",
-              color: "var(--secondary-green)",
-              fontFamily: "var(--font-frank-ruhl)",
-              marginBottom: "6px",
-            }}
-          >
-            {title}
-          </h2>
+        <div className="section-head">
+          <h2>{title}</h2>
           {showRating && (
             <GoogleRating />
           )}

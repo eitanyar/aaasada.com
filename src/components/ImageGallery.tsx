@@ -99,30 +99,16 @@ export default function ImageGallery() {
   ];
 
   return (
-    <div style={{ marginTop: "40px" }}>
+    <div className="gallery">
       {/* Category Tabs */}
-      <div style={{ 
-        display: "flex", 
-        justifyContent: "center", 
-        gap: "10px", 
-        marginBottom: "30px",
-        flexWrap: "wrap"
-      }}>
+      <div className="gallery-tabs">
         {tabs.map(tab => (
           <button
             key={tab.id}
+            type="button"
+            className="gallery-tab"
+            aria-pressed={activeTab === tab.id}
             onClick={() => setActiveTab(tab.id)}
-            style={{
-              padding: "10px 24px",
-              borderRadius: "50px",
-              border: "1.5px solid var(--primary-gold)",
-              backgroundColor: activeTab === tab.id ? "var(--secondary-green)" : "#ffffff",
-              color: activeTab === tab.id ? "#ffffff" : "var(--secondary-green)",
-              fontWeight: "600",
-              cursor: "pointer",
-              transition: "all var(--transition-fast)",
-              fontFamily: "inherit"
-            }}
           >
             {tab.label}
           </button>
@@ -131,54 +117,11 @@ export default function ImageGallery() {
 
       {/* Images Grid / Mobile Carousel */}
       <div className="gallery-grid">
-        {filteredImages.map((img, idx) => (
-          <div 
-            key={`${img.category}-${idx}`} 
-            className="card gallery-item" 
-            style={{
-              padding: 0,
-              overflow: "hidden",
-              border: "1px solid var(--border-color)",
-              borderRadius: "var(--border-radius-md)",
-              backgroundColor: "#ffffff",
-              display: "flex",
-              flexDirection: "column"
-            }}
-          >
-            <div style={{ 
-              position: "relative", 
-              width: "100%", 
-              height: "200px", 
-              overflow: "hidden",
-              backgroundColor: "#f1f5f9"
-            }}>
-              {/* Using standard img tags since Next.js image requires configuring domains for static export */}
-              <img
-                src={img.src}
-                alt={img.alt}
-                loading="lazy"
-                decoding="async"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  transition: "transform var(--transition-normal)"
-                }}
-                onMouseEnter={(e) => e.currentTarget.style.transform = "scale(1.05)"}
-                onMouseLeave={(e) => e.currentTarget.style.transform = "scale(1)"}
-              />
-            </div>
-            <div style={{ padding: "15px", textAlign: "center" }}>
-              <h3 style={{ 
-                margin: 0, 
-                fontSize: "1.1rem", 
-                color: "var(--secondary-green)",
-                fontFamily: "var(--font-frank-ruhl)",
-                fontWeight: "bold"
-              }}>
-                {img.title}
-              </h3>
-            </div>
+        {filteredImages.map((img) => (
+          <div key={img.src} className="gallery-item">
+            {/* Using standard img tags since Next.js image requires configuring domains for static export */}
+            <img src={img.src} alt={img.alt} width={800} height={500} loading="lazy" decoding="async" />
+            <h3>{img.title}</h3>
           </div>
         ))}
       </div>

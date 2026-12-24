@@ -5,7 +5,7 @@ import LocalDeliveryCard from "../../components/LocalDeliveryCard";
 import { CITY_DATA, CATERING_REGIONS } from "../../data/catering-content";
 import { CheckIcon, PhoneIcon } from "../../components/icons";
 import AzkarotReviews from "../../components/AzkarotReviews";
-import HeroCallButton from "../../components/HeroCallButton";
+import HeroActions from "../../components/HeroActions";
 import { BUSINESS_NODE } from "../../data/business-schema";
 import CtaBand from "../../components/CtaBand";
 
@@ -112,14 +112,7 @@ export default function AzkarotGeneralPage() {
       {/* Hero Section */}
       <section className="hero-section azkarot-hero">
         <div className="container">
-          <div className="badge-kosher" style={{
-            backgroundColor: "rgba(255, 255, 255, 0.08)",
-            color: "var(--primary-gold)",
-            border: "1.5px solid var(--primary-gold)",
-            marginBottom: "var(--spacing-md)",
-            fontSize: "1.1rem",
-            padding: "8px 20px"
-          }}>
+          <div className="badge-kosher hero-badge">
             קייטרינג לאזכרות וסעודות אבלים • כשר למהדרין בהשגחת בד"ץ הרב שלמה מחפוד
           </div>
           
@@ -129,44 +122,27 @@ export default function AzkarotGeneralPage() {
             <span style={{ color: "var(--primary-gold)" }}>אוכל בשרי חם, מכובד ומנחם ללא טרחה</span>
           </h1>
           
-          <p style={{
-            color: "#cbd5e1",
-            fontSize: "1.25rem",
-            maxWidth: "800px",
-            margin: "0 auto var(--spacing-lg) auto",
-            lineHeight: "1.7"
-          }}>
+          <p className="hero-lead">
             בשעות קשות אלו אנחנו מורידים מכם את דאגות המטבח והאירוח. אנחנו מכינים ושולחים מגשים חמים של אוכל ביתי בשרי כשר למהדרין להגשה עצמית פשוטה ומכובדת, במחיר קבוע למנה ובלי עמלות תיווך.
           </p>
 
-          <p style={{
-            color: "rgba(255,255,255,0.6)",
-            fontSize: "0.95rem",
-            marginTop: "0",
-            marginBottom: "var(--spacing-md)"
-          }}>
+          <p className="hero-note">
             הזמנות החל מ-30 מנות בלבד
           </p>
 
-          <div style={{ display: "flex", justifyContent: "center", gap: "10px", flexWrap: "wrap", marginTop: "20px" }}>
-            <a href="#menu-section" className="btn btn-primary">
-              <span>להרכבת תפריט לאזכרה</span>
-            </a>
-            <HeroCallButton />
-          </div>
+          <HeroActions href="#menu-section" label="להרכבת תפריט לאזכרה" rating={false} />
+        </div>
+      </section>
+
+      {/* Order facts */}
+      <section className="section facts-section">
+        <div className="container">
+          <LocalDeliveryCard />
         </div>
       </section>
 
       {/* Azkarot Text Reviews - replaces video (inappropriate for mourning context) */}
       <AzkarotReviews />
-
-      {/* Key Details Section */}
-      <section className="section" style={{ backgroundColor: "#ffffff" }}>
-        <div className="container">
-                      <LocalDeliveryCard />
-          
-        </div>
-      </section>
 
       {/* Menu Builder Section */}
       <section className="section" id="menu-section" style={{
@@ -175,7 +151,7 @@ export default function AzkarotGeneralPage() {
         borderBottom: "1px solid var(--border-color)"
       }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <span className="badge-kosher" style={{ marginBottom: "10px" }}>תפריט אזכרה ₪58 למנה</span>
             <h2>הרכיבו את התפריט לאזכרה / סעודת מצווה</h2>
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>
@@ -192,7 +168,7 @@ export default function AzkarotGeneralPage() {
       {/* Comparison Section & Detailed Copy (BTF) */}
       <section className="section" style={{ backgroundColor: "#ffffff", borderBottom: "1px solid var(--border-color)" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <h2>התאמה מלאה לאירוע אזכרה, שבעה וסעודות אבלים</h2>
             <p style={{ maxWidth: "700px", margin: "0 auto" }}>
               רוצים לכבד את הנפטר עם שולחן ערוך, עשיר ומכובד באמת? בעוד שהצעות זולות בבסיסן בשוק (39-45 ₪) מסתפקות לרוב במנת עוף פשוטה ומעט סלטים, ב"טעם מהודר" אנחנו מציעים סטנדרט גבוה ומפרט נדיב במיוחד במחיר קבוע ושקוף של 58 ₪ בלבד למנה:
@@ -289,7 +265,7 @@ export default function AzkarotGeneralPage() {
                 borderRadius: "var(--border-radius-lg)",
                 padding: "var(--spacing-lg)"
               }}>
-                <h3 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", margin: "0 0 15px 0" }}>השירות שלנו לסעודות אבלים:</h3>
+                <h3 style={{ color: "var(--secondary-green)", fontFamily: "var(--font-assistant)", margin: "0 0 15px 0" }}>השירות שלנו לסעודות אבלים:</h3>
                 <ul style={{ display: "flex", flexDirection: "column", gap: "10px", listStyle: "none", padding: 0 }}>
                   <li style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}><CheckIcon size={16} style={{ color: "var(--primary-gold)", marginTop: "4px" }} /> <span><strong>מענה טלפוני מהיר ורגיש:</strong> אנחנו מבינים את הדחיפות ומסייעים בבחירה מהירה.</span></li>
                   <li style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}><CheckIcon size={16} style={{ color: "var(--primary-gold)", marginTop: "4px" }} /> <span><strong>משלוח חם ישירות אליכם:</strong> האוכל מועבר במארזים מבודדי חום מיוחדים ומגיע חם מאוד.</span></li>
@@ -339,7 +315,7 @@ export default function AzkarotGeneralPage() {
       {/* FAQ Accordion Section (BTF) */}
       <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderBottom: "1px solid var(--border-color)" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <h2>שאלות ותשובות נפוצות - קייטרינג לאזכרה</h2>
             <p>שאלות נפוצות בנושא כשרות, כמויות והזמנה מהירה בזמני שבעה</p>
           </div>
@@ -386,7 +362,7 @@ export default function AzkarotGeneralPage() {
       {/* Dynamic SEO Cities Directory Section */}
       <section className="section" style={{ backgroundColor: "#ffffff" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <h2>קייטרינג לאזכרות ושבעה לפי ישובים וערים</h2>
             <p>משלוחי אוכל חם ומנחם לסעודות אבלים ואזכרות בכל רחבי המרכז, השרון, השפלה והדרום</p>
           </div>
@@ -403,7 +379,7 @@ export default function AzkarotGeneralPage() {
                 }}>
                   <h3 style={{
                     color: "var(--secondary-green)",
-                    fontFamily: "sans-serif",
+                    fontFamily: "var(--font-assistant)",
                     fontWeight: "bold",
                     marginBottom: "10px",
                     borderBottom: "2px solid var(--primary-gold)",

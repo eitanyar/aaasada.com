@@ -6,7 +6,7 @@ import { PhoneIcon } from "../../../../components/icons";
 import LocalDeliveryCard from "../../../../components/LocalDeliveryCard";
 import styles from "../../../../components/DeliveryDetails.module.css";
 import VideoTestimonial from "../../../../components/VideoTestimonial";
-import HeroCallButton from "../../../../components/HeroCallButton";
+import HeroActions from "../../../../components/HeroActions";
 import { BUSINESS_NODE } from "../../../../data/business-schema";
 import CtaBand from "../../../../components/CtaBand";
 
@@ -70,17 +70,9 @@ export default async function BritCityPage({ params }: { params: Promise<{ slug:
 
       {/* Hero Section */}
       <section className="hero-section brit-hero">
-        <div className="container" style={{ textAlign: "center" }}>
+        <div className="container">
           {/* SEO Breadcrumbs */}
-          <div style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            fontSize: "0.9rem",
-            color: "rgba(255, 255, 255, 0.6)",
-            marginBottom: "15px",
-            fontFamily: "sans-serif"
-          }}>
+          <div className="hero-crumbs">
             <a href="/" style={{ color: "rgba(255, 255, 255, 0.8)", textDecoration: "underline" }}>ראשי</a>
             <span style={{ margin: "0 6px" }}>&gt;</span>
             <a href="/brit" style={{ color: "rgba(255, 255, 255, 0.8)", textDecoration: "underline" }}>קייטרינג לברית מילה</a>
@@ -88,44 +80,33 @@ export default async function BritCityPage({ params }: { params: Promise<{ slug:
             <span style={{ color: "var(--primary-gold)" }}>ברית מילה ב{city.name}</span>
           </div>
 
-          <div className="badge-kosher" style={{
-            backgroundColor: "rgba(255, 255, 255, 0.08)",
-            color: "var(--primary-gold)",
-            border: "1px solid var(--primary-gold)",
-            marginBottom: "15px"
-          }}>
+          <div className="badge-kosher hero-badge">
             קייטרינג לברית מילה ובריתה • כשר למהדרין בד"ץ הרב מחפוד
           </div>
           <h1 style={{ color: "#ffffff", fontSize: "clamp(1.8rem, 4.5vw, 2.8rem)", fontFamily: "var(--font-frank-ruhl)" }}>
             קייטרינג לברית מילה ב{city.name}
           </h1>
-          <p style={{ color: "#cbd5e1", fontSize: "1.15rem", maxWidth: "800px", margin: "10px auto 0 auto" }}>
+          <p className="hero-lead">
             אוכל מוכן בשרי חם, עשיר וכשר למהדרין ב-₪58 למנה בלבד להזמנה ב{city.name}. הפקה עצמית קלה ונוחה שמכבדת את האורחים וחוסכת לכם אלפי שקלים.
           </p>
-          <div style={{ display: "flex", justifyContent: "center", gap: "10px", flexWrap: "wrap", marginTop: "15px" }}>
-            <a href="#menu-section" className="btn btn-primary">
-              <span>להרכבת תפריט לברית</span>
-            </a>
-            <HeroCallButton />
-          </div>
+          <HeroActions href="#menu-section" label="להרכבת תפריט לברית" />
+        </div>
+      </section>
+
+      {/* Order facts */}
+      <section className="section facts-section">
+        <div className="container">
+          <LocalDeliveryCard cityName={city.name} />
         </div>
       </section>
 
       {/* Video Testimonial Section */}
       <VideoTestimonial videoId="gYsjvm6XgSQ" />
 
-      {/* Key Details Section */}
-      <section className="section" style={{ backgroundColor: "#ffffff" }}>
-        <div className="container">
-                      <LocalDeliveryCard cityName={city.name} />
-          
-        </div>
-      </section>
-
       {/* Waiter vs DIY details */}
       <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)", borderBottom: "1px solid var(--border-color)" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <h2>שירותי הפקה והגשה לברית ב{city.name}</h2>
             <p>התאימו את אופי השירות לתקציב ולסגנון האירוע שלכם</p>
           </div>
@@ -163,7 +144,7 @@ export default async function BritCityPage({ params }: { params: Promise<{ slug:
         borderBottom: "1px solid var(--border-color)"
       }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <span className="badge-kosher" style={{ marginBottom: "10px" }}>תפריט בריתות ₪58 למנה</span>
             <h2>הרכיבו את התפריט שלכם לברית מילה ב{city.name}</h2>
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>
@@ -210,7 +191,7 @@ export default async function BritCityPage({ params }: { params: Promise<{ slug:
               gap: "15px",
               justifyContent: "center"
             }}>
-              <h3 style={{ fontFamily: "sans-serif", fontWeight: "700", color: "var(--secondary-green)", margin: 0 }}>
+              <h3 style={{ fontFamily: "var(--font-assistant)", fontWeight: "700", color: "var(--secondary-green)", margin: 0 }}>
                 פרטי אספקה לבריתות ב{city.name}
               </h3>
               <ul className={styles.details}>

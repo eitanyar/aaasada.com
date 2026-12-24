@@ -195,3 +195,62 @@ export const PlayIcon: React.FC<IconProps> = ({ size = 20, ...props }) => (
     <polygon points="5 3 19 12 5 21 5 3" />
   </svg>
 );
+
+export const TruckIcon: React.FC<IconProps> = ({ size = 20, ...props }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    <path d="M14 17V6H2v11h2m5 0h5m0-7h4l4 4v3h-2" />
+    <circle cx="6.5" cy="17.5" r="2.5" />
+    <circle cx="17.5" cy="17.5" r="2.5" />
+  </svg>
+);
+
+export const GuestsIcon: React.FC<IconProps> = ({ size = 20, ...props }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    <circle cx="9" cy="8" r="4" />
+    <path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1" />
+    <path d="M16 4.2a4 4 0 0 1 0 7.6M19 14.6a6 6 0 0 1 3 5.4v1" />
+  </svg>
+);
+
+export const AccessibilityIcon: React.FC<IconProps> = ({ size = 24, ...props }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    {...props}
+  >
+    <circle cx="12" cy="4.5" r="1.8" />
+    <path d="M4.5 8.5 10 10v4l-2.2 6.5M19.5 8.5 14 10v4l2.2 6.5M10 10h4M10 14h4" />
+  </svg>
+);

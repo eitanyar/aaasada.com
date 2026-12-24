@@ -22,17 +22,7 @@ export default function RoshHashanahPage() {
       {/* Hero — local Rosh Hashanah image with an overlay for copy contrast */}
       <section className="hero-section rosh-hashanah-hero">
         <div className="container">
-          <div className="badge-kosher" style={{
-            backgroundColor: "rgba(255, 255, 255, 0.1)",
-            color: "var(--primary-gold)",
-            border: "1.5px solid var(--primary-gold)",
-            marginBottom: "var(--spacing-md)",
-            fontSize: "1.1rem",
-            padding: "8px 20px",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "8px"
-          }}>
+          <div className="badge-kosher hero-badge">
             <StarIcon size={16} style={{ color: "var(--primary-gold)" }} />
             <span>כשר למהדרין - בד&quot;ץ יורה דעה בהשגחת הרב שלמה מחפוד שליט&quot;א</span>
           </div>
@@ -43,13 +33,7 @@ export default function RoshHashanahPage() {
             <span style={{ color: "var(--primary-gold)" }}>שנה טובה ומתוקה מקייטרינג טעם מהודר</span>
           </h1>
 
-          <p style={{
-            color: "#e2e8f0",
-            fontSize: "1.25rem",
-            maxWidth: "800px",
-            margin: "0 auto var(--spacing-lg) auto",
-            lineHeight: "1.7"
-          }}>
+          <p className="hero-lead">
             חגיגה של טעם, ריח וצבע לשולחן החג — מגשי אוכל מוכן חמים ונדיבים, מבושלים באהבה ומגיעים ישירות אליכם.
             <br />
             <strong>ההזמנות לראש השנה תשפ&quot;ז נסגרו. התפריט לחג הבא יתעדכן כאן לקראת החג.</strong>
@@ -57,7 +41,7 @@ export default function RoshHashanahPage() {
             <span style={{ fontSize: "1.1rem" }}>110 ₪ למנה</span>
           </p>
 
-          <div style={{ display: "flex", justifyContent: "center", gap: "10px", flexWrap: "wrap", marginTop: "15px" }}>
+          <div className="hero-actions">
             <a href="#menu-builder-app" className="btn btn-primary">
               <span>להרכבת תפריט לראש השנה</span>
             </a>

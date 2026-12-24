@@ -4,7 +4,8 @@ import ProfessionalSupervision from "../../components/ProfessionalSupervision";
 import { CITY_DATA, CATERING_REGIONS } from "../../data/catering-content";
 import { PhoneIcon, StarIcon, CheckIcon } from "../../components/icons";
 import VideoTestimonial from "../../components/VideoTestimonial";
-import HeroCallButton from "../../components/HeroCallButton";
+import LocalDeliveryCard from "../../components/LocalDeliveryCard";
+import HeroActions from "../../components/HeroActions";
 import { BUSINESS_NODE } from "../../data/business-schema";
 import OrderSteps from "../../components/OrderSteps";
 import PriceQuestions from "../../components/PriceQuestions";
@@ -97,17 +98,7 @@ export default function BritGeneralPage() {
       {/* Hero Section */}
       <section className="hero-section brit-hero">
         <div className="container">
-          <div className="badge-kosher" style={{
-            backgroundColor: "rgba(255, 255, 255, 0.1)",
-            color: "var(--primary-gold)",
-            border: "1.5px solid var(--primary-gold)",
-            marginBottom: "var(--spacing-md)",
-            fontSize: "1.1rem",
-            padding: "8px 20px",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "8px"
-          }}>
+          <div className="badge-kosher hero-badge">
             <StarIcon size={16} style={{ color: "var(--primary-gold)" }} />
             <span>כשרות למהדרין - בד"ץ יורה דעה בהשגחת הרב שלמה מחפוד שליט"א</span>
           </div>
@@ -118,22 +109,18 @@ export default function BritGeneralPage() {
             <span style={{ color: "var(--primary-gold)" }}>מנה עשירה ומפנקת במיוחד ב-₪58 בלבד!</span>
           </h1>
           
-          <p style={{
-            color: "#e2e8f0",
-            fontSize: "1.25rem",
-            maxWidth: "800px",
-            margin: "0 auto var(--spacing-lg) auto",
-            lineHeight: "1.7"
-          }}>
+          <p className="hero-lead">
             חוגגים ברית מילה בצהריים בבית או באולם בית הכנסת? אנחנו מספקים מגשי אוכל בשרי מבושל חם להפקה עצמית קלה וחסכונית שחוסכת לכם אלפי שקלים.
           </p>
 
-          <div style={{ display: "flex", justifyContent: "center", gap: "10px", flexWrap: "wrap", marginTop: "15px" }}>
-            <a href="#menu-section" className="btn btn-primary">
-              <span>להרכבת תפריט לברית</span>
-            </a>
-            <HeroCallButton />
-          </div>
+          <HeroActions href="#menu-section" label="להרכבת תפריט לברית" />
+        </div>
+      </section>
+
+      {/* Order facts */}
+      <section className="section facts-section">
+        <div className="container">
+          <LocalDeliveryCard />
         </div>
       </section>
 
@@ -178,7 +165,7 @@ export default function BritGeneralPage() {
                 borderRadius: "var(--border-radius-lg)",
                 padding: "var(--spacing-lg)"
               }}>
-                <h3 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", margin: "0 0 15px 0" }}>הפתרון לברית מילה:</h3>
+                <h3 style={{ color: "var(--secondary-green)", fontFamily: "var(--font-assistant)", margin: "0 0 15px 0" }}>הפתרון לברית מילה:</h3>
                 <ul style={{ display: "flex", flexDirection: "column", gap: "10px", listStyle: "none", padding: 0 }}>
                   <li style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}><CheckIcon size={16} style={{ color: "var(--primary-gold)", marginTop: "4px" }} /> <span><strong>מבחר בשרים ב-₪58 — כולל בקר:</strong> צלי בקר, רוסטביף וקבב כלולים במחיר הבסיסי. מתחרים בזול מגישים בד"כ עוף בלבד.</span></li>
                   <li style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}><CheckIcon size={16} style={{ color: "var(--primary-gold)", marginTop: "4px" }} /> <span><strong>7 סלטים + 3 תוספות חמות:</strong> מתחרים בזול מסתפקים בד"כ 4 סלטים ו-2 תוספות בלבד — אצלנו שניים יותר מכל, במחיר קבוע ושקוף.</span></li>
@@ -201,11 +188,11 @@ export default function BritGeneralPage() {
         borderBottom: "1px solid var(--border-color)"
       }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <span className="badge-kosher" style={{ marginBottom: "10px" }}>תפריט ₪58 למנה</span>
             <h2>הרכיבו את התפריט לברית מילה שלכם</h2>
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>
-              בחרו <strong style={{ color: "var(--primary-gold)", fontSize: "1.25rem" }}>3</strong> עיקריות, <strong style={{ color: "var(--primary-gold)", fontSize: "1.25rem" }}>3</strong> תוספות ו-<strong style={{ color: "var(--primary-gold)", fontSize: "1.25rem" }}>7</strong> סלטים. שלחו אלינו בוואטסאפ לתיאום מהיר.
+              בחרו <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> עיקריות, <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> תוספות ו-<strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>7</strong> סלטים. שלחו אלינו בוואטסאפ לתיאום מהיר.
             </p>
           </div>
           
@@ -305,7 +292,7 @@ export default function BritGeneralPage() {
       {/* FAQ Accordion Section (BTF) */}
       <section className="section" style={{ backgroundColor: "#ffffff", borderBottom: "1px solid var(--border-color)" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <h2>שאלות ותשובות נפוצות - קייטרינג לברית</h2>
             <p>שאלות נפוצות בנושא תפריטים, הזמנות וכשרות לברית מילה</p>
           </div>
@@ -345,7 +332,7 @@ export default function BritGeneralPage() {
       {/* Dynamic SEO Cities Directory Section */}
       <section className="section" style={{ backgroundColor: "#ffffff" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <h2>שירותי קייטרינג לברית לפי ערים וישובים</h2>
             <p>משלוחי אוכל חם לאירועי ברית מילה בכל אזור המרכז, השרון, השפלה והדרום</p>
           </div>
@@ -362,7 +349,7 @@ export default function BritGeneralPage() {
                 }}>
                   <h3 style={{
                     color: "var(--secondary-green)",
-                    fontFamily: "sans-serif",
+                    fontFamily: "var(--font-assistant)",
                     fontWeight: "bold",
                     marginBottom: "10px",
                     borderBottom: "2px solid var(--primary-gold)",

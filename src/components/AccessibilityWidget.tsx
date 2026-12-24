@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { AccessibilityIcon } from "./icons";
 
 export default function AccessibilityWidget() {
   const [isOpen, setIsOpen] = useState(false);
@@ -33,33 +34,23 @@ export default function AccessibilityWidget() {
   };
 
   return (
-    <div style={{ position: "fixed", bottom: "85px", right: "20px", zIndex: 9999, direction: "rtl" }}>
+    <div className="a11y-widget">
       {/* Floating Accessibility Circle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        style={{
-          background: "none",
-          border: "none",
-          cursor: "pointer",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: "2.2rem",
-          transition: "transform 0.2s ease",
-          padding: 0
-        }}
+        className="a11y-toggle"
+        aria-expanded={isOpen}
         title="תפריט נגישות"
         aria-label="פתח תפריט נגישות"
       >
-        ♿
+        <AccessibilityIcon size={26} />
       </button>
 
       {/* Accessibility Option Popover Panel */}
       {isOpen && (
-        <div style={{
+        <div className="a11y-panel" style={{
           position: "absolute",
           bottom: "60px",
-          right: "0",
           width: "260px",
           backgroundColor: "#fff",
           color: "#333",
@@ -70,7 +61,7 @@ export default function AccessibilityWidget() {
           display: "flex",
           flexDirection: "column",
           gap: "10px",
-          fontFamily: "sans-serif"
+          fontFamily: "var(--font-assistant)"
         }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #eee", paddingBottom: "8px" }}>
             <h4 style={{ margin: 0, color: "var(--secondary-green)", fontSize: "1.1rem", fontWeight: "bold" }}>נגישות האתר</h4>

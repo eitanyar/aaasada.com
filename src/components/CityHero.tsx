@@ -5,15 +5,17 @@ import { readEventParam, useEventParam } from "../lib/useEventParam";
 import { StarIcon, PhoneIcon } from "./icons";
 import AzkarotReviews from "./AzkarotReviews";
 import VideoTestimonial from "./VideoTestimonial";
-import HeroCallButton from "./HeroCallButton";
+import HeroActions from "./HeroActions";
 
 interface CityHeroProps {
   cityName: string;
   regionTitle: string;
   defaultIntro: string;
+  /** Rendered between the hero and the video. */
+  children?: React.ReactNode;
 }
 
-export default function CityHero({ cityName, regionTitle, defaultIntro }: CityHeroProps) {
+export default function CityHero({ cityName, regionTitle, defaultIntro, children }: CityHeroProps) {
   const eventParam = useEventParam();
   const [hash, setHash] = useState("");
 
@@ -198,29 +200,13 @@ export default function CityHero({ cityName, regionTitle, defaultIntro }: CityHe
   return (
     <>
       <section className="hero-section">
-        <div className="container" style={{ position: "relative", zIndex: 2 }}>
+        <div className="container">
         {/* SEO Breadcrumbs */}
-        <div style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          fontSize: "0.9rem",
-          color: "rgba(255, 255, 255, 0.6)",
-          marginBottom: "20px",
-          fontFamily: "sans-serif"
-        }}>
+        <div className="hero-crumbs">
           {getBreadcrumbs()}
         </div>
 
-        <div className="badge-kosher" style={{
-          backgroundColor: "rgba(255, 255, 255, 0.08)",
-          color: "var(--primary-gold)",
-          border: "1px solid var(--primary-gold)",
-          marginBottom: "15px",
-          display: "inline-flex",
-          alignItems: "center",
-          gap: "8px"
-        }}>
+        <div className="badge-kosher hero-badge">
           <StarIcon size={14} style={{ color: "var(--primary-gold)" }} />
           <span>{content.badge}</span>
         </div>
@@ -236,25 +222,16 @@ export default function CityHero({ cityName, regionTitle, defaultIntro }: CityHe
           {content.title}
         </h1>
         
-        <p style={{ 
-          color: "#e2e8f0", 
-          fontSize: "1.2rem", 
-          maxWidth: "800px", 
-          margin: "15px auto 0 auto",
-          lineHeight: "1.7"
-        }}>
+        <p className="hero-lead">
           {content.intro}
         </p>
 
           {/* Above-The-Fold (ATF) Jump Buttons */}
-          <div style={{ display: "flex", justifyContent: "center", gap: "15px", flexWrap: "wrap", marginTop: "25px" }}>
-            <a href="#menu-section" className="btn btn-primary" style={{ padding: "12px 30px", fontSize: "1.1rem" }}>
-              <span>להרכבת תפריט ב-₪58</span>
-            </a>
-            <HeroCallButton />
-          </div>
+          <HeroActions href="#menu-section" label="להרכבת תפריט ב-₪58" />
         </div>
       </section>
+
+      {children}
 
       {/* Conditional testimonials: written reviews for azkarot, video for all other events */}
       {service === "azkarot" ? (

@@ -8,7 +8,8 @@ import GoogleRating from "../components/GoogleRating";
 import CtaBand from "../components/CtaBand";
 import { CITY_DATA, CATERING_REGIONS } from "../data/catering-content";
 import { PhoneIcon, WhatsAppIcon, StarIcon, CheckIcon, KosherStampIcon, LocationPinIcon } from "../components/icons";
-import HeroCallButton from "../components/HeroCallButton";
+import EventPicker from "../components/EventPicker";
+import HeroActions from "../components/HeroActions";
 import { BUSINESS_NODE } from "../data/business-schema";
 import OrderSteps from "../components/OrderSteps";
 import PriceQuestions from "../components/PriceQuestions";
@@ -102,17 +103,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="hero-section">
         <div className="container">
-          <div className="badge-kosher" style={{
-            backgroundColor: "rgba(255, 255, 255, 0.1)",
-            color: "var(--primary-gold)",
-            border: "1.5px solid var(--primary-gold)",
-            marginBottom: "var(--spacing-md)",
-            fontSize: "1.1rem",
-            padding: "8px 20px",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "8px"
-          }}>
+          <div className="badge-kosher hero-badge">
             <StarIcon size={16} style={{ color: "var(--primary-gold)" }} />
             <span>כשר למהדרין מן המהדרין - בד"ץ יורה דעה בהשגחת שלמה מחפוד</span>
           </div>
@@ -122,35 +113,40 @@ export default function Home() {
             <span style={{ color: "var(--primary-gold)" }}>שהאורחים שלך יאהבו</span>
           </h1>
 
-          <p style={{ color: "#ffffff", fontSize: "1.25rem", fontWeight: 700, margin: "0 auto var(--spacing-sm) auto", textShadow: "0 2px 4px rgba(0,0,0,0.5)" }}>
+          <p className="hero-offer">
             ההצעה הטובה ביותר לשבתות חתן, אזכרות ואירועים בבית ובבית כנסת!
           </p>
           
-          <p style={{
-            color: "#e2e8f0",
-            fontSize: "1.25rem",
-            maxWidth: "800px",
-            margin: "0 auto var(--spacing-lg) auto",
-            lineHeight: "1.7"
-          }}>
+          <p className="hero-lead">
             מגשי אוכל מוכן בשרי חם לאירועים קטנים בהפקה עצמית קלה וחסכונית. מתאים לשבת חתן, לאזכרות, לבריתות ולעליות לתורה, ל-30 איש ומעלה. מנות ביתיות עשירות בטעמים ממיטב מטעמי המסורת, המגיעות חמות וארוזות ישירות אליכם.
           </p>
 
-          <div style={{ display: "flex", justifyContent: "center", gap: "10px", flexWrap: "wrap", marginTop: "15px" }}>
-            <a href="#menu-section" className="btn btn-primary">
-              <span>להרכבת תפריט ב-₪58</span>
-            </a>
-            <HeroCallButton />
-          </div>
+          <HeroActions href="#menu-section" label="להרכבת תפריט ב-₪58" />
         </div>
       </section>
 
+      <EventPicker />
 
-      {/* Key Details Section */}
-      <section className="section" style={{ backgroundColor: "#ffffff" }}>
+      {/* Order facts */}
+      <section className="section facts-section">
         <div className="container">
-                      <LocalDeliveryCard />
-          
+          <LocalDeliveryCard />
+        </div>
+      </section>
+
+      {/* Image Gallery Section */}
+      <section className="section" style={{ backgroundColor: "#ffffff", borderTop: "1px solid var(--border-color)" }}>
+        <div className="container">
+          <div className="section-head">
+            <h2>מהמטבח שלנו לאירוע שלכם - גלריית מנות</h2>
+            <p style={{ maxWidth: "600px", margin: "0 auto" }}>
+              ככה זה נראה על השולחן אצל הלקוחות שלנו: בשרים צלויים, ממולאים ביתיים, סלטים טריים ומטבלים שמגיעים מוכנים לאירוע.
+            </p>
+            <p style={{ maxWidth: "600px", margin: "8px auto 0", fontSize: "0.9rem", fontWeight: 600, color: "var(--secondary-green)" }}>
+              כל התמונות צולמו באירועים אמיתיים של לקוחות טעם מהודר
+            </p>
+          </div>
+          <ImageGallery />
         </div>
       </section>
 
@@ -166,7 +162,7 @@ export default function Home() {
         borderBottom: "1px solid var(--border-color)"
       }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <span className="badge-kosher" style={{ marginBottom: "10px" }}>התפריט הנדיב ב-₪58 למנה</span>
             <h2>הרכיבו תפריט לאירוע שלכם</h2>
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>
@@ -178,158 +174,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Image Gallery Section */}
-      <section className="section" style={{ backgroundColor: "#ffffff", borderTop: "1px solid var(--border-color)" }}>
-        <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-md)" }}>
-            <h2>מהמטבח שלנו לאירוע שלכם - גלריית מנות</h2>
-            <p style={{ maxWidth: "600px", margin: "0 auto" }}>
-              ככה זה נראה על השולחן אצל הלקוחות שלנו: בשרים צלויים, ממולאים ביתיים, סלטים טריים ומטבלים שמגיעים מוכנים לאירוע.
-            </p>
-            <p style={{ maxWidth: "600px", margin: "8px auto 0", fontSize: "0.9rem", fontWeight: 600, color: "var(--secondary-green)" }}>
-              כל התמונות צולמו באירועים אמיתיים של לקוחות טעם מהודר
-            </p>
-          </div>
-          <ImageGallery />
-        </div>
-      </section>
-
-      <CtaBand place="home-after-gallery" text="רוצים לדעת מה מתאים לאירוע שלכם? ספרו לנו כמה אורחים ומתי, ונציע תפריט." />
-
-      {/* Core Use Cases (Pillars) Section */}
-      <section className="section" id="diy-catering" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)" }}>
-        <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
-            <h2>פתרונות קייטרינג מותאמים לאירוע שלכם</h2>
-            <p style={{ maxWidth: "600px", margin: "0 auto" }}>המגשים הבשריים שלנו מתאימים בדיוק להפקה עצמית קלה ונוחה בבתי כנסת, חצרות ובתים פרטיים.</p>
-          </div>
-
-          <div className="grid grid-2">
-            <div className="card" style={{ display: "flex", gap: "15px", flexDirection: "column" }}>
-              <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold" }}>קייטרינג לשבת חתן / עלייה לתורה</h3>
-              <p style={{ fontSize: "0.95rem" }}>
-                שבת חתן בבית או בבית הכנסת דורשת אוכל בשרי חם, טעים וכשר שאפשר לחמם בקלות על פלטות שבת מבלי לפגוע באיכות. אנחנו מכינים תבשילים עשירים, צלי בקר, עופות שחומים ותוספות חמות שמתאימים בול להנחה על פלטת שבת ומגיעים ארוזים במיוחד לשמירת הטריות לאורך השבת.
-              </p>
-              <a href="#menu-section" style={{ fontWeight: "bold", textDecoration: "underline" }}>הרכיבו תפריט לשבת חתן ←</a>
-            </div>
-
-            <div className="card" style={{ display: "flex", gap: "15px", flexDirection: "column" }}>
-              <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold" }}>קייטרינג לאזכרות, שבעה וסעודת מצווה</h3>
-              <p style={{ fontSize: "0.95rem" }}>
-                אנחנו מבינים את הצורך באוכל חם, מכובד ומנחם בשעות קשות אלו, ללא צורך בהתעסקות מורכבת במטבח. אנחנו מספקים משלוחי אוכל מבושל ביתי חם (בשרים, אורז, תפוחי אדמה וסלטים) ארוזים במגשים נוחים להנחה מיידית על שולחנות האירוח, כדי שתוכלו להתפנות לאורחים.
-              </p>
-              <a href="#menu-section" style={{ fontWeight: "bold", textDecoration: "underline" }}>הרכיבו תפריט לאזכרה ←</a>
-            </div>
-
-            <div className="card" style={{ display: "flex", gap: "15px", flexDirection: "column" }}>
-              <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold" }}>אוכל מוכן לברית מילה</h3>
-              <p style={{ fontSize: "0.95rem" }}>
-                חוגגים ברית בבוקר או בצהריים בבית או באולם בית הכנסת? מגשי האוכל המוכן הבשריים שלנו להפקה עצמית מאפשרים לכם לערוך שולחן חגיגי עשיר בעלות מינימלית ובמהירות שיא. אוכל ביתי טעים ורמת כשרות בד"צ מחפוד מהודרת שתכבד כל אורח.
-              </p>
-              <a href="#menu-section" style={{ fontWeight: "bold", textDecoration: "underline" }}>הרכיבו תפריט לברית מילה ←</a>
-            </div>
-
-            <div className="card" style={{ display: "flex", gap: "15px", flexDirection: "column" }}>
-              <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold" }}>בר מצווה, חינה ואירועים קטנים בבית</h3>
-              <p style={{ fontSize: "0.95rem" }}>
-                חוגגים אירוע משפחתי קטן בחצר או בבית מעל 30 איש? אל תתחייבו למחירי מנות מופקעים באולמות. מגשי האוכל החם שלנו מאפשרים לכם להגיש ארוחה בשרית מפוארת, נדיבה וטעימה בכשרות מהודרת ובמחיר הגיוני שמשאיר לכם תקציב לדברים אחרים.
-              </p>
-              <a href="#menu-section" style={{ fontWeight: "bold", textDecoration: "underline" }}>הרכיבו תפריט לאירוע קטן ←</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Trust & Badatz Details Section (Long SEO text block) */}
-      <section className="section" style={{ backgroundColor: "#ffffff" }}>
-        <div className="container">
-          <div className="grid grid-2" style={{ alignItems: "center" }}>
-            <div>
-              <span style={{ color: "var(--secondary-green)", fontWeight: "bold", fontSize: "1.1rem", textTransform: "uppercase" }}>כשרות בד"ץ יורה דעה</span>
-              <h2 style={{ display: "block", marginTop: "5px" }}>אירוח בראש שקט עם הכשרות המהודרת ביותר</h2>
-              <p>
-                אנחנו יודעים כמה חשובה רמת הכשרות לאורחים שלכם. כל המנות בקייטרינג "טעם מהודר" מוכנות תחת השגחתה הקפדנית של בד"ץ יורה דעה, בנשיאות מרן הגאון <strong>הרב שלמה מחפוד שליט"א</strong>.
-              </p>
-              <p>
-                הבשרים והעופות כולם משחיטה מהודרת, ירקות עלים ללא תולעים, והפרשת תרומות ומעשרות כדין. רמת כשרות זו מאפשרת לכם לארח בביטחון מלא בני משפחה וחברים מכל הקהילות והזרמים.
-              </p>
-              <div style={{ display: "flex", gap: "10px", marginTop: "15px", flexWrap: "wrap" }}>
-                <span className="badge-kosher" style={{ gap: "6px" }}><CheckIcon size={14} /> בשר גלאט כשר למהדרין</span>
-                <span className="badge-kosher" style={{ gap: "6px" }}><CheckIcon size={14} /> השגחה צמודה</span>
-                <span className="badge-kosher" style={{ gap: "6px" }}><CheckIcon size={14} /> שחיטה מהודרת מחפוד</span>
-              </div>
-            </div>
-            <div style={{
-              background: "var(--bg-warm-sand)",
-              border: "1.5px solid var(--border-color)",
-              borderRadius: "var(--border-radius-lg)",
-              padding: "var(--spacing-lg)",
-              textAlign: "center",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center"
-            }}>
-              <KosherStampIcon style={{ margin: "0 auto var(--spacing-sm) auto" }} />
-              <h3 style={{ fontFamily: "sans-serif", fontWeight: "700", color: "var(--secondary-green)", marginTop: "10px" }}>תעודת כשרות בתוקף</h3>
-              <p style={{ fontSize: "0.95rem", color: "var(--text-dark)" }}>
-                כל המזון המוכן בקייטרינג מלווה בפיקוח צמוד ותעודת כשרות רשמית של בד"ץ הרב מחפוד. אפשר לקבל עותק מצולם של התעודה העדכנית בוואטסאפ בזמן התיאום.
-              </p>
-              <a href="https://wa.me/972526090930?text=שלום, אשמח לקבל צילום של תעודת הכשרות העדכנית שלכם של הרב מחפוד" target="_blank" className="btn btn-secondary" style={{ marginTop: "10px", display: "inline-flex", alignItems: "center", gap: "8px" }}>
-                <WhatsAppIcon size={18} />
-                <span>בקשת תעודה בוואטסאפ</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <PriceQuestions />
-
-      {/* DIY Advantages Section (Value Propositions) */}
-      <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)" }}>
-        <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
-            <h2>למה כולם בוחרים בקייטרינג להגשה עצמית בסגנון "עשה זאת בעצמך"?</h2>
-            <p style={{ maxWidth: "600px", margin: "0 auto" }}>חוסכים בעלויות ההפקה והמלצרים ומשקיעים במה שבאמת חשוב לאורחים - בשר איכותי בשפע נדיב.</p>
-          </div>
-
-          <div className="grid grid-3">
-            <div className="card" style={{ textAlign: "center", padding: "var(--spacing-lg)", display: "flex", flexDirection: "column", alignItems: "center" }}>
-              <div style={{ color: "var(--primary-gold)", marginBottom: "15px" }}><StarIcon size={40} /></div>
-              <h3 style={{ marginTop: "10px", fontWeight: "600" }}>שפע ונדיבות של בית</h3>
-              <p style={{ fontSize: "0.95rem" }}>
-                המנות שלנו גדולות, מכובדות ונדיבות במיוחד. המטרה שלנו היא שהאורחים שלכם ייהנו מאוכל מעולה וישבעו מכל הלב, בדיוק כמו בבית.
-              </p>
-            </div>
-            <div className="card" style={{ textAlign: "center", padding: "var(--spacing-lg)", display: "flex", flexDirection: "column", alignItems: "center" }}>
-              <div style={{ color: "var(--primary-gold)", marginBottom: "15px", fontSize: "2.5rem", fontWeight: "bold", lineHeight: "1" }}>₪</div>
-              <h3 style={{ marginTop: "10px", fontWeight: "600" }}>חיסכון כספי עצום</h3>
-              <p style={{ fontSize: "0.95rem" }}>
-                על ידי הימנעות מצוות מלצרים, סבלים ומשגיחים באתר, אנחנו חוסכים לכם עד 60% מעלות הקייטרינג הרגילה ומביאים לכם תפריט בשרי מלא ב-58 ש"ח בלבד.
-              </p>
-            </div>
-            <div className="card" style={{ textAlign: "center", padding: "var(--spacing-lg)", display: "flex", flexDirection: "column", alignItems: "center" }}>
-              <div style={{ color: "var(--primary-gold)", marginBottom: "15px" }}><LocationPinIcon size={40} /></div>
-              <h3 style={{ marginTop: "10px", fontWeight: "600" }}>משלוח חם לאתר האירוע</h3>
-              <p style={{ fontSize: "0.95rem" }}>
-                האוכל מבושל סמוך לאירוע ונארז במארזי תרמוקן שומרי חום. הוא מגיע אליכם חם, טרי ומוכן ישירות לשולחן או לפלטת השבת שלכם.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Professional Supervision (Eli Goldman block) */}
-      <section className="section" style={{ backgroundColor: "#ffffff", borderTop: "1px solid var(--border-color)" }}>
-        <div className="container">
-          <ProfessionalSupervision />
-        </div>
-      </section>
+      <CtaBand place="home-after-menu" text="רוצים לדעת מה מתאים לאירוע שלכם? ספרו לנו כמה אורחים ומתי, ונציע תפריט." />
 
       {/* Testimonials Section */}
-      <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)" }}>
+      <section className="section" style={{ backgroundColor: "#ffffff", borderTop: "1px solid var(--border-color)" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <h2>לקוחות מספרים עלינו</h2>
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>
               השילוב המנצח של אוכל טעים בשפע רב, כשרות מהודרת של הרב מחפוד ומחיר ללא תחרות.
@@ -391,78 +241,192 @@ export default function Home() {
         </div>
       </section>
 
-      <CtaBand place="home-after-reviews" text="מתכננים אירוע של 30 איש ומעלה? התקשרו או כתבו לנו, ונחזור עם הצעה." />
+      <PriceQuestions />
 
-      {/* FAQ Section */}
+      {/* Trust & Badatz Details Section (Long SEO text block) */}
       <section className="section" style={{ backgroundColor: "#ffffff" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
-            <h2>שאלות ותשובות נפוצות</h2>
+          <div className="grid grid-2" style={{ alignItems: "center" }}>
+            <div>
+              <span style={{ color: "var(--secondary-green)", fontWeight: "bold", fontSize: "1.1rem", textTransform: "uppercase" }}>כשרות בד"ץ יורה דעה</span>
+              <h2 style={{ display: "block", marginTop: "5px" }}>אירוח בראש שקט עם הכשרות המהודרת ביותר</h2>
+              <p>
+                אנחנו יודעים כמה חשובה רמת הכשרות לאורחים שלכם. כל המנות בקייטרינג "טעם מהודר" מוכנות תחת השגחתה הקפדנית של בד"ץ יורה דעה, בנשיאות מרן הגאון <strong>הרב שלמה מחפוד שליט"א</strong>.
+              </p>
+              <p>
+                הבשרים והעופות כולם משחיטה מהודרת, ירקות עלים ללא תולעים, והפרשת תרומות ומעשרות כדין. רמת כשרות זו מאפשרת לכם לארח בביטחון מלא בני משפחה וחברים מכל הקהילות והזרמים.
+              </p>
+              <div style={{ display: "flex", gap: "10px", marginTop: "15px", flexWrap: "wrap" }}>
+                <span className="badge-kosher" style={{ gap: "6px" }}><CheckIcon size={14} /> בשר גלאט כשר למהדרין</span>
+                <span className="badge-kosher" style={{ gap: "6px" }}><CheckIcon size={14} /> השגחה צמודה</span>
+                <span className="badge-kosher" style={{ gap: "6px" }}><CheckIcon size={14} /> שחיטה מהודרת מחפוד</span>
+              </div>
+            </div>
+            <div style={{
+              background: "var(--bg-warm-sand)",
+              border: "1.5px solid var(--border-color)",
+              borderRadius: "var(--border-radius-lg)",
+              padding: "var(--spacing-lg)",
+              textAlign: "center",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center"
+            }}>
+              <KosherStampIcon style={{ margin: "0 auto var(--spacing-sm) auto" }} />
+              <h3 style={{ fontFamily: "var(--font-assistant)", fontWeight: "700", color: "var(--secondary-green)", marginTop: "10px" }}>תעודת כשרות בתוקף</h3>
+              <p style={{ fontSize: "0.95rem", color: "var(--text-dark)" }}>
+                כל המזון המוכן בקייטרינג מלווה בפיקוח צמוד ותעודת כשרות רשמית של בד"ץ הרב מחפוד. אפשר לקבל עותק מצולם של התעודה העדכנית בוואטסאפ בזמן התיאום.
+              </p>
+              <a href="https://wa.me/972526090930?text=שלום, אשמח לקבל צילום של תעודת הכשרות העדכנית שלכם של הרב מחפוד" target="_blank" className="btn btn-secondary" style={{ marginTop: "10px", display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <WhatsAppIcon size={18} />
+                <span>בקשת תעודה בוואטסאפ</span>
+              </a>
+            </div>
+          </div>
+          <ProfessionalSupervision />
+        </div>
+      </section>
+
+      {/* Core Use Cases (Pillars) Section */}
+      <section className="section" id="diy-catering" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)" }}>
+        <div className="container">
+          <div className="section-head">
+            <h2>פתרונות קייטרינג מותאמים לאירוע שלכם</h2>
+            <p style={{ maxWidth: "600px", margin: "0 auto" }}>המגשים הבשריים שלנו מתאימים בדיוק להפקה עצמית קלה ונוחה בבתי כנסת, חצרות ובתים פרטיים.</p>
           </div>
 
-          <div style={{ maxWidth: "800px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "15px" }}>
-            <div className="card">
-              <h4 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", fontWeight: "600", marginBottom: "6px" }}>
-                מה היא כשרות הקייטרינג?
-              </h4>
-              <p style={{ fontSize: "0.95rem", margin: 0 }}>
-                כל האוכל המוכן בקייטרינג מוכן תחת השגחת בד"ץ יורה דעה של הרב שלמה מחפוד שליט"א. כל חומרי הגלם, העופות, הבשרים והירקות כשרים למהדרין גלאט בשרי מן המהדרין.
+          <div className="grid grid-2">
+            <div className="card" style={{ display: "flex", gap: "15px", flexDirection: "column" }}>
+              <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold" }}>קייטרינג לשבת חתן / עלייה לתורה</h3>
+              <p style={{ fontSize: "0.95rem" }}>
+                שבת חתן בבית או בבית הכנסת דורשת אוכל בשרי חם, טעים וכשר שאפשר לחמם בקלות על פלטות שבת מבלי לפגוע באיכות. אנחנו מכינים תבשילים עשירים, צלי בקר, עופות שחומים ותוספות חמות שמתאימים בול להנחה על פלטת שבת ומגיעים ארוזים במיוחד לשמירת הטריות לאורך השבת.
               </p>
-            </div>
-            
-            <div className="card">
-              <h4 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", fontWeight: "600", marginBottom: "6px" }}>
-                איך האוכל מגיע לאירוע?
-              </h4>
-              <p style={{ fontSize: "0.95rem", margin: 0 }}>
-                האוכל מבושל סמוך מאוד למועד המשלוח ונארז חם במגשי אלומיניום קשיחים ואטומים היטב. המגשים מועברים בארגזים שומרי חום (תרמוקנים) ומגיעים אליכם חמים ומוכנים להגשה על שולחנות האירוח.
-              </p>
+              <a href="/shabbat-chatan#menu-section" style={{ fontWeight: "bold", textDecoration: "underline" }}>הרכיבו תפריט לשבת חתן ←</a>
             </div>
 
-            <div className="card">
-              <h4 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", fontWeight: "600", marginBottom: "6px" }}>
-                כיצד ניתן לחמם את האוכל בשבת (שבת חתן)?
-              </h4>
-              <p style={{ fontSize: "0.95rem", margin: 0 }}>
-                המגשים שלנו מותאמים במיוחד להנחה על פלטת שבת. אפשר להניחם כשהם סגורים ישירות על הפלטה בערב שבת או בבוקר השבת (לפי כללי ההלכה המועדפים עליכם) והבשרים והתוספות יישארו חמים, רכים ועסיסיים.
+            <div className="card" style={{ display: "flex", gap: "15px", flexDirection: "column" }}>
+              <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold" }}>קייטרינג לאזכרות, שבעה וסעודת מצווה</h3>
+              <p style={{ fontSize: "0.95rem" }}>
+                אנחנו מבינים את הצורך באוכל חם, מכובד ומנחם בשעות קשות אלו, ללא צורך בהתעסקות מורכבת במטבח. אנחנו מספקים משלוחי אוכל מבושל ביתי חם (בשרים, אורז, תפוחי אדמה וסלטים) ארוזים במגשים נוחים להנחה מיידית על שולחנות האירוח, כדי שתוכלו להתפנות לאורחים.
               </p>
+              <a href="/azkarot#menu-section" style={{ fontWeight: "bold", textDecoration: "underline" }}>הרכיבו תפריט לאזכרה ←</a>
             </div>
 
-            <div className="card">
-              <h4 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", fontWeight: "600", marginBottom: "6px" }}>
-                מהו מספר המנות המינימלי להזמנה?
-              </h4>
-              <p style={{ fontSize: "0.95rem", margin: 0 }}>
-                כדי להבטיח את איכות הבישול והמשלוח החם במחירי המפעל שלנו, המינימום להזמנת מגשי אוכל מוכן בשרי הוא 30 מנות (30 אורחים).
+            <div className="card" style={{ display: "flex", gap: "15px", flexDirection: "column" }}>
+              <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold" }}>אוכל מוכן לברית מילה</h3>
+              <p style={{ fontSize: "0.95rem" }}>
+                חוגגים ברית בבוקר או בצהריים בבית או באולם בית הכנסת? מגשי האוכל המוכן הבשריים שלנו להפקה עצמית מאפשרים לכם לערוך שולחן חגיגי עשיר בעלות מינימלית ובמהירות שיא. אוכל ביתי טעים ורמת כשרות בד"צ מחפוד מהודרת שתכבד כל אורח.
               </p>
+              <a href="/brit#menu-section" style={{ fontWeight: "bold", textDecoration: "underline" }}>הרכיבו תפריט לברית מילה ←</a>
             </div>
 
-            <div className="card">
-              <h4 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", fontWeight: "600", marginBottom: "6px" }}>
-                האם אפשר להזמין ציוד נוסף לאירוע?
-              </h4>
-              <p style={{ fontSize: "0.95rem", margin: 0 }}>
-                הקייטרינג שלנו מתמקד בעיקר במתן שירות עצמי זול של אוכל מוכן חם בהפקה עצמית קלה. במידת הצורך ולאירועים מתאימים, אנחנו יכולים לספק ולתווך ציוד נלווה להשכרה כגון שולחנות, כסאות, כלי הגשה חד פעמיים מהודרים, ואוהלי אירועים. ציינו זאת בזמן הפנייה בוואטסאפ.
+            <div className="card" style={{ display: "flex", gap: "15px", flexDirection: "column" }}>
+              <h3 style={{ color: "var(--secondary-green)", fontWeight: "bold" }}>בר מצווה, חינה ואירועים קטנים בבית</h3>
+              <p style={{ fontSize: "0.95rem" }}>
+                חוגגים אירוע משפחתי קטן בחצר או בבית מעל 30 איש? אל תתחייבו למחירי מנות מופקעים באולמות. מגשי האוכל החם שלנו מאפשרים לכם להגיש ארוחה בשרית מפוארת, נדיבה וטעימה בכשרות מהודרת ובמחיר הגיוני שמשאיר לכם תקציב לדברים אחרים.
+              </p>
+              <a href="#menu-section" style={{ fontWeight: "bold", textDecoration: "underline" }}>הרכיבו תפריט לאירוע קטן ←</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* DIY Advantages Section (Value Propositions) */}
+      <section className="section" style={{ backgroundColor: "#ffffff", borderTop: "1px solid var(--border-color)" }}>
+        <div className="container">
+          <div className="section-head">
+            <h2>למה כולם בוחרים בקייטרינג להגשה עצמית בסגנון "עשה זאת בעצמך"?</h2>
+            <p style={{ maxWidth: "600px", margin: "0 auto" }}>חוסכים בעלויות ההפקה והמלצרים ומשקיעים במה שבאמת חשוב לאורחים - בשר איכותי בשפע נדיב.</p>
+          </div>
+
+          <div className="grid grid-3 benefit-cards">
+            <div className="card" style={{ textAlign: "center", padding: "var(--spacing-lg)", display: "flex", flexDirection: "column", alignItems: "center" }}>
+              <div style={{ color: "var(--primary-gold)", marginBottom: "15px" }}><StarIcon size={40} /></div>
+              <h3 style={{ marginTop: "10px", fontWeight: "600" }}>שפע ונדיבות של בית</h3>
+              <p style={{ fontSize: "0.95rem" }}>
+                המנות שלנו גדולות, מכובדות ונדיבות במיוחד. המטרה שלנו היא שהאורחים שלכם ייהנו מאוכל מעולה וישבעו מכל הלב, בדיוק כמו בבית.
+              </p>
+            </div>
+            <div className="card" style={{ textAlign: "center", padding: "var(--spacing-lg)", display: "flex", flexDirection: "column", alignItems: "center" }}>
+              <div style={{ color: "var(--primary-gold)", marginBottom: "15px", fontSize: "2.5rem", fontWeight: "bold", lineHeight: "1" }}>₪</div>
+              <h3 style={{ marginTop: "10px", fontWeight: "600" }}>חיסכון כספי עצום</h3>
+              <p style={{ fontSize: "0.95rem" }}>
+                על ידי הימנעות מצוות מלצרים, סבלים ומשגיחים באתר, אנחנו חוסכים לכם עד 60% מעלות הקייטרינג הרגילה ומביאים לכם תפריט בשרי מלא ב-58 ש"ח בלבד.
+              </p>
+            </div>
+            <div className="card" style={{ textAlign: "center", padding: "var(--spacing-lg)", display: "flex", flexDirection: "column", alignItems: "center" }}>
+              <div style={{ color: "var(--primary-gold)", marginBottom: "15px" }}><LocationPinIcon size={40} /></div>
+              <h3 style={{ marginTop: "10px", fontWeight: "600" }}>משלוח חם לאתר האירוע</h3>
+              <p style={{ fontSize: "0.95rem" }}>
+                האוכל מבושל סמוך לאירוע ונארז במארזי תרמוקן שומרי חום. הוא מגיע אליכם חם, טרי ומוכן ישירות לשולחן או לפלטת השבת שלכם.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* GEO Target links (Local SEO Footer) */}
-      <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)" }}>
+      <CtaBand place="home-before-faq" text="מתכננים אירוע של 30 איש ומעלה? התקשרו או כתבו לנו, ונחזור עם הצעה." />
+
+      {/* FAQ Section */}
+      <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-md)" }}>
-            <h3 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", fontWeight: "600" }}>אזורי שירות ומשלוחים</h3>
+          <div className="section-head">
+            <h2>שאלות ותשובות נפוצות</h2>
+          </div>
+
+          <div className="faq-accordion">
+            <details className="faq-item">
+              <summary className="faq-summary">מה היא כשרות הקייטרינג?</summary>
+              <div className="faq-content">
+                כל האוכל המוכן בקייטרינג מוכן תחת השגחת בד"ץ יורה דעה של הרב שלמה מחפוד שליט"א. כל חומרי הגלם, העופות, הבשרים והירקות כשרים למהדרין גלאט בשרי מן המהדרין.
+              </div>
+            </details>
+            
+            <details className="faq-item">
+              <summary className="faq-summary">איך האוכל מגיע לאירוע?</summary>
+              <div className="faq-content">
+                האוכל מבושל סמוך מאוד למועד המשלוח ונארז חם במגשי אלומיניום קשיחים ואטומים היטב. המגשים מועברים בארגזים שומרי חום (תרמוקנים) ומגיעים אליכם חמים ומוכנים להגשה על שולחנות האירוח.
+              </div>
+            </details>
+
+            <details className="faq-item">
+              <summary className="faq-summary">כיצד ניתן לחמם את האוכל בשבת (שבת חתן)?</summary>
+              <div className="faq-content">
+                המגשים שלנו מותאמים במיוחד להנחה על פלטת שבת. אפשר להניחם כשהם סגורים ישירות על הפלטה בערב שבת או בבוקר השבת (לפי כללי ההלכה המועדפים עליכם) והבשרים והתוספות יישארו חמים, רכים ועסיסיים.
+              </div>
+            </details>
+
+            <details className="faq-item">
+              <summary className="faq-summary">מהו מספר המנות המינימלי להזמנה?</summary>
+              <div className="faq-content">
+                כדי להבטיח את איכות הבישול והמשלוח החם במחירי המפעל שלנו, המינימום להזמנת מגשי אוכל מוכן בשרי הוא 30 מנות (30 אורחים).
+              </div>
+            </details>
+
+            <details className="faq-item">
+              <summary className="faq-summary">האם אפשר להזמין ציוד נוסף לאירוע?</summary>
+              <div className="faq-content">
+                הקייטרינג שלנו מתמקד בעיקר במתן שירות עצמי זול של אוכל מוכן חם בהפקה עצמית קלה. במידת הצורך ולאירועים מתאימים, אנחנו יכולים לספק ולתווך ציוד נלווה להשכרה כגון שולחנות, כסאות, כלי הגשה חד פעמיים מהודרים, ואוהלי אירועים. ציינו זאת בזמן הפנייה בוואטסאפ.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      {/* GEO Target links (Local SEO Footer) */}
+      <section className="section" style={{ backgroundColor: "#ffffff", borderTop: "1px solid var(--border-color)" }}>
+        <div className="container">
+          <div className="section-head">
+            <h3 style={{ color: "var(--secondary-green)", fontFamily: "var(--font-assistant)", fontWeight: "600" }}>אזורי שירות ומשלוחים</h3>
             <p style={{ fontSize: "0.95rem" }}>משלוחי קייטרינג בשרי כשר למהדרין בהשגחת הרב מחפוד בכל ערי המרכז, השרון, השפלה, הדרום והשומרון.</p>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "20px", marginTop: "20px" }}>
+          <div className="region-links" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "20px", marginTop: "20px" }}>
             {Object.entries(citiesByRegion).map(([regionKey, cities]) => {
               const regionTitle = CATERING_REGIONS[regionKey]?.title || regionKey;
               return (
                 <div key={regionKey} style={{ borderRight: "2px solid var(--primary-gold)", paddingRight: "10px" }}>
-                  <h4 style={{ fontSize: "1rem", color: "var(--secondary-green)", fontWeight: "bold", marginBottom: "8px", fontFamily: "sans-serif" }}>
+                  <h4 style={{ fontSize: "1rem", color: "var(--secondary-green)", fontWeight: "bold", marginBottom: "8px", fontFamily: "var(--font-assistant)" }}>
                     קייטרינג {regionTitle}
                   </h4>
                   <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "4px", fontSize: "0.9rem" }}>
