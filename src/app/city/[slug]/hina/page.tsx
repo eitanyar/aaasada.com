@@ -6,7 +6,7 @@ import { PhoneIcon } from "../../../../components/icons";
 import LocalDeliveryCard from "../../../../components/LocalDeliveryCard";
 import styles from "../../../../components/DeliveryDetails.module.css";
 import VideoTestimonial from "../../../../components/VideoTestimonial";
-import HeroCallButton from "../../../../components/HeroCallButton";
+import HeroActions from "../../../../components/HeroActions";
 import { BUSINESS_NODE } from "../../../../data/business-schema";
 import CtaBand from "../../../../components/CtaBand";
 
@@ -70,17 +70,9 @@ export default async function HinaCityPage({ params }: { params: Promise<{ slug:
 
       {/* Hero Section */}
       <section className="hero-section hina-hero">
-        <div className="container" style={{ textAlign: "center" }}>
+        <div className="container">
           {/* SEO Breadcrumbs */}
-          <div style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            fontSize: "0.9rem",
-            color: "rgba(255, 255, 255, 0.6)",
-            marginBottom: "15px",
-            fontFamily: "sans-serif"
-          }}>
+          <div className="hero-crumbs">
             <a href="/" style={{ color: "rgba(255, 255, 255, 0.8)", textDecoration: "underline" }}>ראשי</a>
             <span style={{ margin: "0 6px" }}>&gt;</span>
             <a href="/hina" style={{ color: "rgba(255, 255, 255, 0.8)", textDecoration: "underline" }}>קייטרינג לחינה</a>
@@ -88,44 +80,33 @@ export default async function HinaCityPage({ params }: { params: Promise<{ slug:
             <span style={{ color: "var(--primary-gold)" }}>חינה ב{city.name}</span>
           </div>
 
-          <div className="badge-kosher" style={{
-            backgroundColor: "rgba(255, 255, 255, 0.08)",
-            color: "var(--primary-gold)",
-            border: "1px solid var(--primary-gold)",
-            marginBottom: "15px"
-          }}>
+          <div className="badge-kosher hero-badge">
             קייטרינג לחינה מסורתית • כשר למהדרין בד"ץ הרב מחפוד
           </div>
           <h1 style={{ color: "#ffffff", fontSize: "clamp(1.8rem, 4.5vw, 2.8rem)", fontFamily: "var(--font-frank-ruhl)" }}>
             קייטרינג לחינה ב{city.name}
           </h1>
-          <p style={{ color: "#cbd5e1", fontSize: "1.15rem", maxWidth: "800px", margin: "10px auto 0 auto" }}>
+          <p className="hero-lead">
             אוכל מוכן בשרי עשיר, מטעמים אותנטיים ומגשים חמים ב-₪58 למנה בלבד להזמנה ב{city.name}. אירוח שמח, עשיר ושופע מכל הלב המבוסס על הגשה עצמית קלה.
           </p>
-          <div style={{ display: "flex", justifyContent: "center", gap: "10px", flexWrap: "wrap", marginTop: "15px" }}>
-            <a href="#menu-section" className="btn btn-primary">
-              <span>להרכבת תפריט לחינה</span>
-            </a>
-            <HeroCallButton />
-          </div>
+          <HeroActions href="#menu-section" label="להרכבת תפריט לחינה" />
+        </div>
+      </section>
+
+      {/* Order facts */}
+      <section className="section facts-section">
+        <div className="container">
+          <LocalDeliveryCard cityName={city.name} />
         </div>
       </section>
 
       {/* Video Testimonial Section */}
       <VideoTestimonial videoId="gYsjvm6XgSQ" />
 
-      {/* Key Details Section */}
-      <section className="section" style={{ backgroundColor: "#ffffff" }}>
-        <div className="container">
-                      <LocalDeliveryCard cityName={city.name} />
-          
-        </div>
-      </section>
-
       {/* Moroccan style and sweet trays details */}
       <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)", borderBottom: "1px solid var(--border-color)" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <h2>אירוח חינה ב{city.name} עם "טעם מהודר"</h2>
             <p>שילוב מנצח של בשרים עסיסיים, סלטים מבושלים וקינוחים מתוקים</p>
           </div>
@@ -162,7 +143,7 @@ export default async function HinaCityPage({ params }: { params: Promise<{ slug:
         borderBottom: "1px solid var(--border-color)"
       }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <span className="badge-kosher" style={{ marginBottom: "10px" }}>תפריט חינה ₪58 למנה</span>
             <h2>הרכיבו את התפריט שלכם לחינה ב{city.name}</h2>
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>
@@ -209,7 +190,7 @@ export default async function HinaCityPage({ params }: { params: Promise<{ slug:
               gap: "15px",
               justifyContent: "center"
             }}>
-              <h3 style={{ fontFamily: "sans-serif", fontWeight: "700", color: "var(--secondary-green)", margin: 0 }}>
+              <h3 style={{ fontFamily: "var(--font-assistant)", fontWeight: "700", color: "var(--secondary-green)", margin: 0 }}>
                 פרטי אספקה לחינות ב{city.name}
               </h3>
               <ul className={styles.details}>

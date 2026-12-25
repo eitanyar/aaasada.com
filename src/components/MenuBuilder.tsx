@@ -439,8 +439,8 @@ ${selectionsText}
       {/* Selection Area */}
       <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-md)" }}>
         {/* Step 1: Guest Counter */}
-        <div className="card" style={{ borderRight: "4px solid var(--primary-gold)" }}>
-          <h3 style={{ fontFamily: "sans-serif", fontWeight: "600", color: "var(--secondary-green)", marginBottom: "10px" }}>
+        <div className="card guests-card">
+          <h3 style={{ fontFamily: "var(--font-assistant)", fontWeight: "600", color: "var(--secondary-green)", marginBottom: "10px" }}>
             1. כמות האורחים שלכם
           </h3>
           <p style={{ fontSize: "0.95rem", marginBottom: "12px" }}>
@@ -449,8 +449,8 @@ ${selectionsText}
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
             <button
               type="button"
-              className="btn btn-outline"
-              style={{ width: "40px", height: "40px", padding: 0 }}
+              className="btn btn-outline qty-btn"
+              aria-label="הפחתת כמות אורחים"
               onClick={() => setGuests((g) => Math.max(minGuests, g - 5))}
             >
               -
@@ -467,20 +467,12 @@ ${selectionsText}
                 setGuests(snapped);
               }}
               aria-label={showMultipleNote ? "כמות אורחים (בכפולות של 5)" : "כמות אורחים"}
-              style={{
-                width: "80px",
-                height: "40px",
-                textAlign: "center",
-                fontSize: "1.2rem",
-                fontWeight: "bold",
-                borderRadius: "var(--border-radius-sm)",
-                border: "1px solid var(--border-color)",
-              }}
+              className="qty-input"
             />
             <button
               type="button"
-              className="btn btn-outline"
-              style={{ width: "40px", height: "40px", padding: 0 }}
+              className="btn btn-outline qty-btn"
+              aria-label="הוספת כמות אורחים"
               onClick={() => setGuests((g) => g + 5)}
             >
               +
@@ -558,7 +550,7 @@ ${selectionsText}
                     zIndex: -1
                   }}
                 />
-                <h3 style={{ margin: 0, fontFamily: "sans-serif", fontWeight: "700", color: "#ffffff", fontSize: "1.2rem", textShadow: "1px 1px 3px rgba(0,0,0,0.5)", position: "relative", zIndex: 2 }}>
+                <h3 style={{ margin: 0, fontFamily: "var(--font-assistant)", fontWeight: "700", color: "#ffffff", fontSize: "1.2rem", textShadow: "1px 1px 3px rgba(0,0,0,0.5)", position: "relative", zIndex: 2 }}>
                   {renderCategoryName(category.name)}
                 </h3>
                 {isAlaCarteCategory && (
@@ -608,8 +600,8 @@ ${selectionsText}
               )}
 
               {/* Options Grid container with padding */}
-              <div style={{ padding: "0 var(--spacing-md)" }}>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "12px" }}>
+              <div className="menu-cat-body">
+                <div className="dish-grid">
                   {category.options.map((dish) => {
                     const isChecked = currentSelection.includes(dish.id);
                     const isDisable = !isUnlimited && !isChecked && reachedLimit;
@@ -617,12 +609,7 @@ ${selectionsText}
                     return (
                       <div
                         key={dish.id}
-                        className="dish-option"
-                        style={{
-                          border: isChecked ? "1.5px solid var(--secondary-green)" : "1px solid var(--border-color)",
-                          backgroundColor: isChecked ? "var(--secondary-green-light)" : "transparent",
-                          opacity: isDisable ? 0.6 : 1,
-                        }}
+                        className={`dish-option${isChecked ? " is-checked" : ""}${isDisable ? " is-disabled" : ""}`}
                         onClick={() => !isDisable && handleToggle(category.id, dish.id)}
                       >
                         <input
@@ -707,9 +694,9 @@ ${selectionsText}
       </div>
 
       {/* Summary Sidebar */}
-      <div>
+      <div className="summary-column">
         <div className="summary-sidebar" id="order-summary">
-          <h3 style={{ fontSize: "1.4rem", marginBottom: "15px", fontFamily: "sans-serif" }}>סיכום ההזמנה שלכם</h3>
+          <h3 style={{ fontSize: "1.4rem", marginBottom: "15px", fontFamily: "var(--font-assistant)" }}>סיכום ההזמנה שלכם</h3>
           
           <div style={{ display: "flex", flexDirection: "column", gap: "12px", margin: "15px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
@@ -724,6 +711,24 @@ ${selectionsText}
               <span>אוכל מוכן (בסיס):</span>
               <strong>₪{basePrice.toLocaleString()}</strong>
             </div>
+
+            {selectedCount > 0 && (
+              <ul className="summary-picks">
+                {menuData.map((category) => {
+                  const chosen = selections[category.id] || [];
+                  if (category.id === alaCarteCategoryId || chosen.length === 0) return null;
+                  return (
+                    <li key={category.id}>
+                      <span>
+                        <strong>{category.name.split(" (")[0]}</strong>
+                        {category.limit < 99 && <span dir="ltr">{chosen.length}/{category.limit}</span>}
+                      </span>
+                      <span>{chosen.map((id) => findDish(id)?.name).filter(Boolean).join(", ")}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
 
             {extraPrice > 0 && (
               <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid rgba(255,255,255,0.1)", paddingBottom: "10px" }}>
@@ -750,49 +755,17 @@ ${selectionsText}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "1.3rem", padding: "10px 0", color: "var(--primary-gold)" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
                 <span>סה&quot;כ משוער להזמנה:</span>
-                <span style={{
-                  fontSize: "0.72rem",
-                  fontWeight: "600",
-                  color: "#f59e0b",
-                  backgroundColor: "rgba(245,158,11,0.12)",
-                  border: "1px solid rgba(245,158,11,0.35)",
-                  borderRadius: "4px",
-                  padding: "2px 7px",
-                  letterSpacing: "0.02em",
-                  display: "inline-block",
-                  width: "fit-content"
-                }}>לא כולל דמי משלוח</span>
+                <span className="summary-note">לא כולל דמי משלוח</span>
               </div>
               <strong>₪{totalPrice.toLocaleString()}</strong>
             </div>
-            <div style={{
-              display: "flex",
-              alignItems: "flex-start",
-              gap: "8px",
-              backgroundColor: "rgba(245,158,11,0.07)",
-              border: "1px solid rgba(245,158,11,0.25)",
-              borderRight: "3px solid #f59e0b",
-              borderRadius: "4px",
-              padding: "9px 12px",
-              margin: "0"
-            }}>
-              <p style={{ fontSize: "0.82rem", color: "#d4b97a", margin: 0, lineHeight: "1.55" }}>
+            <p className="summary-note">
                 <strong>עלות משלוח תיקבע בשיחת ההזמנה</strong> בהתאם לאזור ושעת ההגעה הנדרשת.
               </p>
-            </div>
           </div>
 
           {!hasSelectedMains && (
-            <div style={{
-              backgroundColor: "rgba(252, 165, 165, 0.15)",
-              border: "1px solid #fca5a5",
-              color: "#fca5a5",
-              padding: "10px",
-              borderRadius: "var(--border-radius-sm)",
-              fontSize: "0.9rem",
-              marginBottom: "15px",
-              textAlign: "center"
-            }}>
+            <div className="builder-hint">
               יש לבחור לפחות מנה עיקרית אחת להמשך תיאום ההזמנה.
               <a href="#contact-section" className="builder-callback-link">
                 עוד לא בחרתם מנות? השאירו טלפון ונחזור אליכם
@@ -943,17 +916,7 @@ ${selectionsText}
                 }}
               >
                 {/* How it works for Form */}
-                <p style={{
-                  fontSize: "0.85rem",
-                  color: "#cbd5e1",
-                  margin: "0 0 10px 0",
-                  lineHeight: "1.5",
-                  backgroundColor: "rgba(255, 255, 255, 0.05)",
-                  padding: "10px 12px",
-                  borderRadius: "4px",
-                  borderRight: "3px solid var(--primary-gold)",
-                  textAlign: "right"
-                }}>
+                <p className="summary-note">
                   <strong>איך זה עובד?</strong> {formIntroText}
                 </p>
                 {/* Honeypot field - invisible to users, autocomplete off, tabIndex -1 */}
@@ -1113,15 +1076,7 @@ ${selectionsText}
               <button
                 onClick={() => window.print()}
                 type="button"
-                className="btn btn-outline"
-                style={{
-                  width: "100%",
-                  padding: "10px",
-                  borderColor: "rgba(255, 255, 255, 0.3)",
-                  color: "#fff",
-                  backgroundColor: "rgba(255, 255, 255, 0.05)",
-                  marginTop: "10px"
-                }}
+                className="builder-print"
               >
                 הדפסה של התפריט / שמירה כ-PDF
               </button>

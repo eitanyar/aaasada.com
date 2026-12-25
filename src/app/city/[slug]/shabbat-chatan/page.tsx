@@ -6,7 +6,7 @@ import LocalDeliveryCard from "../../../../components/LocalDeliveryCard";
 import VideoTestimonial from "../../../../components/VideoTestimonial";
 import ShabbatChatanReviews from "../../../../components/ShabbatChatanReviews";
 import { PhoneIcon } from "../../../../components/icons";
-import HeroCallButton from "../../../../components/HeroCallButton";
+import HeroActions from "../../../../components/HeroActions";
 import { BUSINESS_NODE } from "../../../../data/business-schema";
 import CtaBand from "../../../../components/CtaBand";
 
@@ -74,17 +74,9 @@ export default async function ShabbatChatanCityPage({ params }: { params: Promis
 
       {/* Hero Section */}
       <section className="hero-section shabbat-hero">
-        <div className="container" style={{ textAlign: "center" }}>
+        <div className="container">
           {/* SEO Breadcrumbs */}
-          <div style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            fontSize: "0.9rem",
-            color: "rgba(255, 255, 255, 0.6)",
-            marginBottom: "15px",
-            fontFamily: "sans-serif"
-          }}>
+          <div className="hero-crumbs">
             <a href="/" style={{ color: "rgba(255, 255, 255, 0.8)", textDecoration: "underline" }}>ראשי</a>
             <span style={{ margin: "0 6px" }}>&gt;</span>
             <a href="/shabbat-chatan" style={{ color: "rgba(255, 255, 255, 0.8)", textDecoration: "underline" }}>קייטרינג לשבת חתן</a>
@@ -92,26 +84,23 @@ export default async function ShabbatChatanCityPage({ params }: { params: Promis
             <span style={{ color: "var(--primary-gold)" }}>שבת חתן ב{city.name}</span>
           </div>
 
-          <div className="badge-kosher" style={{
-            backgroundColor: "rgba(255, 255, 255, 0.1)",
-            color: "var(--primary-gold)",
-            border: "1px solid var(--primary-gold)",
-            marginBottom: "15px"
-          }}>
+          <div className="badge-kosher hero-badge">
             קייטרינג לשבת חתן • כשר בד"ץ יורה דעה (הרב מחפוד)
           </div>
           <h1 style={{ color: "#ffffff", fontSize: "clamp(1.8rem, 4.5vw, 2.8rem)", fontFamily: "var(--font-frank-ruhl)" }}>
             קייטרינג לשבת חתן ב{city.name}
           </h1>
-          <p style={{ color: "#cbd5e1", fontSize: "1.15rem", maxWidth: "800px", margin: "10px auto 0 auto" }}>
+          <p className="hero-lead">
             משלוח אוכל מוכן מקורר, עשיר ושופע לשבת עלייה לתורה ב{city.name}. תפריט מותאם במיוחד לשמירה על טריות במקרר וחימום קל על פלטת שבת.
           </p>
-          <div style={{ display: "flex", justifyContent: "center", gap: "10px", flexWrap: "wrap", marginTop: "15px" }}>
-            <a href="#menu-section" className="btn btn-primary">
-              <span>להרכבת תפריט שבת חתן</span>
-            </a>
-            <HeroCallButton />
-          </div>
+          <HeroActions href="#menu-section" label="להרכבת תפריט שבת חתן" />
+        </div>
+      </section>
+
+      {/* Order facts */}
+      <section className="section facts-section">
+        <div className="container">
+          <LocalDeliveryCard isShabbatChatanOverride={true} priceText="₪58 למנה / ₪149 לחבילת 3 סעודות" cityName={city.name} />
         </div>
       </section>
 
@@ -121,19 +110,15 @@ export default async function ShabbatChatanCityPage({ params }: { params: Promis
       {/* Google Reviews Gallery */}
       <ShabbatChatanReviews />
 
-      {/* Key Details Section */}
-      <section className="section" style={{ backgroundColor: "#ffffff" }}>
-        <div className="container" style={{ display: "flex", flexDirection: "column", gap: "30px" }}>
-                      <LocalDeliveryCard isShabbatChatanOverride={true} priceText="₪58 למנה / ₪149 לחבילת 3 סעודות" cityName={city.name} />
-          
-
+      {/* Three-meal package */}
+      <section className="section" style={{ borderBottom: "1px solid var(--border-color)" }}>
+        <div className="container">
           {/* 149 NIS Package Callout */}
           <div style={{
-            background: "linear-gradient(135deg, #fffdf0 0%, #fef9e6 100%)",
-            border: "2px solid var(--primary-gold)",
+            backgroundColor: "#ffffff",
+            border: "1px solid var(--primary-gold)",
             borderRadius: "var(--border-radius-lg)",
-            padding: "var(--spacing-lg)",
-            boxShadow: "0 8px 30px rgba(212, 175, 55, 0.15)",
+            padding: "clamp(20px, 4vw, 40px)",
             textAlign: "center",
             maxWidth: "900px",
             margin: "0 auto"
@@ -185,7 +170,7 @@ export default async function ShabbatChatanCityPage({ params }: { params: Promis
                 border: "1px solid rgba(212, 175, 55, 0.35)",
                 boxShadow: "0 4px 10px rgba(0,0,0,0.02)"
               }}>
-                <h4 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "6px", marginBottom: "12px", fontSize: "1.1rem", fontFamily: "sans-serif", fontWeight: "bold" }}>
+                <h4 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "6px", marginBottom: "12px", fontSize: "1.1rem", fontFamily: "var(--font-assistant)", fontWeight: "bold" }}>
                   סעודת ליל שבת (ערב שבת)
                 </h4>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.95rem" }}>
@@ -205,7 +190,7 @@ export default async function ShabbatChatanCityPage({ params }: { params: Promis
                 border: "1px solid rgba(212, 175, 55, 0.35)",
                 boxShadow: "0 4px 10px rgba(0,0,0,0.02)"
               }}>
-                <h4 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "6px", marginBottom: "12px", fontSize: "1.1rem", fontFamily: "sans-serif", fontWeight: "bold" }}>
+                <h4 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "6px", marginBottom: "12px", fontSize: "1.1rem", fontFamily: "var(--font-assistant)", fontWeight: "bold" }}>
                   סעודת יום שבת (שבת צהריים)
                 </h4>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.95rem" }}>
@@ -224,7 +209,7 @@ export default async function ShabbatChatanCityPage({ params }: { params: Promis
                 border: "1px solid rgba(212, 175, 55, 0.35)",
                 boxShadow: "0 4px 10px rgba(0,0,0,0.02)"
               }}>
-                <h4 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "6px", marginBottom: "12px", fontSize: "1.1rem", fontFamily: "sans-serif", fontWeight: "bold" }}>
+                <h4 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "6px", marginBottom: "12px", fontSize: "1.1rem", fontFamily: "var(--font-assistant)", fontWeight: "bold" }}>
                   סעודה שלישית (שבת אחה"צ)
                 </h4>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.95rem" }}>
@@ -265,7 +250,7 @@ export default async function ShabbatChatanCityPage({ params }: { params: Promis
         borderBottom: "1px solid var(--border-color)"
       }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <span className="badge-kosher" style={{ marginBottom: "10px" }}>תפריט שבת חתן ₪58 למנה</span>
             <h2>הרכיבו את התפריט שלכם לשבת חתן ב{city.name}</h2>
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>
@@ -297,7 +282,7 @@ export default async function ShabbatChatanCityPage({ params }: { params: Promis
       {/* Shabbat Chatan Tips & Context */}
       <section className="section" style={{ backgroundColor: "#ffffff" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <h2>טיפים לארגון קייטרינג שבת חתן ב{city.name}</h2>
             <p>איך לחסוך זמן ולשמור על אוכל חם ומפנק לאורך כל השבת</p>
           </div>

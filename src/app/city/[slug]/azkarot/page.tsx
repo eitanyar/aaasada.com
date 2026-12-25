@@ -5,7 +5,7 @@ import MenuBuilder from "../../../../components/MenuBuilder";
 import LocalDeliveryCard from "../../../../components/LocalDeliveryCard";
 import { PhoneIcon } from "../../../../components/icons";
 import AzkarotReviews from "../../../../components/AzkarotReviews";
-import HeroCallButton from "../../../../components/HeroCallButton";
+import HeroActions from "../../../../components/HeroActions";
 import { BUSINESS_NODE } from "../../../../data/business-schema";
 import CtaBand from "../../../../components/CtaBand";
 
@@ -74,15 +74,7 @@ export default async function AzkarotCityPage({ params }: { params: Promise<{ sl
       <section className="hero-section azkarot-hero">
         <div className="container">
           {/* SEO Breadcrumbs */}
-          <div style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            fontSize: "0.9rem",
-            color: "rgba(255, 255, 255, 0.6)",
-            marginBottom: "15px",
-            fontFamily: "sans-serif"
-          }}>
+          <div className="hero-crumbs">
             <a href="/" style={{ color: "rgba(255, 255, 255, 0.8)", textDecoration: "underline" }}>ראשי</a>
             <span style={{ margin: "0 6px" }}>&gt;</span>
             <a href="/azkarot" style={{ color: "rgba(255, 255, 255, 0.8)", textDecoration: "underline" }}>קייטרינג לאזכרות</a>
@@ -90,48 +82,31 @@ export default async function AzkarotCityPage({ params }: { params: Promise<{ sl
             <span style={{ color: "var(--primary-gold)" }}>אזכרה ב{city.name}</span>
           </div>
 
-          <div className="badge-kosher" style={{
-            backgroundColor: "rgba(255, 255, 255, 0.08)",
-            color: "var(--primary-gold)",
-            border: "1px solid var(--primary-gold)",
-            marginBottom: "15px"
-          }}>
+          <div className="badge-kosher hero-badge">
             קייטרינג לאזכרות, אבלים ושבעה • כשר למהדרין בד"ץ הרב מחפוד
           </div>
           <h1 style={{ color: "#ffffff", fontSize: "clamp(1.8rem, 4.5vw, 2.8rem)", fontFamily: "var(--font-frank-ruhl)" }}>
             קייטרינג לאזכרה וסעודת מצווה ב{city.name}
           </h1>
-          <p style={{ color: "#cbd5e1", fontSize: "1.15rem", maxWidth: "800px", margin: "10px auto 0 auto" }}>
+          <p className="hero-lead">
             משלוח אוכל מוכן חם, מכובד ומנחם לבית האבל או לבית הכנסת ב{city.name}. תפריט בשרי עשיר בהשגחה מהודרת ובמחיר הגון, ללא התעסקות בימים קשים.
           </p>
-          <p style={{
-            color: "rgba(255,255,255,0.6)",
-            fontSize: "0.95rem",
-            marginTop: "10px",
-            marginBottom: "0"
-          }}>
+          <p className="hero-note">
             הזמנות החל מ-30 מנות בלבד
           </p>
-          <div style={{ display: "flex", justifyContent: "center", gap: "10px", flexWrap: "wrap", marginTop: "20px" }}>
-            <a href="#menu-section" className="btn btn-primary">
-              <span>להרכבת תפריט לאזכרה</span>
-            </a>
-            <HeroCallButton />
-          </div>
+          <HeroActions href="#menu-section" label="להרכבת תפריט לאזכרה" rating={false} />
+        </div>
+      </section>
+
+      {/* Order facts */}
+      <section className="section facts-section">
+        <div className="container">
+          <LocalDeliveryCard cityName={city.name} />
         </div>
       </section>
 
       {/* Azkarot Text Reviews - replaces video (inappropriate for mourning context) */}
       <AzkarotReviews />
-
-      {/* Key Details Section */}
-      <section className="section" style={{ backgroundColor: "#ffffff" }}>
-        <div className="container">
-                      <LocalDeliveryCard cityName={city.name} />
-          
-
-        </div>
-      </section>
 
       {/* Menu Builder Section */}
       <section className="section" id="menu-section" style={{
@@ -140,7 +115,7 @@ export default async function AzkarotCityPage({ params }: { params: Promise<{ sl
         borderBottom: "1px solid var(--border-color)"
       }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <span className="badge-kosher" style={{ marginBottom: "10px" }}>תפריט אזכרות ₪58 למנה</span>
             <h2>הרכיבו את התפריט שלכם לאזכרה ב{city.name}</h2>
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>
@@ -157,7 +132,7 @@ export default async function AzkarotCityPage({ params }: { params: Promise<{ sl
       {/* Respectfull guidelines */}
       <section className="section" style={{ backgroundColor: "#ffffff" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <h2>שירות קשוב ומכובד בשעת הצורך ב{city.name}</h2>
             <p>אנחנו דואגים לכל הפרטים הקטנים כדי לאפשר לכם להתמקד במעמד</p>
           </div>

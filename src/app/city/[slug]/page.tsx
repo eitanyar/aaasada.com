@@ -2,6 +2,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import { CITY_DATA, CATERING_REGIONS, CityConfig } from "../../../data/catering-content";
 import MenuBuilder from "../../../components/MenuBuilder";
+import EventPicker from "../../../components/EventPicker";
 import CityHero from "../../../components/CityHero";
 import LocalDeliveryCard from "../../../components/LocalDeliveryCard";
 import LocalIntro from "../../../components/LocalIntro";
@@ -143,12 +144,14 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       />
 
       {/* City Hero Section (Client Side Listeners Active) */}
-              <CityHero
-          cityName={city.name}
-          regionTitle={regionTitle}
-          defaultIntro={city.customIntro}
-        />
-      
+      <CityHero cityName={city.name} regionTitle={regionTitle} defaultIntro={city.customIntro}>
+        <EventPicker citySlug={city.isFocus ? city.slug : undefined} />
+        <section className="section facts-section">
+          <div className="container">
+            <LocalDeliveryCard cityName={city.name} />
+          </div>
+        </section>
+      </CityHero>
 
       {/* Google reviews, rotated per city */}
       <GoogleReviewsGallery
@@ -157,15 +160,6 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         reviews={reviewsForCity(city.name, CITY_DATA.findIndex((c) => c.slug === city.slug))}
         showRating
       />
-
-      {/* Key Details Section */}
-      <section className="section" style={{ backgroundColor: "#ffffff" }}>
-        <div className="container">
-                      <LocalDeliveryCard cityName={city.name} />
-          
-        </div>
-      </section>
-
 
       <OrderSteps />
 
@@ -176,7 +170,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         borderBottom: "1px solid var(--border-color)"
       }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <span className="badge-kosher" style={{ marginBottom: "10px" }}>תפריט ₪58 לתושבי {city.name}</span>
             <h2>הרכיבו את התפריט שלכם למשלוח ב{city.name}</h2>
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>
@@ -191,7 +185,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       {/* Local Event Types descriptions specific to the city */}
       <section className="section" style={{ backgroundColor: "#ffffff" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <h2>סוגי אירועים משפחתיים ב{city.name}</h2>
             <p>אנחנו שולחים מגשים מוכנים לאירוח עצמי לכל חלקי העיר</p>
           </div>
@@ -203,7 +197,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
                 <div className="badge-kosher" style={{ backgroundColor: "var(--primary-gold-light)", color: "var(--primary-gold-hover)", fontSize: "0.8rem", padding: "2px 8px", alignSelf: "flex-start", marginBottom: "8px", display: "inline-block" }}>
                   מומלץ: חבילת 3 סעודות ב-₪149 לסועד
                 </div>
-                <h3 style={{ color: "var(--secondary-green)", fontWeight: "600", marginBottom: "8px", fontFamily: "sans-serif" }}>
+                <h3 style={{ color: "var(--secondary-green)", fontWeight: "600", marginBottom: "8px", fontFamily: "var(--font-assistant)" }}>
                   שבת חתן ב{city.name}
                 </h3>
                 <p style={{ fontSize: "0.9rem", margin: "0 0 10px 0", lineHeight: "1.5" }}>
@@ -223,7 +217,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
             {/* Azkarot Card */}
             <div className="card" id="azkarot" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
               <div>
-                <h3 style={{ color: "var(--secondary-green)", fontWeight: "600", marginBottom: "8px", fontFamily: "sans-serif" }}>
+                <h3 style={{ color: "var(--secondary-green)", fontWeight: "600", marginBottom: "8px", fontFamily: "var(--font-assistant)" }}>
                   אזכרות וסעודות מצווה ב{city.name}
                 </h3>
                 <p style={{ fontSize: "0.9rem", margin: "0 0 10px 0", lineHeight: "1.5" }}>
@@ -240,7 +234,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
             {/* Brit Card */}
             <div className="card" id="brit" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
               <div>
-                <h3 style={{ color: "var(--secondary-green)", fontWeight: "600", marginBottom: "8px", fontFamily: "sans-serif" }}>
+                <h3 style={{ color: "var(--secondary-green)", fontWeight: "600", marginBottom: "8px", fontFamily: "var(--font-assistant)" }}>
                   בריתות ואירועים קטנים ב{city.name}
                 </h3>
                 <p style={{ fontSize: "0.9rem", margin: "0 0 10px 0", lineHeight: "1.5" }}>
@@ -257,7 +251,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
             {/* Bar Mitzvah Card */}
             <div className="card" id="bar-mitzvah" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
               <div>
-                <h3 style={{ color: "var(--secondary-green)", fontWeight: "600", marginBottom: "8px", fontFamily: "sans-serif" }}>
+                <h3 style={{ color: "var(--secondary-green)", fontWeight: "600", marginBottom: "8px", fontFamily: "var(--font-assistant)" }}>
                   בר מצווה ובת מצווה ב{city.name}
                 </h3>
                 <p style={{ fontSize: "0.9rem", margin: "0 0 10px 0", lineHeight: "1.5" }}>
@@ -274,7 +268,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
             {/* Hina Card */}
             <div className="card" id="hina" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
               <div>
-                <h3 style={{ color: "var(--secondary-green)", fontWeight: "600", marginBottom: "8px", fontFamily: "sans-serif" }}>
+                <h3 style={{ color: "var(--secondary-green)", fontWeight: "600", marginBottom: "8px", fontFamily: "var(--font-assistant)" }}>
                   חינה מרוקאית מסורתית ב{city.name}
                 </h3>
                 <p style={{ fontSize: "0.9rem", margin: "0 0 10px 0", lineHeight: "1.5" }}>
@@ -302,7 +296,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       {/* Image Gallery Section */}
       <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)", borderBottom: "1px solid var(--border-color)" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-md)" }}>
+          <div className="section-head">
             <h2>מהמטבח שלנו למשלוח ב{city.name} - גלריית מנות</h2>
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>
               צפו במבחר הבשרים הנימוחים, העופות בתנור, הסלטים הטריים המבושלים יום-יום ומגשי האירוח החמים שלנו.
@@ -341,7 +335,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       {/* Visible FAQ: the same questions and answers as the FAQ markup */}
       <section className="section" style={{ backgroundColor: "#ffffff", borderTop: "1px solid var(--border-color)" }}>
         <div className="container">
-          <div style={{ textAlign: "center" }}>
+          <div className="section-head">
             <h2>שאלות נפוצות על קייטרינג ב{city.name}</h2>
           </div>
           <div className="faq-accordion">
@@ -356,7 +350,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       {(city.neighborhoods || city.synagogues) && (
         <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)", borderTop: "1px solid var(--border-color)", borderBottom: "1px solid var(--border-color)" }}>
           <div className="container">
-            <div style={{ textAlign: "center", marginBottom: "var(--spacing-md)" }}>
+            <div className="section-head">
               <h2>אספקה ומשלוחים לשכונות ובתי כנסת ב{city.name}</h2>
               <p style={{ maxWidth: "800px", margin: "10px auto 0 auto", lineHeight: "1.6" }}>
                 אנחנו ב"טעם מהודר" מביאים את האוכל ב{city.name} ישירות לביתכם, למועדון הדיירים בשכונה, או לגבאי בבית הכנסת שבו נערך האירוע.
@@ -366,7 +360,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
             <div className="grid grid-2" style={{ gap: "var(--spacing-md)", marginTop: "20px" }}>
               {city.neighborhoods && (
                 <div className="card" style={{ backgroundColor: "#ffffff", padding: "20px", borderRadius: "var(--border-radius-md)", border: "1px solid var(--border-color)" }}>
-                  <h3 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "8px", marginBottom: "12px", fontSize: "1.2rem", fontFamily: "sans-serif" }}>
+                  <h3 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "8px", marginBottom: "12px", fontSize: "1.2rem", fontFamily: "var(--font-assistant)" }}>
                     שכונות ואזורי חלוקה ב{city.name}:
                   </h3>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
@@ -384,7 +378,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
 
               {city.synagogues && (
                 <div className="card" style={{ backgroundColor: "#ffffff", padding: "20px", borderRadius: "var(--border-radius-md)", border: "1px solid var(--border-color)" }}>
-                  <h3 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "8px", marginBottom: "12px", fontSize: "1.2rem", fontFamily: "sans-serif" }}>
+                  <h3 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "8px", marginBottom: "12px", fontSize: "1.2rem", fontFamily: "var(--font-assistant)" }}>
                     בתי כנסת ומוקדי שמחות ב{city.name}:
                   </h3>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
@@ -408,7 +402,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       {city.neighborSlugs && city.neighborSlugs.length > 0 && (
         <section className="section" style={{ backgroundColor: "#ffffff", padding: "var(--spacing-md) 0", borderTop: "1px solid var(--border-color)" }}>
           <div className="container" style={{ textAlign: "center" }}>
-            <h3 style={{ color: "var(--secondary-green)", marginBottom: "15px", fontSize: "1.2rem", fontWeight: "bold", fontFamily: "sans-serif" }}>
+            <h3 style={{ color: "var(--secondary-green)", marginBottom: "15px", fontSize: "1.2rem", fontWeight: "bold", fontFamily: "var(--font-assistant)" }}>
               שירותי קייטרינג בערים סמוכות ל{city.name}:
             </h3>
             <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "10px" }}>

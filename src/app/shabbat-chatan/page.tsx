@@ -6,7 +6,7 @@ import VideoTestimonial from "../../components/VideoTestimonial";
 import ShabbatChatanReviews from "../../components/ShabbatChatanReviews";
 import { CITY_DATA, CATERING_REGIONS } from "../../data/catering-content";
 import { CheckIcon, PhoneIcon } from "../../components/icons";
-import HeroCallButton from "../../components/HeroCallButton";
+import HeroActions from "../../components/HeroActions";
 import { BUSINESS_NODE } from "../../data/business-schema";
 import OrderSteps from "../../components/OrderSteps";
 import PriceQuestions from "../../components/PriceQuestions";
@@ -117,17 +117,7 @@ export default function ShabbatChatanGeneralPage() {
       {/* Hero Section */}
       <section className="hero-section shabbat-hero">
         <div className="container">
-          <div className="badge-kosher" style={{
-            backgroundColor: "rgba(255, 255, 255, 0.1)",
-            color: "var(--primary-gold)",
-            border: "1.5px solid var(--primary-gold)",
-            marginBottom: "var(--spacing-md)",
-            fontSize: "1.1rem",
-            padding: "8px 20px",
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "8px"
-          }}>
+          <div className="badge-kosher hero-badge">
             <span>כשרות למהדרין - בד"ץ יורה דעה בנשיאות הגאון הרב שלמה מחפוד שליט"א</span>
           </div>
           
@@ -137,22 +127,18 @@ export default function ShabbatChatanGeneralPage() {
             <span style={{ color: "var(--primary-gold)" }}>מנה עשירה ומפנקת במיוחד ב-₪58 בלבד!</span>
           </h1>
           
-          <p style={{
-            color: "#e2e8f0",
-            fontSize: "1.25rem",
-            maxWidth: "800px",
-            margin: "0 auto var(--spacing-lg) auto",
-            lineHeight: "1.7"
-          }}>
+          <p className="hero-lead">
             מתכננים שבת עלייה לתורה בבית או בבית הכנסת? אנחנו מספקים מגשי אוכל בשרי מקורר מוכן מראש, המתאימים בול להנחה על פלטת שבת ומאפשרים חימום קל תוך שמירה על עסיסיות הבשרים. פתרון הפקה עצמית קלה וחסכונית חוסך לכם אלפי שקלים.
           </p>
 
-          <div style={{ display: "flex", justifyContent: "center", gap: "10px", flexWrap: "wrap", marginTop: "15px" }}>
-            <a href="#menu-section" className="btn btn-primary">
-              <span>להרכבת תפריט שבת חתן</span>
-            </a>
-            <HeroCallButton />
-          </div>
+          <HeroActions href="#menu-section" label="להרכבת תפריט שבת חתן" />
+        </div>
+      </section>
+
+      {/* Order facts */}
+      <section className="section facts-section">
+        <div className="container">
+          <LocalDeliveryCard isShabbatChatanOverride={true} priceText="₪58 למנה / ₪149 לחבילת 3 סעודות" />
         </div>
       </section>
 
@@ -162,19 +148,15 @@ export default function ShabbatChatanGeneralPage() {
       {/* Google Reviews Gallery */}
       <ShabbatChatanReviews />
 
-      {/* Key Details Section */}
-      <section className="section" style={{ backgroundColor: "#ffffff" }}>
-        <div className="container" style={{ display: "flex", flexDirection: "column", gap: "30px" }}>
-                      <LocalDeliveryCard isShabbatChatanOverride={true} priceText="₪58 למנה / ₪149 לחבילת 3 סעודות" />
-          
-
+      {/* Three-meal package */}
+      <section className="section" style={{ borderBottom: "1px solid var(--border-color)" }}>
+        <div className="container">
           {/* 149 NIS Package Callout */}
           <div style={{
-            background: "linear-gradient(135deg, #fffdf0 0%, #fef9e6 100%)",
-            border: "2px solid var(--primary-gold)",
+            backgroundColor: "#ffffff",
+            border: "1px solid var(--primary-gold)",
             borderRadius: "var(--border-radius-lg)",
-            padding: "var(--spacing-lg)",
-            boxShadow: "0 8px 30px rgba(212, 175, 55, 0.15)",
+            padding: "clamp(20px, 4vw, 40px)",
             textAlign: "center",
             maxWidth: "900px",
             margin: "0 auto"
@@ -226,7 +208,7 @@ export default function ShabbatChatanGeneralPage() {
                 border: "1px solid rgba(212, 175, 55, 0.35)",
                 boxShadow: "0 4px 10px rgba(0,0,0,0.02)"
               }}>
-                <h4 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "6px", marginBottom: "12px", fontSize: "1.1rem", fontFamily: "sans-serif", fontWeight: "bold" }}>
+                <h4 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "6px", marginBottom: "12px", fontSize: "1.1rem", fontFamily: "var(--font-assistant)", fontWeight: "bold" }}>
                   סעודת ליל שבת (ערב שבת)
                 </h4>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.95rem" }}>
@@ -246,7 +228,7 @@ export default function ShabbatChatanGeneralPage() {
                 border: "1px solid rgba(212, 175, 55, 0.35)",
                 boxShadow: "0 4px 10px rgba(0,0,0,0.02)"
               }}>
-                <h4 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "6px", marginBottom: "12px", fontSize: "1.1rem", fontFamily: "sans-serif", fontWeight: "bold" }}>
+                <h4 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "6px", marginBottom: "12px", fontSize: "1.1rem", fontFamily: "var(--font-assistant)", fontWeight: "bold" }}>
                   סעודת יום שבת (שבת צהריים)
                 </h4>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.95rem" }}>
@@ -265,7 +247,7 @@ export default function ShabbatChatanGeneralPage() {
                 border: "1px solid rgba(212, 175, 55, 0.35)",
                 boxShadow: "0 4px 10px rgba(0,0,0,0.02)"
               }}>
-                <h4 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "6px", marginBottom: "12px", fontSize: "1.1rem", fontFamily: "sans-serif", fontWeight: "bold" }}>
+                <h4 style={{ color: "var(--secondary-green)", borderBottom: "2px solid var(--primary-gold)", paddingBottom: "6px", marginBottom: "12px", fontSize: "1.1rem", fontFamily: "var(--font-assistant)", fontWeight: "bold" }}>
                   סעודה שלישית (שבת אחה"צ)
                 </h4>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.95rem" }}>
@@ -308,11 +290,11 @@ export default function ShabbatChatanGeneralPage() {
         borderBottom: "1px solid var(--border-color)"
       }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <span className="badge-kosher" style={{ marginBottom: "10px" }}>התפריט הנדיב ב-₪58 למנה</span>
             <h2>הרכיבו את התפריט שלכם לשבת חתן</h2>
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>
-              בחרו <strong style={{ color: "var(--primary-gold)", fontSize: "1.25rem" }}>3</strong> עיקריות, <strong style={{ color: "var(--primary-gold)", fontSize: "1.25rem" }}>3</strong> תוספות ו-<strong style={{ color: "var(--primary-gold)", fontSize: "1.25rem" }}>7</strong> סלטים טריים. שלחו אלינו בוואטסאפ ונתחיל לתאם את השבת שלכם.
+              בחרו <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> עיקריות, <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> תוספות ו-<strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>7</strong> סלטים טריים. שלחו אלינו בוואטסאפ ונתחיל לתאם את השבת שלכם.
             </p>
           </div>
           
@@ -325,7 +307,7 @@ export default function ShabbatChatanGeneralPage() {
       {/* Types of Shabbat Chatan Catering Services (BTF) */}
       <section className="section" style={{ backgroundColor: "#ffffff", borderBottom: "1px solid var(--border-color)" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <h2>פתרונות אירוח מותאמים לשבת המיוחדת שלכם</h2>
             <p>שירות מקצועי, כשרות מוקפדת ואוכל משובח לכל צורך לוגיסטי</p>
           </div>
@@ -412,7 +394,7 @@ export default function ShabbatChatanGeneralPage() {
                 borderRadius: "var(--border-radius-lg)",
                 padding: "var(--spacing-lg)"
               }}>
-                <h3 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", margin: "0 0 15px 0" }}>היתרונות שלנו לשבת חתן:</h3>
+                <h3 style={{ color: "var(--secondary-green)", fontFamily: "var(--font-assistant)", margin: "0 0 15px 0" }}>היתרונות שלנו לשבת חתן:</h3>
                 <ul style={{ display: "flex", flexDirection: "column", gap: "10px", listStyle: "none", padding: 0 }}>
                   <li style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}><CheckIcon size={16} style={{ color: "var(--primary-gold)", marginTop: "4px" }} /> <span><strong>מבחר בשרים ב-58 ש"ח — כולל בקר:</strong> צלי בקר, רוסטביף וקבב כלולים במחיר הבסיסי. מתחרים זולים מגישים בד"כ עוף בלבד.</span></li>
                   <li style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}><CheckIcon size={16} style={{ color: "var(--primary-gold)", marginTop: "4px" }} /> <span><strong>7 סלטים + 3 תוספות חמות:</strong> מתחרים בזול מסתפקים בד"כ 4 סלטים ו-2 תוספות בלבד — אצלנו שניים יותר מכל, במחיר קבוע ושקוף.</span></li>
@@ -432,7 +414,7 @@ export default function ShabbatChatanGeneralPage() {
       {/* FAQ Accordion Section (BTF) */}
       <section className="section" style={{ backgroundColor: "#ffffff", borderBottom: "1px solid var(--border-color)" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <h2>שאלות ותשובות נפוצות - קייטרינג שבת חתן</h2>
             <p>כל התשובות לשאלות הלוגיסטיות וההלכתיות לקראת השבת שלכם</p>
           </div>
@@ -480,7 +462,7 @@ export default function ShabbatChatanGeneralPage() {
       {/* Dynamic SEO Cities Directory Section */}
       <section className="section" style={{ backgroundColor: "var(--bg-warm-sand)" }}>
         <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "var(--spacing-lg)" }}>
+          <div className="section-head">
             <h2>שירותי קייטרינג שבת חתן לפי ערים וישובים</h2>
             <p>אנחנו מספקים משלוחי אוכל מקורר לשבתות חתן בכל אזור המרכז, השרון, השפלה והדרום</p>
           </div>
@@ -497,7 +479,7 @@ export default function ShabbatChatanGeneralPage() {
                 }}>
                   <h3 style={{
                     color: "var(--secondary-green)",
-                    fontFamily: "sans-serif",
+                    fontFamily: "var(--font-assistant)",
                     fontWeight: "bold",
                     marginBottom: "10px",
                     borderBottom: "2px solid var(--primary-gold)",

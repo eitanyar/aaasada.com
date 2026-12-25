@@ -41,7 +41,7 @@ export default function EliGoldmanProfilePage() {
             fontWeight: "700",
             maxWidth: "600px",
             margin: "0 auto var(--spacing-md) auto",
-            fontFamily: "sans-serif"
+            fontFamily: "var(--font-assistant)"
           }}>
             מנהל מטבחים ומפקח מקצועי
           </p>
@@ -94,7 +94,7 @@ export default function EliGoldmanProfilePage() {
               borderRadius: "var(--border-radius-lg)",
               padding: "var(--spacing-lg)",
             }}>
-              <h3 style={{ color: "var(--secondary-green)", fontFamily: "sans-serif", fontWeight: "700", marginBottom: "15px" }}>
+              <h3 style={{ color: "var(--secondary-green)", fontFamily: "var(--font-assistant)", fontWeight: "700", marginBottom: "15px" }}>
                 אני מאמין מקצועי והלכתי
               </h3>
               <p style={{ fontSize: "1.05rem", fontStyle: "italic", color: "var(--text-muted)", lineHeight: "1.7" }}>

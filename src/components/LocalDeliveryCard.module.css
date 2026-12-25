@@ -1,0 +1,97 @@
+/* Order facts under the hero: a row of five on desktop, two columns on mobile */
+.facts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.title {
+  margin: 0;
+  color: var(--secondary-green);
+}
+
+.list {
+  list-style: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  background-color: var(--border-color);
+  gap: 1px;
+}
+
+.list > li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 14px;
+  background-color: #ffffff;
+  line-height: 1.4;
+}
+
+.list > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.list > li > svg,
+.shekel {
+  height: 22px;
+  margin-bottom: 4px;
+  color: var(--gold-text);
+}
+
+.shekel {
+  font-size: 1.3rem;
+  line-height: 22px;
+}
+
+.list > li > span {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.list > li > strong {
+  color: var(--secondary-green);
+  overflow-wrap: anywhere;
+}
+
+.dual {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  text-align: center;
+  color: var(--text-dark);
+}
+
+.call {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .call {
+    width: auto;
+  }
+}
+
+@media (min-width: 992px) {
+  .list {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-columns: none;
+  }
+
+  .list > li {
+    padding: 20px 18px;
+  }
+
+  .list > li:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
