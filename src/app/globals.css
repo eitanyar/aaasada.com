@@ -2777,6 +2777,10 @@ h2 {
     top: auto;
     bottom: 16px;
   }
+  /* Keep the send button clear of the cookie notice while it is showing */
+  body:has(.cookie-consent-banner) .summary-sidebar {
+    bottom: 152px;
+  }
 }
 @media (max-width: 767px) {
   .summary-sidebar {
