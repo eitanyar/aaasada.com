@@ -1847,6 +1847,15 @@ body.accessibility-high-contrast img {
     padding: 5px 10px !important;
     font-size: 0.8rem !important;
   }
+  /* the long price and minimum note wraps, so it cannot push the page wider than the phone */
+  .menu-cat > summary > .menu-cat-terms {
+    white-space: normal;
+    max-width: 132px;
+    text-align: center;
+    line-height: 1.35;
+    background: rgba(20, 30, 12, 0.82);
+    border-radius: 12px;
+  }
 }
 
 /* ==========================================================================

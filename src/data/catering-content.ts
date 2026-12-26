@@ -12,6 +12,7 @@ export interface MenuCategory {
   id: string;
   name: string;
   limit: number; // how many they can choose
+  image?: string; // section photo, when the default for this section does not fit the menu
   options: Dish[];
 }
 
@@ -749,6 +750,7 @@ export const CITY_DATA: CityConfig[] = [
 export const PASSOVER_MENU: MenuCategory[] = [
   {
     id: "salads",
+    image: "/images/menu/menu-salads-passover.webp",
     name: "סלטים לבחירה",
     limit: 7,
     options: [
@@ -766,6 +768,7 @@ export const PASSOVER_MENU: MenuCategory[] = [
   },
   {
     id: "sides",
+    image: "/images/menu/menu-sides-passover.webp",
     name: "תוספות חמות",
     limit: 3,
     options: [
@@ -790,6 +793,7 @@ export const PASSOVER_MENU: MenuCategory[] = [
   },
   {
     id: "mains",
+    image: "/images/real/menu-banner-mains-grill-real.webp",
     name: "מנות עיקריות",
     limit: 2,
     options: [

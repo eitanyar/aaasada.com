@@ -44,24 +44,19 @@ const NO_SELECTIONS: Record<string, string[]> = {
   desserts: [],
 };
 
-const getCategoryImageUrl = (categoryId: string): string => {
-  switch (categoryId) {
-    case "salads":
-      return "/images/real/menu-banner-salads-real.webp";
-    case "sides":
-      return "/images/real/menu-banner-sides-real.webp";
-    case "mains":
-      return "/images/real/menu-banner-mains-grill-real.webp";
-    case "intermediates":
-      return "/images/real/menu-banner-intermediates-real.webp";
-    case "premiumIntermediates":
-      return "/images/real/menu-banner-premium-real.webp";
-    case "desserts":
-      return "/images/dessert_763x447_webp.webp";
-    default:
-      return "/images/real/menu-banner-mains-real.webp";
-  }
+// Section photos show dishes from that section's own list. A menu can replace
+// one with `image` (the Passover menu does, to keep bread and couscous out).
+const CATEGORY_IMAGES: Record<string, string> = {
+  salads: "/images/real/menu-banner-salads-real.webp",
+  sides: "/images/menu/menu-sides.webp",
+  mains: "/images/pate_1_final_1-scaled.webp",
+  intermediates: "/images/menu/menu-fish.webp",
+  premiumIntermediates: "/images/salmon_763x447_webp.webp",
+  desserts: "/images/menu/menu-desserts.webp",
 };
+
+const getCategoryImageUrl = (category: MenuCategory): string =>
+  category.image ?? CATEGORY_IMAGES[category.id] ?? CATEGORY_IMAGES.mains;
 
 export default function MenuBuilder({
   menuData = CATERING_MENU,
@@ -534,7 +529,7 @@ ${selectionsText || "לא נבחרו מנות\n"}${hasSelectedMains ? "" : "שי
           const isAlaCarteCategory = category.id === alaCarteCategoryId;
           const currentSelection = selections[category.id] || [];
           const reachedLimit = !isUnlimited && currentSelection.length >= LIMITS[category.id];
-          const bannerImg = getCategoryImageUrl(category.id);
+          const bannerImg = getCategoryImageUrl(category);
 
           const catIndex = menuData.findIndex((c) => c.id === category.id);
           const nextCategory = menuData[catIndex + 1];
@@ -589,7 +584,7 @@ ${selectionsText || "לא נבחרו מנות\n"}${hasSelectedMains ? "" : "שי
                     left: 0,
                     width: "100%",
                     height: "100%",
-                    background: "linear-gradient(to left, rgba(30, 45, 20, 0.95) 45%, rgba(30, 45, 20, 0.45) 100%)",
+                    background: "linear-gradient(to left, rgba(30, 45, 20, 0.94) 50%, rgba(30, 45, 20, 0.42) 100%)",
                     zIndex: -1
                   }}
                 />
@@ -597,7 +592,7 @@ ${selectionsText || "לא נבחרו מנות\n"}${hasSelectedMains ? "" : "שי
                   {renderCategoryName(category.name)}
                 </h3>
                 {isAlaCarteCategory && (
-                  <span style={{ fontSize: "0.85rem", fontWeight: "bold", color: "var(--primary-gold)", position: "relative", zIndex: 2 }}>
+                  <span className="menu-cat-terms" style={{ fontSize: "0.85rem", fontWeight: "bold", color: "var(--primary-gold)", position: "relative", zIndex: 2 }}>
                     ₪{alaCartePricePerPortion} למנה · מינימום {alaCarteMinPortions} · בכפולות של {alaCartePortionStep}
                   </span>
                 )}
