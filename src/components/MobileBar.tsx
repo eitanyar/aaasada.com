@@ -12,6 +12,7 @@ const WHATSAPP_URL =
 // and leads to the order summary.
 export default function MobileBar() {
   const [hasMenu, setHasMenu] = useState(false);
+  const [away, setAway] = useState(false);
   const [progress, setProgress] = useState({ count: 0, total: 0 });
 
   useEffect(() => {
@@ -30,10 +31,30 @@ export default function MobileBar() {
     };
   }, []);
 
+  // Step aside while a form field is in use, so the bar does not cover the form
+  // or pull people away from it.
+  useEffect(() => {
+    let timer = 0;
+    const update = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const el = document.activeElement;
+        setAway(!!el?.matches("form input, form select, form textarea"));
+      }, 120);
+    };
+    document.addEventListener("focusin", update);
+    document.addEventListener("focusout", update);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("focusin", update);
+      document.removeEventListener("focusout", update);
+    };
+  }, []);
+
   const started = progress.count > 0;
 
   return (
-    <div className="floating-cta" data-cta="mobile-bar">
+    <div className={`floating-cta${away ? " is-away" : ""}`} data-cta="mobile-bar">
       <a href="tel:052-609-0930" className="btn btn-secondary">
         <PhoneIcon size={16} />
         <span>חייגו</span>

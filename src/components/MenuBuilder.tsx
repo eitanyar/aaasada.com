@@ -1,7 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { CATERING_MENU, MenuCategory, Dish } from "../data/catering-content";
+import ContactButtons from "./ContactButtons";
+import { LEAD_MESSAGES, eventFromPath, isPhoneComplete, leadSubject, sendLead, shortDate } from "../lib/lead";
+import { clearMenu, loadMenu, saveMenu } from "../lib/saved-menu";
 import { track } from "../lib/track";
 
 interface MenuBuilderProps {
@@ -30,6 +34,15 @@ interface MenuBuilderProps {
   // pages keep their existing copy; enable per page (e.g. Rosh Hashanah) where it applies.
   showMultipleNote?: boolean;
 }
+
+const NO_SELECTIONS: Record<string, string[]> = {
+  salads: [],
+  sides: [],
+  mains: [],
+  intermediates: [],
+  premiumIntermediates: [],
+  desserts: [],
+};
 
 const getCategoryImageUrl = (categoryId: string): string => {
   switch (categoryId) {
@@ -71,15 +84,9 @@ export default function MenuBuilder({
   alaCartePortionStep = 5,
   showMultipleNote = false
 }: MenuBuilderProps) {
+  const pageEvent = eventFromPath(usePathname());
   const [guests, setGuests] = useState<number>(initialGuests);
-  const [selections, setSelections] = useState<Record<string, string[]>>({
-    salads: [],
-    sides: [],
-    mains: [],
-    intermediates: [],
-    premiumIntermediates: [],
-    desserts: [],
-  });
+  const [selections, setSelections] = useState<Record<string, string[]>>(NO_SELECTIONS);
   const [alaCarteQuantities, setAlaCarteQuantities] = useState<Record<string, number>>({});
   // Categories are collapsible; the first one starts open. Closed ones stay in the HTML.
   const [openCats, setOpenCats] = useState<Record<string, boolean>>(() => ({ [menuData[0]?.id ?? ""]: true }));
@@ -97,15 +104,16 @@ export default function MenuBuilder({
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
-    eventType: "",
+    eventType: pageEvent,
     eventDate: "",
     eventTime: "",
     email_confirm: "", // honeypot spam protection
   });
-  const [privacyAccepted, setPrivacyAccepted] = useState<boolean>(false);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
-  const [submitError, setSubmitError] = useState<string>("");
+  const [sendFailed, setSendFailed] = useState<boolean>(false);
+  const [formError, setFormError] = useState<{ field: string; text: string } | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
   // Selection limits
   const LIMITS = menuData.reduce((acc, cat) => {
@@ -261,7 +269,7 @@ export default function MenuBuilder({
 
   const totalPrice = basePrice + extraPrice + alaCarteTotal;
   const hasSelectedMains = (selections.mains || []).length > 0;
-  const canSubmit = isGuestCountValid && hasSelectedMains && !hasInvalidAlaCarteQuantity;
+  const canSubmit = isGuestCountValid && !hasInvalidAlaCarteQuantity;
 
   // Tell the mobile bottom bar how far the order has got, so it can offer a
   // shortcut to the summary once dishes are chosen.
@@ -269,6 +277,39 @@ export default function MenuBuilder({
   useEffect(() => {
     window.dispatchEvent(new CustomEvent("menu-progress", { detail: { count: selectedCount, total: totalPrice } }));
   }, [selectedCount, totalPrice]);
+
+  // Keep the chosen dishes on this device, so a reload or a second visit does not
+  // start from zero. Each price has its own menu, so each has its own saved copy.
+  const menuKey = String(basePricePerGuest);
+  const [isRestored, setIsRestored] = useState(false);
+  const storageReady = useRef(false);
+
+  useEffect(() => {
+    // After the first paint: the server HTML always shows an empty menu
+    const frame = requestAnimationFrame(() => {
+      const saved = loadMenu(menuKey, menuData);
+      storageReady.current = true;
+      if (!saved) return;
+      setSelections({ ...NO_SELECTIONS, ...saved.selections });
+      setAlaCarteQuantities(saved.quantities);
+      setGuests(Math.max(minGuests, saved.guests));
+      setIsRestored(true);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [menuKey, menuData, minGuests]);
+
+  useEffect(() => {
+    if (!storageReady.current) return;
+    if (selectedCount === 0) clearMenu(menuKey);
+    else saveMenu(menuKey, { guests, selections, quantities: alaCarteQuantities });
+  }, [menuKey, selectedCount, guests, selections, alaCarteQuantities]);
+
+  const handleStartOver = () => {
+    setSelections(NO_SELECTIONS);
+    setAlaCarteQuantities({});
+    setGuests(initialGuests);
+    setIsRestored(false);
+  };
 
   // Build the WhatsApp message content
   const generateWhatsAppMessage = () => {
@@ -317,12 +358,32 @@ export default function MenuBuilder({
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+    if (formError?.field === name) setFormError(null);
     setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  // Checked on the button's click (Enter in a field also clicks it), before the
+  // browser fires "submit", so lead trackers never count an incomplete form.
+  const handleSubmitClick = (e: React.MouseEvent) => {
+    const error = !isGuestCountValid
+      ? { field: "guests", text: `לתשומת לבכם: מינימום הזמנה לקייטרינג מוכן הוא ${minGuests} אורחים.` }
+      : hasInvalidAlaCarteQuantity
+        ? { field: "quantities", text: `לכל מנת ביניים שנבחרה יש להזין לפחות ${alaCarteMinPortions} מנות ובכפולות של ${alaCartePortionStep}.` }
+        : !formData.name.trim()
+          ? { field: "name", text: LEAD_MESSAGES.name }
+          : !isPhoneComplete(formData.phone)
+            ? { field: "phone", text: LEAD_MESSAGES.phone }
+            : null;
+    setFormError(error);
+    if (!error) return;
+    e.preventDefault();
+    setSendFailed(false);
+    formRef.current?.querySelector<HTMLInputElement>(`[name="${error.field}"]`)?.focus();
   };
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canSubmit || !formData.name || !formData.phone || !privacyAccepted || isSubmitting) return;
+    if (!canSubmit || !formData.name.trim() || !isPhoneComplete(formData.phone) || isSubmitting) return;
 
     // Honeypot spam protection
     if (formData.email_confirm) {
@@ -332,7 +393,7 @@ export default function MenuBuilder({
     }
 
     setIsSubmitting(true);
-    setSubmitError("");
+    setSendFailed(false);
 
     // Build human readable list of selections for email message body
     let selectionsText = "";
@@ -372,53 +433,29 @@ export default function MenuBuilder({
 👥 כמות אורחים: ${guests} איש
 
 🍽️ פירוט המנות שנבחרו:
-${selectionsText}
+${selectionsText || "לא נבחרו מנות\n"}${hasSelectedMains ? "" : "שימו לב: התפריט לא מלא, עוד לא נבחרה מנה עיקרית.\n"}
 
 💰 סכום משוער לתשלום: ₪${totalPrice.toLocaleString()} (לא כולל דמי משלוח)
     `;
 
-    try {
-      const response = await fetch("/api/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          phone: formData.phone,
-          subject: `הצעת מחיר חדשה לקייטרינג - ${formData.name}`,
-          message: fullMessage,
-          email_confirm: formData.email_confirm,
-        }),
-      });
-      
-      const result = await response.json();
-      if (response.ok && result.success) {
-        setIsSubmitted(true);
-        track("generate_lead", { lead_source: "menu_builder", method: "form", value: totalPrice, currency: "ILS", guests });
-      } else {
-        setSubmitError(result.message || "שגיאה בשליחת הטופס. אנא נסו שוב או התקשרו ישירות.");
-      }
-    } catch (err) {
-      console.error("Error submitting lead:", err);
-      // Fallback for local simulation if /api/submit does not exist (e.g. Next.js local dev port 3000)
-      if (process.env.NODE_ENV === "development") {
-        console.log("Lead Submitted (Local Dev Fallback Simulation):", {
-          guests,
-          selections,
-          totalPrice,
-          ...formData,
-          fullMessage
-        });
-        setTimeout(() => {
-          setIsSubmitted(true);
-          setIsSubmitting(false);
-        }, 800);
-        return;
-      }
-      setSubmitError("שגיאת תקשורת עם השרת. אנא ודאו שאתם מחוברים לאינטרנט ונסו שוב.");
-    } finally {
-      setIsSubmitting(false);
+    const sent = await sendLead({
+      name: formData.name,
+      phone: formData.phone,
+      subject: leadSubject(hasSelectedMains ? "הזמנת תפריט" : "תפריט לא מלא", formData.name, [
+        formData.eventType,
+        `${guests} אורחים`,
+        shortDate(formData.eventDate),
+      ]),
+      message: fullMessage,
+      email_confirm: formData.email_confirm,
+    });
+
+    setIsSubmitting(false);
+    if (sent) {
+      setIsSubmitted(true);
+      track("generate_lead", { lead_source: "menu_builder", method: "form", value: totalPrice, currency: "ILS", guests });
+    } else {
+      setSendFailed(true);
     }
   };
 
@@ -427,7 +464,7 @@ ${selectionsText}
     setFormData({
       name: "",
       phone: "",
-      eventType: "",
+      eventType: pageEvent,
       eventDate: "",
       eventTime: "",
       email_confirm: "",
@@ -438,6 +475,12 @@ ${selectionsText}
     <div className="builder-container" id="menu-builder-app">
       {/* Selection Area */}
       <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-md)" }}>
+        {isRestored && selectedCount > 0 && (
+          <p className="saved-menu-note" role="status">
+            שמרנו את המנות שבחרתם בפעם הקודמת.{" "}
+            <button type="button" onClick={handleStartOver}>להתחיל מחדש</button>
+          </p>
+        )}
         {/* Step 1: Guest Counter */}
         <div className="card guests-card">
           <h3 style={{ fontFamily: "var(--font-assistant)", fontWeight: "600", color: "var(--secondary-green)", marginBottom: "10px" }}>
@@ -764,12 +807,9 @@ ${selectionsText}
               </p>
           </div>
 
-          {!hasSelectedMains && (
+          {!hasSelectedMains && !isSubmitted && (
             <div className="builder-hint">
-              יש לבחור לפחות מנה עיקרית אחת להמשך תיאום ההזמנה.
-              <a href="#contact-section" className="builder-callback-link">
-                עוד לא בחרתם מנות? השאירו טלפון ונחזור אליכם
-              </a>
+              עוד לא בחרתם מנה עיקרית. אפשר לשלוח גם ככה, ונשלים את התפריט בטלפון.
             </div>
           )}
 
@@ -803,6 +843,8 @@ ${selectionsText}
               <p style={{ fontSize: "0.9rem", margin: "0 0 12px 0", lineHeight: "1.5" }}>
                 תודה, <strong>{formData.name}</strong>. פרטי ההזמנה שלך נקלטו במערכת. נציג טלפוני מטעם &quot;טעם מהודר&quot; יחזור אליך בהקדם למספר <strong>{formData.phone}</strong> לצורך תיאום וסגירת האירוע.
               </p>
+              <p style={{ fontSize: "0.9rem", margin: "0 0 10px 0" }}>מעדיפים לדבר עכשיו? הנה הטלפון והוואטסאפ שלנו.</p>
+              <ContactButtons place="menu-sent" />
               <button
                 type="button"
                 className="btn btn-outline"
@@ -908,6 +950,7 @@ ${selectionsText}
 
               <form
                 id="menu-lead-form"
+                ref={formRef}
                 onSubmit={handleFormSubmit}
                 style={{
                   display: (!showWhatsApp || checkoutMethod === "form") ? "flex" : "none",
@@ -940,6 +983,8 @@ ${selectionsText}
                     placeholder="שם מלא *"
                     required
                     aria-label="שם מלא"
+                    aria-invalid={formError?.field === "name"}
+                    aria-describedby={formError?.field === "name" ? "builder-form-error" : undefined}
                     className="builder-form-input"
                   />
                 </div>
@@ -952,6 +997,8 @@ ${selectionsText}
                     placeholder="מספר טלפון לתיאום *"
                     required
                     aria-label="מספר טלפון לתיאום"
+                    aria-invalid={formError?.field === "phone"}
+                    aria-describedby={formError?.field === "phone" ? "builder-form-error" : undefined}
                     className="builder-form-input"
                   />
                 </div>
@@ -1004,48 +1051,23 @@ ${selectionsText}
                     />
                   </div>
                 )}
-                {/* Privacy Consent Checkbox */}
-                <div style={{ display: "flex", alignItems: "flex-start", gap: "8px", marginTop: "4px", textAlign: "right" }}>
-                  <input
-                    type="checkbox"
-                    id="privacy-consent"
-                    checked={privacyAccepted}
-                    onChange={(e) => setPrivacyAccepted(e.target.checked)}
-                    required
-                    style={{ marginTop: "4px", width: "16px", height: "16px", cursor: "pointer", accentColor: "var(--primary-gold)" }}
-                  />
-                  <label htmlFor="privacy-consent" style={{ fontSize: "0.88rem", color: "#e2e8f0", cursor: "pointer", lineHeight: "1.4" }}>
-                    אני מסכים/ה ל<a href="/privacy" target="_blank" style={{ color: "var(--primary-gold)", textDecoration: "underline" }}>מדיניות הפרטיות ותנאי השימוש</a> ומאשר/ת יצירת קשר לצורך הצעת מחיר. *
-                  </label>
-                </div>
-
-                {submitError && (
-                  <div style={{
-                    color: "var(--accent-terracotta)",
-                    fontSize: "0.85rem",
-                    fontWeight: "bold",
-                    textAlign: "center"
-                  }}>
-                    {submitError}
-                  </div>
+                {(formError || sendFailed) && (
+                  <p className="builder-form-error" id="builder-form-error" role="alert">
+                    {formError ? formError.text : LEAD_MESSAGES.failed}
+                  </p>
                 )}
                 <button
                   type="submit"
-                  disabled={!canSubmit || !formData.name || !formData.phone || !privacyAccepted || isSubmitting}
-                  className="btn"
-                  style={{
-                    width: "100%",
-                    padding: "12px",
-                    fontSize: "1.1rem",
-                    backgroundColor: "var(--primary-gold)",
-                    color: "#1e392a",
-                    fontWeight: "bold",
-                    opacity: (!canSubmit || !formData.name || !formData.phone || !privacyAccepted || isSubmitting) ? 0.6 : 1,
-                    cursor: (!canSubmit || !formData.name || !formData.phone || !privacyAccepted || isSubmitting) ? "not-allowed" : "pointer"
-                  }}
+                  disabled={isSubmitting}
+                  onClick={handleSubmitClick}
+                  className="btn builder-submit"
                 >
-                  {isSubmitting ? "שולח פרטים..." : ctaText}
+                  {isSubmitting ? "שולחים..." : ctaText}
                 </button>
+                {sendFailed && <ContactButtons place="menu-failed" />}
+                <p className="summary-note builder-consent">
+                  בשליחת הטופס אתם מאשרים את <a href="/privacy" target="_blank">מדיניות הפרטיות</a>.
+                </p>
 
                 {!showWhatsApp && (
                   <a
