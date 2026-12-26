@@ -1671,20 +1671,10 @@ body.accessibility-high-contrast img {
   border-color: var(--secondary-green);
 }
 .quick-contact-form .quick-contact-consent {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-weight: 400;
+  margin: 0;
   font-size: 0.92rem;
   line-height: 1.5;
   color: var(--text-muted);
-}
-.quick-contact-consent input {
-  width: 20px;
-  height: 20px;
-  margin-top: 2px;
-  flex-shrink: 0;
-  accent-color: var(--secondary-green);
 }
 .quick-contact-consent a {
   color: var(--secondary-green);
@@ -1700,7 +1690,7 @@ body.accessibility-high-contrast img {
 }
 .quick-contact-error {
   margin: 0;
-  color: var(--accent-terracotta);
+  color: var(--accent-terracotta-hover);
   font-weight: 700;
   font-size: 0.95rem;
 }
@@ -1725,17 +1715,6 @@ body.accessibility-high-contrast img {
   }
 }
 
-.builder-callback-link {
-  display: block;
-  margin-top: 10px;
-  text-align: center;
-  font-size: 0.9rem;
-  color: #e2e8f0;
-  text-decoration: underline;
-}
-.builder-callback-link:hover {
-  color: #ffffff;
-}
 
 @media (max-width: 767px) {
   /* Keep the fixed call/WhatsApp bar from covering the end of the footer */
@@ -2823,11 +2802,6 @@ h2 {
   background-color: rgba(255, 255, 255, 0.1);
   border-radius: var(--border-radius-sm);
 }
-.builder-hint .builder-callback-link {
-  margin-top: 4px;
-  font-size: 0.95rem;
-  color: #f0c56b;
-}
 .builder-form-input,
 .builder-form-input:focus {
   min-height: 46px;
@@ -2848,12 +2822,6 @@ h2 {
 .builder-date-field input {
   min-height: 46px;
   color-scheme: light;
-}
-#privacy-consent {
-  flex-shrink: 0;
-  width: 20px !important;
-  height: 20px !important;
-  margin-top: 1px !important;
 }
 .builder-print {
   display: block;
@@ -2946,5 +2914,111 @@ h2 {
     display: grid !important;
     grid-template-columns: 1fr 1fr;
     column-gap: 12px;
+  }
+}
+
+/* ==========================================================================
+   Lead forms: messages, fallback contact buttons, saved menu, 404 page
+   ========================================================================== */
+.contact-buttons {
+  display: grid;
+  gap: 10px;
+}
+.contact-buttons .btn {
+  width: 100%;
+  min-height: 48px;
+}
+.quick-contact-form > .contact-buttons {
+  grid-column: 1 / -1;
+}
+.quick-contact-done > * {
+  grid-column: 1 / -1;
+}
+.quick-contact-menu-link {
+  padding: 10px;
+  font-weight: 600;
+  color: var(--secondary-green);
+  text-decoration: underline;
+}
+.quick-contact-form input[aria-invalid="true"] {
+  border-color: var(--accent-terracotta);
+}
+.builder-form-input[aria-invalid="true"] {
+  border-color: #fca5a5 !important;
+}
+.builder-form-error {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fecaca;
+}
+.builder-submit {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #1e392a;
+  background-color: var(--primary-gold);
+}
+.builder-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.builder-consent a {
+  color: #f3d491;
+  text-decoration: underline;
+}
+.summary-sidebar form .contact-buttons .btn-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+.lead-success-card .contact-buttons {
+  margin-bottom: 10px;
+}
+.saved-menu-note {
+  margin: 0;
+  padding: 4px 14px;
+  color: var(--text-dark);
+  background-color: var(--secondary-green-light);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+}
+.saved-menu-note button {
+  min-height: 44px;
+  padding: 0 6px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--secondary-green);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.not-found .container {
+  max-width: 460px;
+  text-align: center;
+}
+.not-found p {
+  margin: 14px 0 22px;
+}
+.not-found .contact-buttons + .contact-buttons {
+  margin-top: 10px;
+}
+
+@media (max-width: 767px) {
+  .floating-cta {
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  .floating-cta.is-away {
+    transform: translateY(100%);
+    visibility: hidden;
+  }
+  body:has(.floating-cta.is-away) .cookie-consent-banner {
+    bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-cta {
+    transition: none;
   }
 }

@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return {
     title: `קייטרינג לבר מצווה ב${city.name} - תפריט ומחירים | טעם מהודר`,
-    description: `מחפשים קייטרינג לבר מצווה ב${city.name}? אוכל מוכן בשרי כשר למהדרין (בד"ץ מחפוד) ב-58 ₪ למנה. פתרון הגשה עצמית חסכוני או שירות מלצרים ל-100+ אורחים.`,
+    description: `מחפשים קייטרינג לבר מצווה ב${city.name}? אוכל מוכן בשרי כשר למהדרין (בד"ץ מחפוד) ב-58 ₪ למנה. פתרון הגשה עצמית חסכוני או שירות מלצרים ל-80 אורחים ומעלה.`,
     alternates: {
       canonical: `https://aaasada.com/city/${city.slug}/bar-mitzvah`,
     },
@@ -213,7 +213,7 @@ export default async function BarMitzvahCityPage({ params }: { params: Promise<{
                 </li>
                 <li>
                   <span>אפשרויות הגשה:</span>
-                  <strong>הגשה עצמית חסכונית או שירות מלצרים ל-100+ איש</strong>
+                  <strong>הגשה עצמית חסכונית או שירות מלצרים ל-80 איש ומעלה</strong>
                 </li>
               </ul>
               <div style={{ marginTop: "10px" }}>
