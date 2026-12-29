@@ -209,7 +209,7 @@ export default function HinaGeneralPage() {
             <span className="badge-kosher" style={{ marginBottom: "10px" }}>תפריט ₪58 למנה</span>
             <h2>הרכיבו את התפריט לחינה שלכם</h2>
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>
-              בחרו <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> עיקריות, <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> תוספות ו-<strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>7</strong> סלטים. שלחו אלינו בוואטסאפ ונתחיל לתאם את האירוע שלכם.
+              בחרו <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> עיקריות, <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> תוספות ו-<strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>7</strong> סלטים. שלחו אלינו בטופס, ונחזור אליכם לתאם את האירוע.
             </p>
           </div>
           

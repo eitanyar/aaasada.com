@@ -4,8 +4,9 @@ import React, { useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import ContactButtons from "./ContactButtons";
 import { PhoneIcon, WhatsAppIcon } from "./icons";
-import { LEAD_MESSAGES, eventFromPath, isPhoneComplete, leadSubject, sendLead } from "../lib/lead";
+import { LEAD_MESSAGES, eventFromParam, eventFromPath, isPhoneComplete, leadSubject, sendLead } from "../lib/lead";
 import { track } from "../lib/track";
+import { useEventParam } from "../lib/useEventParam";
 
 const EVENT_TYPES = ["שבת חתן", "אזכרה או שבעה", "ברית", "בר מצווה", "חינה", "אירוע אחר"];
 
@@ -14,7 +15,13 @@ const EVENT_TYPES = ["שבת חתן", "אזכרה או שבעה", "ברית", "�
 // building a menu first.
 export default function QuickContact() {
   const pathname = usePathname();
-  const [form, setForm] = useState({ name: "", phone: "", eventType: eventFromPath(pathname), guests: "", email_confirm: "" });
+  const eventParam = useEventParam();
+  const pageEvent = eventFromPath(pathname) || eventFromParam(eventParam);
+  // eventType is null until the visitor changes the page's own event
+  const [form, setForm] = useState({ name: "", phone: "", eventType: null as string | null, guests: "", email_confirm: "" });
+  const eventType = form.eventType ?? pageEvent;
+  // Holiday pages add their own holiday to the list
+  const eventTypes = !pageEvent || EVENT_TYPES.includes(pageEvent) ? EVENT_TYPES : [pageEvent, ...EVENT_TYPES];
   const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [failed, setFailed] = useState(false);
@@ -50,7 +57,7 @@ export default function QuickContact() {
       name: form.name,
       phone: form.phone,
       subject: leadSubject("בקשה לשיחה חוזרת", form.name, [
-        form.eventType,
+        eventType,
         form.guests && `${form.guests} אורחים`,
       ]),
       message: [
@@ -58,7 +65,7 @@ export default function QuickContact() {
         "",
         `שם מלא: ${form.name}`,
         `טלפון: ${form.phone}`,
-        `סוג האירוע: ${form.eventType || "לא צוין"}`,
+        `סוג האירוע: ${eventType || "לא צוין"}`,
         `מספר אורחים משוער: ${form.guests || "לא צוין"}`,
       ].join("\n"),
       email_confirm: form.email_confirm,
@@ -66,7 +73,7 @@ export default function QuickContact() {
 
     if (sent) {
       setStatus("sent");
-      track("generate_lead", { lead_source: "quick_contact", method: "form", event_type: form.eventType || "unknown" });
+      track("generate_lead", { lead_source: "quick_contact", method: "form", event_type: eventType || "unknown" });
       return;
     }
     setFailed(true);
@@ -121,9 +128,9 @@ export default function QuickContact() {
             </label>
             <label>
               <span>סוג האירוע</span>
-              <select name="eventType" value={form.eventType} onChange={onChange}>
+              <select name="eventType" value={eventType} onChange={onChange}>
                 <option value="">בחרו</option>
-                {EVENT_TYPES.map((t) => (
+                {eventTypes.map((t) => (
                   <option key={t} value={t}>{t}</option>
                 ))}
               </select>

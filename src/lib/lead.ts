@@ -24,12 +24,19 @@ const EVENT_BY_SEGMENT: Record<string, string> = {
   brit: "ברית",
   "bar-mitzvah": "בר מצווה",
   hina: "חינה",
+  passover: "פסח",
+  "rosh-hashanah": "ראש השנה",
 };
 
-/** Event type for an event page ("/brit") or a city event page ("/city/x/brit"). */
+/** Event type for an event page ("/brit"), a city event page ("/city/x/brit") or a holiday page. */
 export function eventFromPath(pathname: string | null): string {
   const segment = (pathname || "").split("/").filter(Boolean).pop() || "";
   return EVENT_BY_SEGMENT[segment] || "";
+}
+
+/** Event type for a city page opened from an event link ("/city/x?event=brit"). */
+export function eventFromParam(param: string): string {
+  return EVENT_BY_SEGMENT[param] || "";
 }
 
 /** "שבת חתן, 40 אורחים, 12.1.2027 - דנה": what the team needs to see in the inbox. */
