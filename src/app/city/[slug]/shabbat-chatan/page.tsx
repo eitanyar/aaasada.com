@@ -2,6 +2,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import { CITY_DATA, CATERING_REGIONS } from "../../../../data/catering-content";
 import MenuBuilder from "../../../../components/MenuBuilder";
+import PackageButton from "../../../../components/PackageButton";
 import LocalDeliveryCard from "../../../../components/LocalDeliveryCard";
 import VideoTestimonial from "../../../../components/VideoTestimonial";
 import ShabbatChatanReviews from "../../../../components/ShabbatChatanReviews";
@@ -231,12 +232,13 @@ export default async function ShabbatChatanCityPage({ params }: { params: Promis
               <div style={{ fontSize: "1.2rem", fontWeight: "700", color: "var(--secondary-green)" }}>
                 כל 3 הסעודות • כשרות בד"ץ הרב מחפוד • משלוח מקורר בשישי ל{city.name}
               </div>
+              <PackageButton />
               <a href="tel:052-609-0930" className="btn btn-secondary" style={{
                 padding: "12px 28px",
                 fontSize: "1.1rem",
                 boxShadow: "0 4px 12px rgba(0,0,0,0.1)"
               }}>
-                לפרטים והזמנה טלפונית: 052-609-0930
+                או בטלפון: 052-609-0930
               </a>
             </div>
           </div>

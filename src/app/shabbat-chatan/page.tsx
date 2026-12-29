@@ -1,5 +1,6 @@
 import React from "react";
 import MenuBuilder from "../../components/MenuBuilder";
+import PackageButton from "../../components/PackageButton";
 import ProfessionalSupervision from "../../components/ProfessionalSupervision";
 import LocalDeliveryCard from "../../components/LocalDeliveryCard";
 import VideoTestimonial from "../../components/VideoTestimonial";
@@ -269,12 +270,13 @@ export default function ShabbatChatanGeneralPage() {
               <div style={{ fontSize: "1.2rem", fontWeight: "700", color: "var(--secondary-green)" }}>
                 כל 3 הסעודות • כשרות בד"ץ הרב מחפוד • משלוח מקורר בשישי
               </div>
+              <PackageButton />
               <a href="tel:052-609-0930" className="btn btn-secondary" style={{
                 padding: "12px 28px",
                 fontSize: "1.1rem",
                 boxShadow: "0 4px 12px rgba(0,0,0,0.1)"
               }}>
-                לפרטים והזמנה טלפונית: 052-609-0930
+                או בטלפון: 052-609-0930
               </a>
             </div>
           </div>
@@ -294,7 +296,7 @@ export default function ShabbatChatanGeneralPage() {
             <span className="badge-kosher" style={{ marginBottom: "10px" }}>התפריט הנדיב ב-₪58 למנה</span>
             <h2>הרכיבו את התפריט שלכם לשבת חתן</h2>
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>
-              בחרו <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> עיקריות, <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> תוספות ו-<strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>7</strong> סלטים טריים. שלחו אלינו בוואטסאפ ונתחיל לתאם את השבת שלכם.
+              בחרו <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> עיקריות, <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> תוספות ו-<strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>7</strong> סלטים טריים. שלחו אלינו בטופס, ונחזור אליכם לתאם את השבת.
             </p>
           </div>
           

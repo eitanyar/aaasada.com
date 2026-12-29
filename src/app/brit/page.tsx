@@ -64,7 +64,7 @@ export default function BritGeneralPage() {
             "name": "איך מזמינים קייטרינג כשר לברית מילה?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "פשוט מאוד - בוחרים מנות עיקריות, סלטים ותוספות בתפריט האינטראקטיבי שלנו מעל, מציינים את כמות המוזמנים (מינימום 30 מנות) ושולחים אלינו בטופס או בוואטסאפ. אנחנו נחזור אליכם מייד לאישור וסגירה."
+              "text": "פשוט מאוד - בוחרים מנות עיקריות, סלטים ותוספות בתפריט האינטראקטיבי שלנו מעל, מציינים את כמות המוזמנים (מינימום 30 מנות) ושולחים אלינו בטופס. אנחנו נחזור אליכם מייד לאישור וסגירה."
             }
           },
           {
@@ -192,7 +192,7 @@ export default function BritGeneralPage() {
             <span className="badge-kosher" style={{ marginBottom: "10px" }}>תפריט ₪58 למנה</span>
             <h2>הרכיבו את התפריט לברית מילה שלכם</h2>
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>
-              בחרו <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> עיקריות, <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> תוספות ו-<strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>7</strong> סלטים. שלחו אלינו בוואטסאפ לתיאום מהיר.
+              בחרו <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> עיקריות, <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> תוספות ו-<strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>7</strong> סלטים. שלחו אלינו בטופס, ונחזור אליכם לתיאום.
             </p>
           </div>
           
@@ -301,7 +301,7 @@ export default function BritGeneralPage() {
             <details className="faq-item">
               <summary className="faq-summary">איך מזמינים קייטרינג כשר לברית מילה?</summary>
               <div className="faq-content">
-                בוחרים את המנות האהובות עליכם מהתפריט האינטראקטיבי מעל (סלטים, תוספות ומנות עיקריות), מזינים את כמות האורחים ושולחים אלינו ישירות בוואטסאפ או בטופס. אנחנו נחזור אליכם מייד לאישור ההזמנה וסגירת פרטי המשלוח. לחלופין, אפשר להתקשר אלינו לטלפון 052-6090930 לשיחת ייעוץ חינם מכל הלב.
+                בוחרים את המנות האהובות עליכם מהתפריט האינטראקטיבי מעל (סלטים, תוספות ומנות עיקריות), מזינים את כמות האורחים ושולחים אלינו בטופס. אנחנו נחזור אליכם מייד לאישור ההזמנה וסגירת פרטי המשלוח. לחלופין, אפשר להתקשר אלינו לטלפון 052-6090930 לשיחת ייעוץ חינם מכל הלב.
               </div>
             </details>
 

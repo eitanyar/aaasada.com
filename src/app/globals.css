@@ -2672,6 +2672,67 @@ h2 {
 }
 
 /* Menu builder */
+/* Shabbat Chatan: one meal or the whole Shabbat, as two large buttons */
+.order-choice {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+}
+.order-choice legend {
+  float: right;
+  width: 100%;
+  margin-bottom: 2px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--secondary-green);
+}
+.order-choice-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background-color: #ffffff;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+}
+.order-choice-option.is-chosen {
+  background-color: #e9eedd;
+  border-color: var(--secondary-green);
+}
+.order-choice-option:focus-within {
+  outline: 3px solid var(--primary-gold);
+  outline-offset: 2px;
+}
+.order-choice-option input {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  accent-color: var(--secondary-green);
+}
+.order-choice-option > span {
+  display: grid;
+  gap: 2px;
+  line-height: 1.45;
+}
+.order-choice-option strong {
+  font-size: 1.15rem;
+}
+.order-choice-option b {
+  color: var(--accent-terracotta);
+}
+.guests-error,
+.guests-rounded {
+  margin: 10px 0 0;
+  font-weight: 700;
+}
+.guests-error {
+  color: var(--accent-terracotta);
+}
+.guests-rounded {
+  color: var(--secondary-green);
+}
 .qty-btn,
 .qty-input {
   height: 48px;

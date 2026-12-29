@@ -4,9 +4,11 @@ import React, { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CATERING_MENU, MenuCategory, Dish } from "../data/catering-content";
 import ContactButtons from "./ContactButtons";
-import { LEAD_MESSAGES, eventFromPath, isPhoneComplete, leadSubject, sendLead, shortDate } from "../lib/lead";
+import { LEAD_MESSAGES, eventFromParam, eventFromPath, isPhoneComplete, leadSubject, sendLead, shortDate } from "../lib/lead";
 import { clearMenu, loadMenu, saveMenu } from "../lib/saved-menu";
 import { track } from "../lib/track";
+import { useEventParam } from "../lib/useEventParam";
+import { CHOOSE_PACKAGE_EVENT } from "./PackageButton";
 
 interface MenuBuilderProps {
   menuData?: MenuCategory[];
@@ -34,6 +36,12 @@ interface MenuBuilderProps {
   // pages keep their existing copy; enable per page (e.g. Rosh Hashanah) where it applies.
   showMultipleNote?: boolean;
 }
+
+// The whole Shabbat (three meals) at one price per guest. Offered wherever the
+// event is Shabbat Chatan; the dishes for each meal are settled by phone.
+const SHABBAT_EVENT = "שבת חתן";
+const PACKAGE_PRICE = 149;
+const PACKAGE_NAME = "חבילת 3 סעודות";
 
 const NO_SELECTIONS: Record<string, string[]> = {
   salads: [],
@@ -79,8 +87,14 @@ export default function MenuBuilder({
   alaCartePortionStep = 5,
   showMultipleNote = false
 }: MenuBuilderProps) {
-  const pageEvent = eventFromPath(usePathname());
+  const eventParam = useEventParam();
+  const pageEvent = eventFromPath(usePathname()) || eventFromParam(eventParam);
+  const offersPackage = pageEvent === SHABBAT_EVENT;
+  const [wantsPackage, setWantsPackage] = useState(false);
+  const isPackage = offersPackage && wantsPackage;
   const [guests, setGuests] = useState<number>(initialGuests);
+  const [wasRounded, setWasRounded] = useState(false);
+  const guestsRef = useRef<HTMLInputElement>(null);
   const [selections, setSelections] = useState<Record<string, string[]>>(NO_SELECTIONS);
   const [alaCarteQuantities, setAlaCarteQuantities] = useState<Record<string, number>>({});
   // Categories are collapsible; the first one starts open. Closed ones stay in the HTML.
@@ -99,11 +113,13 @@ export default function MenuBuilder({
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
-    eventType: pageEvent,
+    eventType: null as string | null, // null until the visitor edits the page's own event
     eventDate: "",
     eventTime: "",
+    notes: "",
     email_confirm: "", // honeypot spam protection
   });
+  const eventType = formData.eventType ?? pageEvent;
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [sendFailed, setSendFailed] = useState<boolean>(false);
@@ -141,6 +157,13 @@ export default function MenuBuilder({
   };
 
   const basePricePerGuest = initialBasePrice;
+
+  // The "order the package" button sits in a section above this component
+  useEffect(() => {
+    const choosePackage = () => setWantsPackage(true);
+    window.addEventListener(CHOOSE_PACKAGE_EVENT, choosePackage);
+    return () => window.removeEventListener(CHOOSE_PACKAGE_EVENT, choosePackage);
+  }, []);
 
   // Find dish by ID helper
   const findDish = (id: string): Dish | undefined => {
@@ -262,7 +285,7 @@ export default function MenuBuilder({
     };
   }).filter((detail): detail is { dish: Dish; quantity: number; total: number } => Boolean(detail.dish));
 
-  const totalPrice = basePrice + extraPrice + alaCarteTotal;
+  const totalPrice = isPackage ? guests * PACKAGE_PRICE : basePrice + extraPrice + alaCarteTotal;
   const hasSelectedMains = (selections.mains || []).length > 0;
   const canSubmit = isGuestCountValid && !hasInvalidAlaCarteQuantity;
 
@@ -270,8 +293,8 @@ export default function MenuBuilder({
   // shortcut to the summary once dishes are chosen.
   const selectedCount = Object.values(selections).reduce((sum, ids) => sum + ids.length, 0);
   useEffect(() => {
-    window.dispatchEvent(new CustomEvent("menu-progress", { detail: { count: selectedCount, total: totalPrice } }));
-  }, [selectedCount, totalPrice]);
+    window.dispatchEvent(new CustomEvent("menu-progress", { detail: { count: isPackage ? 1 : selectedCount, total: totalPrice } }));
+  }, [isPackage, selectedCount, totalPrice]);
 
   // Keep the chosen dishes on this device, so a reload or a second visit does not
   // start from zero. Each price has its own menu, so each has its own saved copy.
@@ -303,14 +326,34 @@ export default function MenuBuilder({
     setSelections(NO_SELECTIONS);
     setAlaCarteQuantities({});
     setGuests(initialGuests);
+    setWasRounded(false);
     setIsRestored(false);
+  };
+
+  // The number the visitor typed is the number we send. Only menus sold in
+  // multiples of 5 are rounded, always up, and the page says so.
+  const handleGuestsBlur = () => {
+    if (!guests) {
+      setGuests(minGuests);
+      return;
+    }
+    if (!showMultipleNote || guests % 5 === 0) return;
+    setGuests(Math.ceil(guests / 5) * 5);
+    setWasRounded(true);
+  };
+
+  const stepGuests = (change: number) => {
+    setWasRounded(false);
+    setGuests((g) => Math.max(minGuests, g + change));
   };
 
   // Build the WhatsApp message content
   const generateWhatsAppMessage = () => {
     let text = "שלום! רציתי לקבל הצעת מחיר לקייטרינג בשרי טעם מהודר.\n";
     text += `כמות אורחים: ${guests} איש\n`;
-    text += `סוג תפריט: תפריט ₪${basePricePerGuest} למנה\n\n`;
+    text += isPackage
+      ? `סוג תפריט: ${PACKAGE_NAME}, ₪${PACKAGE_PRICE} לאורח\n\n`
+      : `סוג תפריט: תפריט ₪${basePricePerGuest} למנה\n\n`;
 
     menuData.forEach((category) => {
       if (category.id === alaCarteCategoryId) return;
@@ -351,7 +394,7 @@ export default function MenuBuilder({
     window.open(url, "_blank");
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     if (formError?.field === name) setFormError(null);
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -361,7 +404,7 @@ export default function MenuBuilder({
   // browser fires "submit", so lead trackers never count an incomplete form.
   const handleSubmitClick = (e: React.MouseEvent) => {
     const error = !isGuestCountValid
-      ? { field: "guests", text: `לתשומת לבכם: מינימום הזמנה לקייטרינג מוכן הוא ${minGuests} אורחים.` }
+      ? { field: "guests", text: `ההזמנה מתחילה מ-${minGuests} אורחים. כתבו ${minGuests} או יותר.` }
       : hasInvalidAlaCarteQuantity
         ? { field: "quantities", text: `לכל מנת ביניים שנבחרה יש להזין לפחות ${alaCarteMinPortions} מנות ובכפולות של ${alaCartePortionStep}.` }
         : !formData.name.trim()
@@ -373,6 +416,10 @@ export default function MenuBuilder({
     if (!error) return;
     e.preventDefault();
     setSendFailed(false);
+    if (error.field === "guests") {
+      guestsRef.current?.focus();
+      return;
+    }
     formRef.current?.querySelector<HTMLInputElement>(`[name="${error.field}"]`)?.focus();
   };
 
@@ -417,18 +464,25 @@ export default function MenuBuilder({
       selectionsText += `סה\"כ מנות ביניים: ${alaCarteTotalPortions} מנות = ₪${alaCarteTotal.toLocaleString()}\n\n`;
     }
 
+    const order = isPackage
+      ? `🍽️ מה הוזמן: ${PACKAGE_NAME} לשבת חתן, ₪${PACKAGE_PRICE} לאורח
+את המנות לכל סעודה צריך לתאם בטלפון.
+${selectionsText ? `\nמנות שהלקוח סימן לפני שבחר בחבילה (לא חושבו במחיר):\n${selectionsText}` : ""}`
+      : `🍽️ פירוט המנות שנבחרו:
+${selectionsText || "לא נבחרו מנות\n"}${hasSelectedMains ? "" : "שימו לב: התפריט לא מלא, עוד לא נבחרה מנה עיקרית.\n"}`;
+
     const fullMessage = `
-פנייה חדשה להצעת מחיר עבור תפריט מורכב:
+פנייה חדשה להצעת מחיר עבור ${isPackage ? PACKAGE_NAME : "תפריט מורכב"}:
 
 👤 שם מלא: ${formData.name}
 📞 טלפון: ${formData.phone}
-🎉 סוג האירוע: ${formData.eventType || "לא צוין"}
+🎉 סוג האירוע: ${eventType || "לא צוין"}
 📅 תאריך: ${formData.eventDate || "לא צוין"}
 ⏰ שעה: ${formData.eventTime || "לא צוין"}
 👥 כמות אורחים: ${guests} איש
+📝 הערות: ${formData.notes.trim() || "אין"}
 
-🍽️ פירוט המנות שנבחרו:
-${selectionsText || "לא נבחרו מנות\n"}${hasSelectedMains ? "" : "שימו לב: התפריט לא מלא, עוד לא נבחרה מנה עיקרית.\n"}
+${order}
 
 💰 סכום משוער לתשלום: ₪${totalPrice.toLocaleString()} (לא כולל דמי משלוח)
     `;
@@ -436,8 +490,8 @@ ${selectionsText || "לא נבחרו מנות\n"}${hasSelectedMains ? "" : "שי
     const sent = await sendLead({
       name: formData.name,
       phone: formData.phone,
-      subject: leadSubject(hasSelectedMains ? "הזמנת תפריט" : "תפריט לא מלא", formData.name, [
-        formData.eventType,
+      subject: leadSubject(isPackage ? PACKAGE_NAME : hasSelectedMains ? "הזמנת תפריט" : "תפריט לא מלא", formData.name, [
+        eventType,
         `${guests} אורחים`,
         shortDate(formData.eventDate),
       ]),
@@ -459,9 +513,10 @@ ${selectionsText || "לא נבחרו מנות\n"}${hasSelectedMains ? "" : "שי
     setFormData({
       name: "",
       phone: "",
-      eventType: pageEvent,
+      eventType: null,
       eventDate: "",
       eventTime: "",
+      notes: "",
       email_confirm: "",
     });
   };
@@ -470,16 +525,37 @@ ${selectionsText || "לא נבחרו מנות\n"}${hasSelectedMains ? "" : "שי
     <div className="builder-container" id="menu-builder-app">
       {/* Selection Area */}
       <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-md)" }}>
-        {isRestored && selectedCount > 0 && (
+        {isRestored && selectedCount > 0 && !isPackage && (
           <p className="saved-menu-note" role="status">
             שמרנו את המנות שבחרתם בפעם הקודמת.{" "}
             <button type="button" onClick={handleStartOver}>להתחיל מחדש</button>
           </p>
         )}
+        {offersPackage && (
+          <fieldset className="card guests-card order-choice">
+            <legend>מה תרצו להזמין?</legend>
+            <label className={`order-choice-option${isPackage ? "" : " is-chosen"}`}>
+              <input type="radio" name="orderChoice" checked={!isPackage} onChange={() => setWantsPackage(false)} />
+              <span>
+                <strong>סעודה אחת</strong>
+                <b>₪{basePricePerGuest} לאורח</b>
+                <span>בוחרים את המנות כאן, למטה.</span>
+              </span>
+            </label>
+            <label className={`order-choice-option${isPackage ? " is-chosen" : ""}`}>
+              <input type="radio" name="orderChoice" checked={isPackage} onChange={() => setWantsPackage(true)} />
+              <span>
+                <strong>כל השבת, 3 סעודות</strong>
+                <b>₪{PACKAGE_PRICE} לאורח</b>
+                <span>את המנות בוחרים יחד איתנו בטלפון.</span>
+              </span>
+            </label>
+          </fieldset>
+        )}
         {/* Step 1: Guest Counter */}
         <div className="card guests-card">
           <h3 style={{ fontFamily: "var(--font-assistant)", fontWeight: "600", color: "var(--secondary-green)", marginBottom: "10px" }}>
-            1. כמות האורחים שלכם
+            {offersPackage ? "" : "1. "}כמות האורחים שלכם
           </h3>
           <p style={{ fontSize: "0.95rem", marginBottom: "12px" }}>
             מינימום הזמנה למשלוח אוכל מוכן: <strong>{minGuests} איש</strong>{showMultipleNote ? " (בכפולות של 5 בלבד)" : ""}
@@ -489,21 +565,25 @@ ${selectionsText || "לא נבחרו מנות\n"}${hasSelectedMains ? "" : "שי
               type="button"
               className="btn btn-outline qty-btn"
               aria-label="הפחתת כמות אורחים"
-              onClick={() => setGuests((g) => Math.max(minGuests, g - 5))}
+              onClick={() => stepGuests(-5)}
             >
               -
             </button>
             <input
+              ref={guestsRef}
               type="number"
+              inputMode="numeric"
               min={minGuests}
-              step={5}
+              step={showMultipleNote ? 5 : 1}
               value={guests}
-              onChange={(e) => setGuests(parseInt(e.target.value) || 0)}
-              onBlur={(e) => {
-                const raw = parseInt(e.target.value) || minGuests;
-                const snapped = Math.max(minGuests, Math.round(raw / 5) * 5);
-                setGuests(snapped);
+              onChange={(e) => {
+                setWasRounded(false);
+                setGuests(parseInt(e.target.value) || 0);
+                if (formError?.field === "guests") setFormError(null);
               }}
+              onBlur={handleGuestsBlur}
+              aria-invalid={!isGuestCountValid}
+              aria-describedby={isGuestCountValid ? undefined : "guests-error"}
               aria-label={showMultipleNote ? "כמות אורחים (בכפולות של 5)" : "כמות אורחים"}
               className="qty-input"
             />
@@ -511,20 +591,23 @@ ${selectionsText || "לא נבחרו מנות\n"}${hasSelectedMains ? "" : "שי
               type="button"
               className="btn btn-outline qty-btn"
               aria-label="הוספת כמות אורחים"
-              onClick={() => setGuests((g) => g + 5)}
+              onClick={() => stepGuests(5)}
             >
               +
             </button>
           </div>
           {!isGuestCountValid && (
-            <div style={{ color: "var(--accent-terracotta)", marginTop: "10px", fontWeight: "600", fontSize: "0.9rem" }}>
-              לתשומת לבכם: מינימום הזמנה לקייטרינג מוכן הוא {minGuests} אורחים.
-            </div>
+            <p className="guests-error" id="guests-error" role="status">
+              ההזמנה מתחילה מ-{minGuests} אורחים. כתבו {minGuests} או יותר.
+            </p>
+          )}
+          {wasRounded && isGuestCountValid && (
+            <p className="guests-rounded" role="status">עיגלנו ל-{guests}, כי ההזמנה היא בכפולות של 5.</p>
           )}
         </div>
 
         {/* Step 2: Food Categories Selection */}
-        {menuData.map((category) => {
+        {!isPackage && menuData.map((category) => {
           const isUnlimited = LIMITS[category.id] === 99;
           const isAlaCarteCategory = category.id === alaCarteCategoryId;
           const currentSelection = selections[category.id] || [];
@@ -742,15 +825,21 @@ ${selectionsText || "לא נבחרו מנות\n"}${hasSelectedMains ? "" : "שי
               <strong>{guests} אורחים</strong>
             </div>
             <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <span>מחיר בסיס למנה:</span>
-              <strong>₪{basePricePerGuest}</strong>
+              <span>{isPackage ? "מחיר לאורח:" : "מחיר בסיס למנה:"}</span>
+              <strong>₪{isPackage ? PACKAGE_PRICE : basePricePerGuest}</strong>
             </div>
             <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid rgba(255,255,255,0.1)", paddingBottom: "10px" }}>
-              <span>אוכל מוכן (בסיס):</span>
-              <strong>₪{basePrice.toLocaleString()}</strong>
+              <span>{isPackage ? "כל השבת, 3 סעודות:" : "אוכל מוכן (בסיס):"}</span>
+              <strong>₪{(isPackage ? totalPrice : basePrice).toLocaleString()}</strong>
             </div>
 
-            {selectedCount > 0 && (
+            {isPackage && (
+              <p className="summary-note">
+                את המנות לכל סעודה נבחר יחד בטלפון.{selectedCount > 0 && " נקבל גם את המנות שכבר סימנתם."}
+              </p>
+            )}
+
+            {!isPackage && selectedCount > 0 && (
               <ul className="summary-picks">
                 {menuData.map((category) => {
                   const chosen = selections[category.id] || [];
@@ -768,7 +857,7 @@ ${selectionsText || "לא נבחרו מנות\n"}${hasSelectedMains ? "" : "שי
               </ul>
             )}
 
-            {extraPrice > 0 && (
+            {!isPackage && extraPrice > 0 && (
               <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid rgba(255,255,255,0.1)", paddingBottom: "10px" }}>
                 <span>שדרוגים ותוספות:</span>
                 <strong>₪{extraPrice.toLocaleString()}</strong>
@@ -802,7 +891,7 @@ ${selectionsText || "לא נבחרו מנות\n"}${hasSelectedMains ? "" : "שי
               </p>
           </div>
 
-          {!hasSelectedMains && !isSubmitted && (
+          {!isPackage && !hasSelectedMains && !isSubmitted && (
             <div className="builder-hint">
               עוד לא בחרתם מנה עיקרית. אפשר לשלוח גם ככה, ונשלים את התפריט בטלפון.
             </div>
@@ -955,7 +1044,7 @@ ${selectionsText || "לא נבחרו מנות\n"}${hasSelectedMains ? "" : "שי
               >
                 {/* How it works for Form */}
                 <p className="summary-note">
-                  <strong>איך זה עובד?</strong> {formIntroText}
+                  <strong>איך זה עובד?</strong> {isPackage ? "כתבו שם וטלפון ושלחו. נחזור אליכם לבחור את המנות ולתאם משלוח." : formIntroText}
                 </p>
                 {/* Honeypot field - invisible to users, autocomplete off, tabIndex -1 */}
                 <div style={{ display: "none" }} aria-hidden="true">
@@ -1002,7 +1091,7 @@ ${selectionsText || "לא נבחרו מנות\n"}${hasSelectedMains ? "" : "שי
                     <input
                       type="text"
                       name="eventType"
-                      value={formData.eventType}
+                      value={eventType}
                       onChange={handleInputChange}
                       placeholder={eventTypesPlaceholder}
                       aria-label="סוג האירוע"
@@ -1046,6 +1135,18 @@ ${selectionsText || "לא נבחרו מנות\n"}${hasSelectedMains ? "" : "שי
                     />
                   </div>
                 )}
+                <label className="builder-date-field">
+                  <span>משהו שחשוב שנדע? (לא חובה)</span>
+                  <textarea
+                    name="notes"
+                    value={formData.notes}
+                    onChange={handleInputChange}
+                    rows={2}
+                    maxLength={500}
+                    placeholder="למשל: אלרגיה או בקשה מיוחדת"
+                    className="builder-form-input"
+                  />
+                </label>
                 {(formError || sendFailed) && (
                   <p className="builder-form-error" id="builder-form-error" role="alert">
                     {formError ? formError.text : LEAD_MESSAGES.failed}
@@ -1104,6 +1205,7 @@ ${selectionsText || "לא נבחרו מנות\n"}${hasSelectedMains ? "" : "שי
         {/* Offline Print Layout Overlay (Hidden in screen media, shown only in print) */}
         <div className="print-only" style={{ display: "none" }}>
           <h2>טופס סיכום הזמנה - קייטרינג טעם מהודר</h2>
+          {isPackage && <p>{PACKAGE_NAME}, ₪{PACKAGE_PRICE} לאורח</p>}
           <p>כמות אורחים: {guests}</p>
           <p>מחיר מתוכנן: ₪{totalPrice.toLocaleString()}</p>
           <hr />

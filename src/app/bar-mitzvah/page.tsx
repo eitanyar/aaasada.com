@@ -206,7 +206,7 @@ export default function BarMitzvahGeneralPage() {
             <span className="badge-kosher" style={{ marginBottom: "10px" }}>תפריט ₪58 למנה</span>
             <h2>הרכיבו את התפריט לבר מצווה שלכם</h2>
             <p style={{ maxWidth: "600px", margin: "0 auto" }}>
-              בחרו <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> עיקריות, <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> תוספות ו-<strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>7</strong> סלטים טריים. שלחו אלינו ישירות לוואטסאפ לתיאום מהיר.
+              בחרו <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> עיקריות, <strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>3</strong> תוספות ו-<strong style={{ color: "var(--gold-text)", fontSize: "1.2rem" }}>7</strong> סלטים טריים. שלחו אלינו בטופס, ונחזור אליכם לתיאום.
             </p>
           </div>
           
